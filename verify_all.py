@@ -40,19 +40,34 @@ from arrays import (
 )
 from quantizer import (
     _bvn_lower_orthant,
+    asymptotic_var_asymmetric_rho,
+    coarray_zero_lag_bias,
+    crb_threshold_and_std,
     dg_drho,
+    dg_drho_asymmetric,
     estimate_normalized_threshold,
+    g_asymmetric,
     g_exact,
+    g_two_bit,
     hermite_correlation,
+    invert_asymmetric,
+    ledoit_wolf_shrink_cov,
     multinomial_information,
     norm_cdf,
     normalized_u_from_zero_rate,
     pair_probabilities,
     quantize_complex,
+    quantize_complex_2bit,
+    quantize_real,
+    recover_blind_asymmetric,
     recover_closed_form,
     recover_one_bit,
+    recover_shrink_psd,
+    recover_tsp_algorithm1,
+    recover_two_bit,
     second_moment,
     tables,
+    two_bit_table,
 )
 from ula_baseline import ULAMusic, sample_covariance, uniform_angles
 
@@ -181,6 +196,80 @@ def check_quantizer_math() -> None:
     u_hat = estimate_normalized_threshold(q)
     assert abs(u_hat - u) < 0.015, f"Complex MC zero-rate u mismatch: {u_hat}"
 
+    # 10. Upgrade 1: Asymmetric map, derivative, inversion & CRB / asymptotic variance
+    sym_diff = float(np.max(np.abs(g_asymmetric(rho_grid, 0.4, 0.4) - g_exact(rho_grid, 0.4))))
+    assert sym_diff < 1e-14, f"g_asymmetric(u,u) != g_exact: {sym_diff}"
+    mp.mp.dps = 40
+    for uj, uk, r_val in ((0.2, 0.7, 0.5), (0.3, 0.9, -0.6), (0.0, 0.7, 0.8)):
+        uj_m, uk_m, r_m = mp.mpf(uj), mp.mpf(uk), mp.mpf(r_val)
+        mp_g = float(
+            (1 / mp.pi)
+            * mp.quad(
+                lambda t: mp.exp(-((uj_m - uk_m) ** 2) / (2 * mp.cos(t) ** 2) - (uj_m * uk_m) / (1 + mp.sin(t)))
+                + mp.exp(-((uj_m - uk_m) ** 2) / (2 * mp.cos(t) ** 2) - (uj_m * uk_m) / (1 - mp.sin(t))),
+                [0, mp.asin(r_m)],
+            )
+        )
+        assert abs(float(g_asymmetric(r_val, uj, uk)) - mp_g) < 1e-13
+    for uj, uk in ((0.2, 0.7), (0.4, 1.1)):
+        r_t = np.linspace(-0.85, 0.85, 19)
+        fd_a = (g_asymmetric(r_t + 1e-6, uj, uk) - g_asymmetric(r_t - 1e-6, uj, uk)) / 2e-6
+        an_a = dg_drho_asymmetric(r_t, uj, uk)
+        assert float(np.max(np.abs(fd_a - an_a) / np.maximum(np.abs(an_a), 1e-12))) < 1e-8
+        rec_a = invert_asymmetric(g_asymmetric(r_t, uj, uk), uj, uk)
+        assert float(np.max(np.abs(rec_a - r_t))) < 1e-10
+
+    # CRB & plug-in variance check via 40000-sample batched MC (400 trials x 100? -> 1000 trials x 400)
+    rng_crb = np.random.default_rng(777)
+    sig_hats = []
+    for _ in range(1000):
+        xc = 1.5 * (rng_crb.standard_normal(400) + 1j * rng_crb.standard_normal(400))
+        yc = quantize_complex(xc, 0.4 * 1.5)
+        sig_hats.append((0.4 * 1.5) / max(estimate_normalized_threshold(yc), 1e-3))
+    emp_std_sig = float(np.std(sig_hats))
+    th_std_sig = crb_threshold_and_std(0.4, 1.5, 400)["std_sigma"]
+    assert abs(emp_std_sig - th_std_sig) / th_std_sig < 0.10
+
+    rho_plug = []
+    for _ in range(1000):
+        z1 = rng_crb.standard_normal(800)
+        z2 = rng_crb.standard_normal(800)
+        x1 = z1
+        x2 = 0.5 * z1 + math.sqrt(0.75) * z2
+        y1 = quantize_real(x1, 0.3)
+        y2 = quantize_real(x2, 0.7)
+        u1h = max(normalized_u_from_zero_rate(float(np.mean(np.abs(y1) <= 1e-12))), 1e-3)
+        u2h = max(normalized_u_from_zero_rate(float(np.mean(np.abs(y2) <= 1e-12))), 1e-3)
+        rho_plug.append(float(invert_asymmetric(float(np.mean(y1 * y2)), u1h, u2h)))
+    emp_std_rho = float(np.std(rho_plug))
+    # Real-only factor: 800 real samples == 400 complex snapshots (2*400)
+    th_std_rho = asymptotic_var_asymmetric_rho(0.5, 0.3, 0.7, 400)["std_plug_in"]
+    assert abs(emp_std_rho - th_std_rho) / th_std_rho < 0.10
+
+    # 11. Upgrade 2 & 3: Shrink-PSD, 2-bit table & TSP Algorithm 1
+    q_short = quantize_complex(simulate_snapshots(positions, angles, 0.0, 25, rng), 0.4)
+    sh_cov, lam = recover_shrink_psd(q_short, 0.4)
+    assert 0.0 <= lam <= 1.0
+    eigs_sh = np.linalg.eigvalsh(0.5 * (sh_cov + sh_cov.conj().T))
+    assert float(np.min(eigs_sh)) >= 1e-6 - 1e-12
+
+    zl = coarray_zero_lag_bias(0.4)
+    assert zl["zero_lag_excess"] > 0.0
+
+    t2 = two_bit_table()
+    r2_test = np.linspace(-0.95, 0.95, 41)
+    assert float(np.max(np.abs(t2.g(r2_test, 0.7) - g_two_bit(r2_test, 0.7)))) < 5e-4
+    assert float(np.max(np.abs(t2.invert(g_two_bit(r2_test, 0.7), 0.7) - r2_test))) < 1e-4
+
+    q2_mc = quantize_complex_2bit(snapshots, 0.7 * sigma_comp)
+    ry2_mc = (q2_mc @ q2_mc.conj().T) / q2_mc.shape[1]
+    ry2_th = g_two_bit(np.real(r_theory), 0.7) + 1j * g_two_bit(np.imag(r_theory), 0.7)
+    assert float(np.max(np.abs(ry2_mc[off_mask] - ry2_th[off_mask]))) < 0.05
+
+    tsp_cov = recover_tsp_algorithm1(q, 0.4, order=10, max_iter=200, precompute_hermite=True)
+    tbl_cov = recover_closed_form(ry_mc, 0.4)
+    assert float(np.max(np.abs(tsp_cov - tbl_cov))) < 5e-3
+
     print("[PASS] quantizer math checks")
 
 
@@ -224,6 +313,18 @@ def check_arrays_and_music() -> None:
     np.fill_diagonal(ry_n, 1.0 + 0j)
     rec_n = recover_closed_form(ry_n, 0.4)
     assert rmse(music_nested.estimate(rec_n), angles_12) < 0.05
+
+    # Verify vectorized CoarrayMUSIC.smoothed_covariance matches explicit loop
+    test_cov = cov_coprime + 0.01 * np.eye(len(coprime))
+    half = music_coprime.half_length
+    sub_len = half + 1
+    co_ref = np.array([np.mean([test_cov[i, j] for i, j in pairs]) for pairs in music_coprime.lag_pairs])
+    sm_ref = np.zeros((sub_len, sub_len), dtype=complex)
+    for s in range(sub_len):
+        blk = co_ref[s : s + sub_len]
+        sm_ref += np.outer(blk, blk.conj())
+    sm_ref = 0.5 * (sm_ref / sub_len + (sm_ref / sub_len).conj().T)
+    assert float(np.max(np.abs(music_coprime.smoothed_covariance(test_cov) - sm_ref))) < 1e-14
 
     print("[PASS] arrays and MUSIC checks")
 
@@ -330,6 +431,33 @@ def check_outputs() -> None:
         e for e in earlier["ula_baseline"] if e["path"] == "section_v_e_snr/curve[0]/methods/direct_1bit"
     )
     assert abs(april_nov["failure_rate_gt5"] - nov_val) < 1e-12
+
+    # Cross-check Upgrade 1-3 outputs in 2027-05_upgrades
+    up_dir = bootstrap.MONTHS["2027-05_upgrades"]
+    up_specs = {
+        "results/upgrade1_blind_calibration.json": [
+            "figures/fig_blind_power_crb.png",
+            "figures/fig_tsp_fig9_fixed.png",
+            "figures/fig_heterogeneous_gains.png",
+        ],
+        "results/upgrade2_shrink_psd_coarray.json": [
+            "figures/fig_shrink_psd_snapshots.png",
+            "figures/fig_shrink_psd_asymptotic.png",
+        ],
+        "results/upgrade3_ieee_benchmark.json": [
+            "figures/fig_1_1p5_2bit_snr.png",
+            "figures/fig_1_1p5_2bit_snapshots.png",
+            "figures/fig_cpu_runtime.png",
+        ],
+    }
+    for j_rel, figs in up_specs.items():
+        jp = up_dir / j_rel
+        assert jp.exists(), f"Missing JSON: {jp}"
+        jdata = json.loads(jp.read_text(encoding="utf-8"))
+        _assert_all_finite(jdata, j_rel)
+        for f_rel in figs:
+            fp = up_dir / f_rel
+            assert fp.exists() and fp.stat().st_size > 1000, f"Invalid figure: {fp}"
 
     print("[PASS] output JSON and figure checks")
 

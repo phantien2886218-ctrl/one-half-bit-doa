@@ -19,6 +19,7 @@ Building on:
 - `2027-02/` — Unknown/time-varying sensor power with causal zero-rate threshold tracking (`february_threshold.py`).
 - `2027-03/` — 12-source sparse-array comparison: direct coarray MUSIC vs. 2025 map inversion (`march_sparse.py`).
 - `2027-04/` — 300-trial sparse-array Monte Carlo with 1-bit baselines, causal zero-rate tracking on sparse arrays, high-correlation stress tests, and dissertation draft (`april_monte_carlo.py`, `sparse_extensions.py`, `april2027_draft.md`).
+- `2027-05_upgrades/` — IEEE TSP-grade upgrades: blind per-sensor power/threshold calibration & asymmetric CRB (`upgrade1_blind_calibration.py`), Ledoit-Wolf pre-inversion shrinkage + PSD coarray estimator (`upgrade2_shrink_psd_coarray.py`), and 500-trial 1/1.5/2-bit sparse benchmarks + CPU runtime comparison (`upgrade3_ieee_benchmark.py`, `upgrades_summary.md`).
 - `预备/` — Exploratory studies and earlier thesis draft (`experiments.py`, `threshold_study.py`, `thesis/`).
 
 ## Dependencies

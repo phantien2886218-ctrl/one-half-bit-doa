@@ -122,6 +122,14 @@ class CoarrayMUSIC:
         self.lag_pairs = [
             pairs[lag] for lag in range(-self.half_length, self.half_length + 1)
         ]
+        n_phys = len(self.positions)
+        lag_mat = np.zeros((2 * self.half_length + 1, n_phys * n_phys), dtype=float)
+        for lag_index, lag_list in enumerate(self.lag_pairs):
+            weight = 1.0 / len(lag_list)
+            for i, j in lag_list:
+                lag_mat[lag_index, i * n_phys + j] = weight
+        self._lag_matrix = lag_mat
+        self._hankel_idx = np.arange(sub_len)[:, None] + np.arange(sub_len)[None, :]
         virtual_index = np.arange(sub_len, dtype=float)
         ang = np.deg2rad(self.grid_deg)
         self.manifold = np.exp(
@@ -129,16 +137,9 @@ class CoarrayMUSIC:
         )
 
     def smoothed_covariance(self, cov: np.ndarray) -> np.ndarray:
-        half = self.half_length
-        coarray = np.empty(2 * half + 1, dtype=complex)
-        for lag_index, pairs in enumerate(self.lag_pairs):
-            coarray[lag_index] = np.mean([cov[i, j] for i, j in pairs])
-        sub_len = half + 1
-        smoothed = np.zeros((sub_len, sub_len), dtype=complex)
-        for start in range(sub_len):
-            block = coarray[start : start + sub_len]
-            smoothed += np.outer(block, block.conj())
-        smoothed /= sub_len
+        coarray = self._lag_matrix @ np.asarray(cov, dtype=complex).reshape(-1)
+        hankel = coarray[self._hankel_idx]
+        smoothed = (hankel @ hankel.conj().T) / (self.half_length + 1)
         return 0.5 * (smoothed + smoothed.conj().T)
 
     def spectrum(self, cov: np.ndarray) -> np.ndarray:

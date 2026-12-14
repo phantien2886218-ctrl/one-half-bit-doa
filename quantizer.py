@@ -24,6 +24,12 @@ _STD_NORM = NormalDist()
 _GL_X, _GL_W = np.polynomial.legendre.leggauss(64)
 
 
+def norm_pdf(x: float) -> float:
+    """Standard normal probability density function."""
+    x = float(x)
+    return math.exp(-0.5 * x * x) / math.sqrt(2.0 * math.pi)
+
+
 def norm_cdf(x: float) -> float:
     """Standard normal cumulative distribution function."""
     return 0.5 * math.erfc(-float(x) / math.sqrt(2.0))
@@ -399,3 +405,577 @@ def multinomial_information(u: float, rho: float) -> float:
     if zero > 1e-15:
         info += (d_zero * d_zero) / zero
     return float(info)
+
+
+# ---------------------------------------------------------------------------
+# Upgrade 1: Asymmetric dual-threshold 1.5-bit map, blind calibration & CRB
+# ---------------------------------------------------------------------------
+
+
+def _bvn_lower_orthant_asym(u_j: float, u_k: float, rho: float) -> float:
+    """Phi_2(-u_j, -u_k; rho) = P(X <= -u_j, Y <= -u_k) for u_j, u_k >= 0."""
+    u_j = float(u_j)
+    u_k = float(u_k)
+    if u_j < 0.0 or u_k < 0.0:
+        raise ValueError("normalized thresholds must be non-negative")
+    r = float(np.clip(rho, -1.0, 1.0))
+    if u_j == 0.0 and u_k == 0.0:
+        return 0.25 + math.asin(r) / (2.0 * math.pi)
+    if r >= 1.0 - 1e-12:
+        return norm_cdf(-max(u_j, u_k))
+    if r <= -1.0 + 1e-12:
+        return 0.0
+    if r == 0.0:
+        return norm_cdf(-u_j) * norm_cdf(-u_k)
+    half = 0.5 * math.asin(r)
+    thetas = half * (_GL_X + 1.0)
+    cos2 = np.maximum(np.cos(thetas) ** 2, 1e-300)
+    one_plus = np.maximum(1.0 + np.sin(thetas), 1e-300)
+    exponent = ((u_j - u_k) ** 2) / (2.0 * cos2) + (u_j * u_k) / one_plus
+    integral = half * float(np.dot(_GL_W, np.exp(-np.minimum(exponent, 700.0))))
+    return norm_cdf(-u_j) * norm_cdf(-u_k) + integral / (2.0 * math.pi)
+
+
+def g_asymmetric(
+    rho: np.ndarray | float,
+    u_j: np.ndarray | float,
+    u_k: np.ndarray | float,
+) -> np.ndarray:
+    """Output correlation E[Q(X, u_j) Q(Y, u_k)] for asymmetric thresholds."""
+    r_arr, uj_arr, uk_arr = np.broadcast_arrays(
+        np.asarray(rho, dtype=float),
+        np.asarray(u_j, dtype=float),
+        np.asarray(u_k, dtype=float),
+    )
+    if np.any(uj_arr < 0.0) or np.any(uk_arr < 0.0):
+        raise ValueError("normalized thresholds must be non-negative")
+    shape = r_arr.shape
+    r = np.clip(r_arr.ravel(), -1.0, 1.0)
+    uj = uj_arr.ravel()
+    uk = uk_arr.ravel()
+
+    half = 0.5 * np.arcsin(r)[:, None]
+    thetas = half * (_GL_X[None, :] + 1.0)
+    cos2 = np.maximum(np.cos(thetas) ** 2, 1e-300)
+    sin_t = np.sin(thetas)
+    one_plus = np.maximum(1.0 + sin_t, 1e-300)
+    one_minus = np.maximum(1.0 - sin_t, 1e-300)
+
+    diff_sq = ((uj - uk) ** 2)[:, None] / (2.0 * cos2)
+    prod = (uj * uk)[:, None]
+    e1 = np.minimum(diff_sq + prod / one_plus, 700.0)
+    e2 = np.minimum(diff_sq + prod / one_minus, 700.0)
+    integrand = np.exp(-e1) + np.exp(-e2)
+    out = (half[:, 0] / math.pi) * (integrand @ _GL_W)
+
+    pos_mask = r >= 1.0 - 1e-12
+    neg_mask = r <= -1.0 + 1e-12
+    if np.any(pos_mask):
+        max_u = np.maximum(uj[pos_mask], uk[pos_mask])
+        out[pos_mask] = np.array([2.0 * norm_sf(float(val)) for val in max_u])
+    if np.any(neg_mask):
+        max_u = np.maximum(uj[neg_mask], uk[neg_mask])
+        out[neg_mask] = np.array([-2.0 * norm_sf(float(val)) for val in max_u])
+    zero_mask = r == 0.0
+    if np.any(zero_mask):
+        out[zero_mask] = 0.0
+    return out.reshape(shape)
+
+
+def dg_drho_asymmetric(
+    rho: np.ndarray | float,
+    u_j: np.ndarray | float,
+    u_k: np.ndarray | float,
+) -> np.ndarray:
+    """Exact Price derivative dg(rho, u_j, u_k)/drho."""
+    r_arr, uj_arr, uk_arr = np.broadcast_arrays(
+        np.asarray(rho, dtype=float),
+        np.asarray(u_j, dtype=float),
+        np.asarray(u_k, dtype=float),
+    )
+    r = np.clip(r_arr, -0.9999, 0.9999)
+    one_minus_r2 = np.maximum(1.0 - r * r, 1e-12)
+    diff_sq = ((uj_arr - uk_arr) ** 2) / (2.0 * one_minus_r2)
+    prod = uj_arr * uk_arr
+    e1 = np.minimum(diff_sq + prod / np.maximum(1.0 + r, 1e-12), 700.0)
+    e2 = np.minimum(diff_sq + prod / np.maximum(1.0 - r, 1e-12), 700.0)
+    return (np.exp(-e1) + np.exp(-e2)) / (math.pi * np.sqrt(one_minus_r2))
+
+
+def invert_asymmetric(
+    values: np.ndarray | float,
+    u_j: np.ndarray | float,
+    u_k: np.ndarray | float,
+    tol: float = 1e-11,
+    max_iter: int = 20,
+) -> np.ndarray:
+    """Vectorized safeguarded Newton-Bisection inversion of g(rho, u_j, u_k) = y."""
+    y_arr, uj_arr, uk_arr = np.broadcast_arrays(
+        np.asarray(values, dtype=float),
+        np.asarray(u_j, dtype=float),
+        np.asarray(u_k, dtype=float),
+    )
+    shape = y_arr.shape
+    y = y_arr.ravel()
+    uj = uj_arr.ravel()
+    uk = uk_arr.ravel()
+
+    max_u = np.maximum(uj, uk)
+    g_max = np.array([2.0 * norm_sf(float(val)) for val in max_u], dtype=float)
+    y_clipped = np.clip(y, -g_max, g_max)
+
+    lo = -np.ones_like(y_clipped)
+    hi = np.ones_like(y_clipped)
+    slope0 = (2.0 / math.pi) * np.exp(-0.5 * (uj * uj + uk * uk))
+    rho = np.clip(y_clipped / np.maximum(slope0, 1e-12), -0.95, 0.95)
+
+    at_pos = y_clipped >= g_max - 1e-14
+    at_neg = y_clipped <= -g_max + 1e-14
+    at_zero = np.abs(y_clipped) <= 1e-15
+    done = at_pos | at_neg | at_zero
+    rho[at_pos] = 1.0
+    rho[at_neg] = -1.0
+    rho[at_zero] = 0.0
+
+    for _ in range(max_iter):
+        active = ~done
+        if not np.any(active):
+            break
+        r_act = rho[active]
+        uj_act = uj[active]
+        uk_act = uk[active]
+        f_val = g_asymmetric(r_act, uj_act, uk_act) - y_clipped[active]
+
+        lo_act = lo[active]
+        hi_act = hi[active]
+        lo_act = np.where(f_val < 0.0, r_act, lo_act)
+        hi_act = np.where(f_val > 0.0, r_act, hi_act)
+        lo[active] = lo_act
+        hi[active] = hi_act
+
+        converged = (np.abs(f_val) < tol) | ((hi_act - lo_act) < tol)
+        df = np.maximum(dg_drho_asymmetric(r_act, uj_act, uk_act), 1e-12)
+        cand = r_act - f_val / df
+        bad = (cand <= lo_act) | (cand >= hi_act) | ~np.isfinite(cand)
+        cand = np.where(bad, 0.5 * (lo_act + hi_act), cand)
+        rho[active] = np.where(converged, r_act, cand)
+        done[active] = converged
+
+    return np.clip(rho, -1.0, 1.0).reshape(shape)
+
+
+def estimate_per_sensor_thresholds(
+    y: np.ndarray,
+    min_kappa: float = 1e-3,
+) -> np.ndarray:
+    """Estimate normalized threshold kappa_q = Lambda_q / sigma_q per sensor."""
+    y_arr = np.asarray(y, dtype=complex)
+    if y_arr.ndim != 2:
+        raise ValueError("y must have shape (n_sensors, n_snapshots)")
+    n_comp = 2.0 * y_arr.shape[1]
+    real_zero = np.count_nonzero(np.abs(np.real(y_arr)) <= 1e-12, axis=1)
+    imag_zero = np.count_nonzero(np.abs(np.imag(y_arr)) <= 1e-12, axis=1)
+    p0 = (real_zero + imag_zero) / n_comp
+    return np.array(
+        [max(normalized_u_from_zero_rate(float(val)), min_kappa) for val in p0],
+        dtype=float,
+    )
+
+
+def project_psd(mat: np.ndarray, min_eig: float = 1e-6) -> np.ndarray:
+    """Project a Hermitian matrix onto the PSD cone with eigenvalue floor."""
+    herm = 0.5 * (mat + mat.conj().T)
+    eigvals, eigvecs = np.linalg.eigh(herm)
+    clipped = np.maximum(eigvals, min_eig)
+    proj = (eigvecs * clipped[None, :]) @ eigvecs.conj().T
+    return 0.5 * (proj + proj.conj().T)
+
+
+def recover_blind_asymmetric(
+    y: np.ndarray,
+    lambdas: float | np.ndarray,
+    psd: bool = False,
+) -> dict[str, np.ndarray]:
+    """Blind per-sensor threshold/power estimation + asymmetric covariance recovery."""
+    y_arr = np.asarray(y, dtype=complex)
+    m_sensors, n_snapshots = y_arr.shape
+    lam_vec = np.broadcast_to(np.asarray(lambdas, dtype=float), (m_sensors,)).copy()
+    kappas = estimate_per_sensor_thresholds(y_arr)
+    sigmas = lam_vec / kappas
+
+    ry = (y_arr @ y_arr.conj().T) / n_snapshots
+    ry = 0.5 * (ry + ry.conj().T)
+
+    corr = np.eye(m_sensors, dtype=complex)
+    rows, cols = np.triu_indices(m_sensors, k=1)
+    if rows.size > 0:
+        rho_r = invert_asymmetric(np.real(ry[rows, cols]), kappas[rows], kappas[cols])
+        rho_i = invert_asymmetric(np.imag(ry[rows, cols]), kappas[rows], kappas[cols])
+        upper = rho_r + 1j * rho_i
+        corr[rows, cols] = upper
+        corr[cols, rows] = np.conj(upper)
+
+    if psd:
+        corr = project_psd(corr)
+        d = np.sqrt(np.maximum(np.real(np.diag(corr)), 1e-12))
+        corr = corr / np.outer(d, d)
+        corr = 0.5 * (corr + corr.conj().T)
+        np.fill_diagonal(corr, 1.0 + 0j)
+
+    cov = (sigmas[:, None] * corr) * sigmas[None, :]
+    cov = 0.5 * (cov + cov.conj().T)
+    return {
+        "kappas": kappas,
+        "sigmas": sigmas,
+        "corr_matrix": corr,
+        "cov_matrix": cov,
+    }
+
+
+def crb_threshold_and_std(
+    kappa: float,
+    sigma: float,
+    n_snapshots: int,
+) -> dict[str, float]:
+    """Closed-form CRB for zero-rate threshold kappa_hat and blind std sigma_hat."""
+    kappa = float(kappa)
+    sigma = float(sigma)
+    if kappa <= 0.0:
+        raise ValueError("kappa must be positive for blind power CRB")
+    p0 = 1.0 - 2.0 * norm_sf(kappa)
+    phi = norm_pdf(kappa)
+    crb_kappa = (p0 * (1.0 - p0)) / (8.0 * n_snapshots * (phi * phi))
+    crb_sigma = ((sigma / kappa) ** 2) * crb_kappa
+    return {
+        "p0": p0,
+        "crb_kappa": crb_kappa,
+        "std_kappa": math.sqrt(crb_kappa),
+        "crb_sigma": crb_sigma,
+        "std_sigma": math.sqrt(crb_sigma),
+        "rel_std_sigma": math.sqrt(crb_sigma) / sigma,
+    }
+
+
+def asymptotic_var_asymmetric_rho(
+    rho: float,
+    u_j: float,
+    u_k: float,
+    n_snapshots: int,
+) -> dict[str, float]:
+    """Closed-form delta-method asymptotic variance for plug-in asymmetric rho_hat."""
+    r = float(np.clip(rho, -0.999, 0.999))
+    u_j = float(u_j)
+    u_k = float(u_k)
+    phi_pos = _bvn_lower_orthant_asym(u_j, u_k, r)
+    phi_neg = _bvn_lower_orthant_asym(u_j, u_k, -r)
+    g_val = 2.0 * (phi_pos - phi_neg)
+    second = 2.0 * (phi_pos + phi_neg)
+    var_s = max(second - g_val * g_val, 1e-15)
+
+    p0_j = 1.0 - 2.0 * norm_sf(u_j)
+    p0_k = 1.0 - 2.0 * norm_sf(u_k)
+    p_both_zero = max(
+        1.0 - 2.0 * norm_sf(u_j) - 2.0 * norm_sf(u_k) + 2.0 * phi_pos + 2.0 * phi_neg,
+        0.0,
+    )
+
+    sigma_mat = np.array(
+        [
+            [var_s, -g_val * p0_j, -g_val * p0_k],
+            [-g_val * p0_j, p0_j * (1.0 - p0_j), p_both_zero - p0_j * p0_k],
+            [-g_val * p0_k, p_both_zero - p0_j * p0_k, p0_k * (1.0 - p0_k)],
+        ],
+        dtype=float,
+    )
+
+    g_rho = float(dg_drho_asymmetric(r, u_j, u_k))
+    s_root = math.sqrt(1.0 - r * r)
+    g_uj = -2.0 * norm_pdf(u_j) * (
+        norm_cdf((r * u_j - u_k) / s_root) - norm_cdf((-r * u_j - u_k) / s_root)
+    )
+    g_uk = -2.0 * norm_pdf(u_k) * (
+        norm_cdf((r * u_k - u_j) / s_root) - norm_cdf((-r * u_k - u_j) / s_root)
+    )
+    duj_dp0 = 1.0 / max(2.0 * norm_pdf(u_j), 1e-12)
+    duk_dp0 = 1.0 / max(2.0 * norm_pdf(u_k), 1e-12)
+    grad = np.array(
+        [1.0 / g_rho, -(g_uj / g_rho) * duj_dp0, -(g_uk / g_rho) * duk_dp0],
+        dtype=float,
+    )
+
+    var_known_u = var_s / (2.0 * n_snapshots * g_rho * g_rho)
+    var_plug_in = float(grad @ sigma_mat @ grad) / (2.0 * n_snapshots)
+    return {
+        "var_known_u": var_known_u,
+        "std_known_u": math.sqrt(max(var_known_u, 0.0)),
+        "var_plug_in": var_plug_in,
+        "std_plug_in": math.sqrt(max(var_plug_in, 0.0)),
+        "g_rho": g_rho,
+        "g_uj": g_uj,
+        "g_uk": g_uk,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Upgrade 2: Zero-lag coarray bias & Ledoit-Wolf shrinkage + PSD projection
+# ---------------------------------------------------------------------------
+
+
+def coarray_zero_lag_bias(kappa: float) -> dict[str, float]:
+    """Explicit zero-lag bias (1 - p0) - c in the 1.5-bit difference coarray."""
+    kappa = float(kappa)
+    c = (2.0 / math.pi) * math.exp(-(kappa * kappa))
+    p0 = 1.0 - 2.0 * norm_sf(kappa)
+    diag_var = 1.0 - p0
+    excess = diag_var - c
+    return {
+        "kappa": kappa,
+        "linear_slope_c": c,
+        "p0": p0,
+        "diag_var": diag_var,
+        "zero_lag_excess": excess,
+        "effective_noise_floor": excess / c,
+    }
+
+
+def ledoit_wolf_shrink_cov(y: np.ndarray) -> tuple[np.ndarray, float]:
+    """Parameter-free Ledoit-Wolf shrinkage of quantized covariance toward mu * I."""
+    y_arr = np.asarray(y, dtype=complex)
+    m_sensors, n_snapshots = y_arr.shape
+    s_mat = (y_arr @ y_arr.conj().T) / n_snapshots
+    s_mat = 0.5 * (s_mat + s_mat.conj().T)
+    mu = float(np.real(np.trace(s_mat))) / m_sensors
+    target = mu * np.eye(m_sensors, dtype=complex)
+    diff = s_mat - target
+    denom = float(np.sum(np.abs(diff) ** 2))
+    if denom <= 1e-15 or n_snapshots <= 1:
+        return s_mat, 0.0
+    norms2 = np.sum(np.abs(y_arr) ** 2, axis=0)
+    num = (float(np.sum(norms2**2)) - n_snapshots * float(np.sum(np.abs(s_mat) ** 2))) / (
+        n_snapshots * n_snapshots
+    )
+    lam = float(np.clip(num / denom, 0.0, 1.0))
+    shrunk = (1.0 - lam) * s_mat + lam * target
+    return 0.5 * (shrunk + shrunk.conj().T), lam
+
+
+def recover_shrink_psd(
+    y: np.ndarray,
+    u: float,
+    min_eig: float = 1e-6,
+) -> tuple[np.ndarray, float]:
+    """Ledoit-Wolf pre-inversion shrinkage + exact map inversion + PSD projection."""
+    ry_shrunk, lam = ledoit_wolf_shrink_cov(y)
+    recovered = recover_closed_form(ry_shrunk, u)
+    return project_psd(recovered, min_eig=min_eig), lam
+
+
+# ---------------------------------------------------------------------------
+# Upgrade 3: 2-bit quantizer, exact 2-bit map & TSP 2025 Algorithm 1
+# ---------------------------------------------------------------------------
+
+
+def quantize_real_2bit(x: np.ndarray, alpha: float) -> np.ndarray:
+    """Symmetric 4-level 2-bit quantizer {-3, -1, +1, +3} (TSP 2025 eq. 4)."""
+    x_arr = np.asarray(x, dtype=float)
+    y = np.where(x_arr >= 0.0, 1.0, -1.0)
+    y[x_arr >= alpha] = 3.0
+    y[x_arr < -alpha] = -3.0
+    return y
+
+
+def quantize_complex_2bit(x: np.ndarray, alpha: float) -> np.ndarray:
+    """Quantize real and imaginary parts with 2-bit rule and scale by 1/sqrt(2)."""
+    real_q = quantize_real_2bit(np.real(x), alpha)
+    imag_q = quantize_real_2bit(np.imag(x), alpha)
+    return (real_q + 1j * imag_q) / math.sqrt(2.0)
+
+
+def g_two_bit(rho: np.ndarray | float, u: float) -> np.ndarray:
+    """Exact 2-bit correlation via Q_2(x, u) = Q_1.5(x, 0) + 2 Q_1.5(x, u)."""
+    u = float(u)
+    return (
+        g_asymmetric(rho, 0.0, 0.0)
+        + 4.0 * g_asymmetric(rho, 0.0, u)
+        + 4.0 * g_asymmetric(rho, u, u)
+    )
+
+
+def dg_drho_two_bit(rho: np.ndarray | float, u: float) -> np.ndarray:
+    """Exact Price derivative of the 2-bit correlation map."""
+    u = float(u)
+    return (
+        dg_drho_asymmetric(rho, 0.0, 0.0)
+        + 4.0 * dg_drho_asymmetric(rho, 0.0, u)
+        + 4.0 * dg_drho_asymmetric(rho, u, u)
+    )
+
+
+class TwoBitCorrelationTable:
+    """Vectorized grid interpolant for the exact 2-bit correlation map."""
+
+    def __init__(
+        self,
+        u_max: float = 2.5,
+        n_u: int = 101,
+        n_rho: int = 801,
+    ) -> None:
+        self.u_grid = np.linspace(0.0, u_max, n_u)
+        self.rho_grid = np.linspace(-0.9995, 0.9995, n_rho)
+        phi_00 = _bvn_lower_orthant_grid(np.array([0.0]), self.rho_grid)[0]
+        g_00 = 2.0 * (phi_00 - phi_00[::-1])[None, :]
+        phi_uu = _bvn_lower_orthant_grid(self.u_grid, self.rho_grid)
+        g_uu = 2.0 * (phi_uu - phi_uu[:, ::-1])
+
+        r_arr = self.rho_grid
+        half = 0.5 * np.arcsin(r_arr)[:, None]
+        thetas = half * (_GL_X[None, :] + 1.0)
+        cos2 = np.maximum(np.cos(thetas) ** 2, 1e-300)
+        diff_sq = (self.u_grid[:, None, None] ** 2) / (2.0 * cos2)[None, :, :]
+        integrand = 2.0 * np.exp(-np.minimum(diff_sq, 700.0))
+        g_0u = (half[None, :, 0] / math.pi) * np.tensordot(integrand, _GL_W, axes=([2], [0]))
+
+        self.g_table = np.maximum.accumulate(g_00 + 4.0 * g_0u + 4.0 * g_uu, axis=1)
+
+    def _at_u(self, u: float) -> np.ndarray:
+        u = float(np.clip(u, self.u_grid[0], self.u_grid[-1]))
+        idx = int(np.searchsorted(self.u_grid, u))
+        if idx <= 0:
+            return self.g_table[0]
+        if idx >= len(self.u_grid):
+            return self.g_table[-1]
+        u0 = self.u_grid[idx - 1]
+        u1 = self.u_grid[idx]
+        w = 0.0 if u1 == u0 else (u - u0) / (u1 - u0)
+        return (1.0 - w) * self.g_table[idx - 1] + w * self.g_table[idx]
+
+    def g(self, rho: np.ndarray, u: float) -> np.ndarray:
+        return np.interp(np.asarray(rho, dtype=float), self.rho_grid, self._at_u(u))
+
+    def invert(self, values: np.ndarray, u: float) -> np.ndarray:
+        line = self._at_u(u)
+        vals = np.clip(np.asarray(values, dtype=float), line[0], line[-1])
+        return np.interp(vals, line, self.rho_grid)
+
+
+_TWO_BIT_TABLE: TwoBitCorrelationTable | None = None
+
+
+def two_bit_table() -> TwoBitCorrelationTable:
+    global _TWO_BIT_TABLE
+    if _TWO_BIT_TABLE is None:
+        _TWO_BIT_TABLE = TwoBitCorrelationTable()
+    return _TWO_BIT_TABLE
+
+
+def recover_two_bit(ry: np.ndarray, u: float) -> np.ndarray:
+    """Invert 2-bit sample covariance to normalized spatial correlation."""
+    tab = two_bit_table()
+    rho_r = tab.invert(np.real(ry), u)
+    rho_i = tab.invert(np.imag(ry), u)
+    recovered = rho_r + 1j * rho_i
+    recovered = 0.5 * (recovered + recovered.conj().T)
+    np.fill_diagonal(recovered, 1.0 + 0j)
+    return recovered
+
+
+def _hermite_even_on_the_fly(x: float, n: int) -> float:
+    """Physicists' Hermite H_{2n}(x) computed from scratch via 3-term recurrence."""
+    if n == 0:
+        return 1.0
+    h_prev = 1.0
+    h_curr = 2.0 * x
+    for m in range(1, 2 * n):
+        h_next = 2.0 * x * h_curr - 2.0 * m * h_prev
+        h_prev, h_curr = h_curr, h_next
+    return h_curr
+
+
+def recover_tsp_algorithm1(
+    y: np.ndarray,
+    kappa: float,
+    order: int = 10,
+    max_iter: int = 200,
+    step_size: float = 0.1,
+    tol: float = 1e-6,
+    precompute_hermite: bool = False,
+) -> np.ndarray:
+    """Faithful implementation of TSP 2025 Algorithm 1 (real-augmented GD)."""
+    y_arr = np.asarray(y, dtype=complex)
+    m_sensors, n_snapshots = y_arr.shape
+    v = math.sqrt(2.0) * np.real(y_arr)
+    b = math.sqrt(2.0) * np.imag(y_arr)
+    y_tilde = np.vstack([v, b])
+    ry_tilde = (y_tilde @ y_tilde.T) / n_snapshots
+
+    x = float(kappa) / math.sqrt(2.0)
+    prefactor = (2.0 / math.pi) * math.exp(-(float(kappa) ** 2))
+
+    if precompute_hermite:
+        h_prev = 1.0
+        h_even = [1.0]
+        if order >= 1:
+            h_curr = math.sqrt(2.0) * x
+            for m in range(1, 2 * order):
+                h_next = (
+                    math.sqrt(2.0 / (m + 1)) * x * h_curr
+                    - math.sqrt(m / (m + 1)) * h_prev
+                )
+                h_prev, h_curr = h_curr, h_next
+                if (m + 1) % 2 == 0:
+                    h_even.append(h_curr)
+        coeffs = [prefactor * (h_even[n] ** 2) / (2 * n + 1) for n in range(order + 1)]
+        d_coeffs = [prefactor * (h_even[n] ** 2) for n in range(order + 1)]
+
+    rx_tilde = np.eye(2 * m_sensors, dtype=float)
+    for j in range(2 * m_sensors):
+        for k in range(j + 1, 2 * m_sensors):
+            target = float(ry_tilde[j, k])
+            rho = float(np.clip(target / prefactor, -0.95, 0.95))
+            prev_loss = math.inf
+            for _ in range(max_iter):
+                if precompute_hermite:
+                    f_val = 0.0
+                    df_val = 0.0
+                    r_pow = rho
+                    r_sq = rho * rho
+                    r_even = 1.0
+                    for n in range(order + 1):
+                        f_val += coeffs[n] * r_pow
+                        df_val += d_coeffs[n] * r_even
+                        r_pow *= r_sq
+                        r_even *= r_sq
+                else:
+                    f_val = 0.0
+                    df_val = 0.0
+                    four_pow = 1.0
+                    fact_2n = 1.0
+                    r_pow = rho
+                    r_sq = rho * rho
+                    r_even = 1.0
+                    for n in range(order + 1):
+                        if n > 0:
+                            four_pow *= 4.0
+                            fact_2n *= (2 * n - 1) * (2 * n)
+                        h2n = _hermite_even_on_the_fly(x, n)
+                        base = prefactor * (h2n * h2n) / (four_pow * fact_2n)
+                        f_val += (base / (2 * n + 1)) * r_pow
+                        df_val += base * r_even
+                        r_pow *= r_sq
+                        r_even *= r_sq
+                diff = f_val - target
+                loss = diff * diff
+                if abs(loss - prev_loss) < tol:
+                    break
+                prev_loss = loss
+                rho = float(np.clip(rho - step_size * (2.0 * diff * df_val), -1.0, 1.0))
+            rx_tilde[j, k] = rho
+            rx_tilde[k, j] = rho
+
+    r_uu = rx_tilde[:m_sensors, :m_sensors]
+    r_ii = rx_tilde[m_sensors:, m_sensors:]
+    r_ui = rx_tilde[:m_sensors, m_sensors:]
+    rx_bar = 0.5 * (r_uu + r_ii - 1j * (r_ui - r_ui.T))
+    rx_bar = 0.5 * (rx_bar + rx_bar.conj().T)
+    np.fill_diagonal(rx_bar, 1.0 + 0j)
+    return rx_bar
