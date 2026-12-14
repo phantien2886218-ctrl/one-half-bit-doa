@@ -48,7 +48,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 HERE = Path(__file__).resolve().parent
 FIG = HERE / "figures"
 OUT = HERE / "results" / "april_monte_carlo.json"
-N_TRIALS = 100
+N_TRIALS = 300
 
 
 def max_correlation() -> list[dict]:
@@ -104,8 +104,10 @@ def collect(rng: np.random.Generator) -> dict:
 
 def _styles():
     return {
-        "direct": ("Direct", "#d95f02", "--", "o", "white"),
-        "recon": ("Recon, 2025 map", "#1b9e77", "-", "s", "#1b9e77"),
+        "direct_1bit": ("Direct 1-bit", "#7570b3", ":", "v", "white"),
+        "recon_1bit": ("Recon 1-bit", "#7570b3", "-", "^", "#7570b3"),
+        "direct": ("Direct 1.5-bit", "#d95f02", "--", "o", "white"),
+        "recon": ("Recon 1.5-bit (2025)", "#1b9e77", "-", "s", "#1b9e77"),
     }
 
 
@@ -157,9 +159,9 @@ def plot_failure(rows: list[dict]) -> None:
     axes[1, 0].set_ylabel("Failure rate (error > 5°)")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(
-        handles, labels, loc="upper center", ncol=2, fontsize=8, frameon=False, handlelength=3.2
+        handles, labels, loc="upper center", ncol=4, fontsize=8, frameon=False, handlelength=2.8
     )
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.93))
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.92))
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "failure_vs_snapshots.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
@@ -187,11 +189,12 @@ def plot_snr_failure(rows: list[dict]) -> None:
         ax.set_ylim(-0.02, 1.02)
         ax.grid(True, alpha=0.3)
         low = chosen[0]
-        rate = low["direct"]["failure_rate_gt5"]
+        r_15 = low["direct"]["failure_rate_gt5"]
+        r_1b = low["direct_1bit"]["failure_rate_gt5"]
         ax.text(
             0.97,
             0.95,
-            f"both {rate:.2f} at {low['snr_db']:.0f} dB\n0 from −5 dB",
+            f"−10 dB: 1.5-bit {r_15:.2f}, 1-bit {r_1b:.2f}",
             transform=ax.transAxes,
             ha="right",
             va="top",
@@ -201,9 +204,9 @@ def plot_snr_failure(rows: list[dict]) -> None:
     axes[0].set_ylabel("Failure rate (error > 5°)")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(
-        handles, labels, loc="upper center", ncol=2, fontsize=8, frameon=False, handlelength=3.2
+        handles, labels, loc="upper center", ncol=4, fontsize=8, frameon=False, handlelength=2.8
     )
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.88))
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.87))
     fig.savefig(FIG / "failure_vs_snr.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 

@@ -291,8 +291,29 @@ def check_outputs() -> None:
             fpath = folder / fig_rel
             assert fpath.exists() and fpath.stat().st_size > 1000, f"Invalid figure: {fpath}"
 
-    # Cross-check April's earlier_months_failure_rates consistency with Nov-Feb JSONs
+    # Cross-check April's 300-trial 1-bit + 1.5-bit structure and earlier_months_failure_rates
     april = loaded["2027-04"]
+    assert april["n_trials"] == 300, f"Expected 300 trials in April, got {april['n_trials']}"
+    for sweep_key in ("snr_sweep_200_snapshots", "snapshot_sweep"):
+        for row in april[sweep_key]:
+            assert "direct_1bit" in row and "recon_1bit" in row, (
+                f"Missing 1-bit baselines in April {sweep_key}"
+            )
+    for sweep_key in ("snr_sweep_200_snapshots", "snapshot_sweep"):
+        for row in loaded["2027-03"][sweep_key]:
+            assert "direct_1bit" in row and "recon_1bit" in row, (
+                f"Missing 1-bit baselines in March {sweep_key}"
+            )
+
+    ext_path = bootstrap.MONTHS["2027-04"] / "results" / "sparse_extensions.json"
+    assert ext_path.exists(), f"Missing JSON: {ext_path}"
+    ext = json.loads(ext_path.read_text(encoding="utf-8"))
+    _assert_all_finite(ext, "sparse_extensions")
+    assert "sparse_tracking" in ext and "high_corr_stress" in ext
+    for fig_name in ("sparse_tracking.png", "high_corr_k6_asym.png", "high_corr_k12_asym.png"):
+        fpath = bootstrap.MONTHS["2027-04"] / "figures" / fig_name
+        assert fpath.exists() and fpath.stat().st_size > 1000, f"Invalid figure: {fpath}"
+
     earlier = april["earlier_months_failure_rates"]
     ula_snrs = [row["snr_db"] for row in loaded["2026-11"]["section_v_e_snr"]["curve"]]
     assert ula_snrs == [-10, -5, 0, 5, 10, 15, 20], f"Unexpected ULA SNR grid: {ula_snrs}"

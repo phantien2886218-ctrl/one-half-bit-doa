@@ -36,7 +36,7 @@ from arrays import (
     source_angles,
     theoretical_correlation,
 )
-from quantizer import quantize_complex, recover_closed_form
+from quantizer import quantize_complex, recover_closed_form, recover_one_bit
 from ula_baseline import component_threshold, sample_covariance
 
 warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -80,16 +80,22 @@ def one_setting(
     music = CoarrayMUSIC(positions, N_SOURCES)
     alpha = component_threshold(N_SOURCES, snr_db, KAPPA)
     truth = theoretical_correlation(positions, angles, snr_db)
-    buckets = {key: [] for key in ("unquantized", "direct", "recon")}
-    corr = {key: [] for key in ("direct", "recon")}
+    buckets = {key: [] for key in ("unquantized", "direct_1bit", "recon_1bit", "direct", "recon")}
+    corr = {key: [] for key in ("direct_1bit", "recon_1bit", "direct", "recon")}
     for _ in range(n_trials):
         snapshots = simulate_snapshots(positions, angles, snr_db, n_snapshots, rng)
         unquantized = sample_covariance(snapshots)
+        one_bit = sample_covariance(quantize_complex(snapshots, 0.0))
+        one_bit_rec = recover_one_bit(one_bit)
         quantized = sample_covariance(quantize_complex(snapshots, alpha))
         recovered = recover_closed_form(quantized, KAPPA)
         buckets["unquantized"].append(rmse(music.estimate(unquantized), angles))
+        buckets["direct_1bit"].append(rmse(music.estimate(one_bit), angles))
+        buckets["recon_1bit"].append(rmse(music.estimate(one_bit_rec), angles))
         buckets["direct"].append(rmse(music.estimate(quantized), angles))
         buckets["recon"].append(rmse(music.estimate(recovered), angles))
+        corr["direct_1bit"].append(off_diagonal_error(one_bit, truth))
+        corr["recon_1bit"].append(off_diagonal_error(one_bit_rec, truth))
         corr["direct"].append(off_diagonal_error(quantized, truth))
         corr["recon"].append(off_diagonal_error(recovered, truth))
     summary = {}
@@ -143,8 +149,10 @@ def collect(rng: np.random.Generator, n_trials: int = N_TRIALS) -> dict:
 def _styles():
     return {
         "unquantized": ("Unquantized", "#222222", "-", "o", "#222222"),
-        "direct": ("Direct", "#d95f02", "--", "s", "white"),
-        "recon": ("Recon, 2025 map", "#1b9e77", "-", "^", "#1b9e77"),
+        "direct_1bit": ("Direct 1-bit", "#7570b3", ":", "v", "white"),
+        "recon_1bit": ("Recon 1-bit", "#7570b3", "-", "^", "#7570b3"),
+        "direct": ("Direct 1.5-bit", "#d95f02", "--", "s", "white"),
+        "recon": ("Recon 1.5-bit (2025)", "#1b9e77", "-", "D", "#1b9e77"),
     }
 
 
@@ -185,7 +193,7 @@ def plot_snr(rows: list[dict], fig_dir: Path = FIG) -> None:
     axes[0].set_ylabel("Median direction error (degrees)")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, fontsize=8, frameon=False, handlelength=3.2)
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.90))
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.87))
     fig_dir.mkdir(parents=True, exist_ok=True)
     fig.savefig(fig_dir / "doa_vs_snr.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
@@ -225,7 +233,7 @@ def plot_snapshots(rows: list[dict], fig_dir: Path = FIG) -> None:
     axes[1, 0].set_ylabel("Median direction error (degrees)")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, fontsize=8, frameon=False, handlelength=3.2)
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.93))
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.90))
     fig_dir.mkdir(parents=True, exist_ok=True)
     fig.savefig(fig_dir / "doa_vs_snapshots.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
