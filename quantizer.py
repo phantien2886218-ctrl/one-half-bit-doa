@@ -979,3 +979,50 @@ def recover_tsp_algorithm1(
     rx_bar = 0.5 * (rx_bar + rx_bar.conj().T)
     np.fill_diagonal(rx_bar, 1.0 + 0j)
     return rx_bar
+
+
+# ---------------------------------------------------------------------------
+# Comparator DC-offset non-ideality helpers & first-order immunity analysis
+# ---------------------------------------------------------------------------
+
+
+def quantize_complex_with_offset(
+    x: np.ndarray,
+    alpha: float | np.ndarray,
+    dc_offset_real: float | np.ndarray = 0.0,
+    dc_offset_imag: float | np.ndarray = 0.0,
+) -> np.ndarray:
+    """1.5-bit quantization with per-rail comparator DC offset x_rail + delta."""
+    x_arr = np.asarray(x, dtype=complex)
+    off_r = np.asarray(dc_offset_real, dtype=float)
+    off_i = np.asarray(dc_offset_imag, dtype=float)
+    if off_r.ndim == 1 and x_arr.ndim == 2:
+        off_r = off_r[:, None]
+    if off_i.ndim == 1 and x_arr.ndim == 2:
+        off_i = off_i[:, None]
+    lvl = np.asarray(alpha, dtype=float)
+    if lvl.ndim == 1 and x_arr.ndim == 2:
+        lvl = lvl[:, None]
+    real = quantize_real(np.real(x_arr) + off_r, lvl)
+    imag = quantize_real(np.imag(x_arr) + off_i, lvl)
+    return (real + 1j * imag) / math.sqrt(2.0)
+
+
+def zero_rate_with_dc_offset(kappa: float, delta_norm: float) -> dict[str, float]:
+    """Exact and 2nd-order Taylor zero-zone probability under normalized DC offset."""
+    kappa = float(kappa)
+    d = float(delta_norm)
+    p0_exact = norm_cdf(kappa - d) - norm_cdf(-kappa - d)
+    p0_zero = 1.0 - 2.0 * norm_sf(kappa)
+    p0_taylor2 = p0_zero - kappa * norm_pdf(kappa) * (d * d)
+    kappa_hat = normalized_u_from_zero_rate(p0_exact)
+    return {
+        "kappa": kappa,
+        "delta_norm": d,
+        "p0_zero_offset": p0_zero,
+        "p0_exact": p0_exact,
+        "p0_taylor2": p0_taylor2,
+        "kappa_hat_asymptotic": kappa_hat,
+        "kappa_bias": kappa_hat - kappa,
+        "rel_sigma_bias": (kappa / max(kappa_hat, 1e-12)) - 1.0,
+    }

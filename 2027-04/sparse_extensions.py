@@ -56,8 +56,8 @@ OUT = HERE / "results" / "sparse_extensions.json"
 
 TARGET_KAPPA = 0.4
 BLOCK_SNAPSHOTS = 200
-N_TRACK_TRIALS = 200
-N_STRESS_TRIALS = 200
+N_TRACK_TRIALS = 500
+N_STRESS_TRIALS = 500
 SNR_GRID = (-10, -5, 0, 5, 10, 15, 20)
 ARRAYS = {
     "nested": nested_positions(),

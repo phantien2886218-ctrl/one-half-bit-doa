@@ -50,7 +50,7 @@ OUT = HERE / "results" / "february_threshold.json"
 TARGET = 0.4
 N_SENSORS = 10
 BLOCK = 200
-N_TRIALS = 100
+N_TRIALS = 500
 # Two blocks at each power, so the update can be seen to settle after a jump.
 SNR_SCHEDULE = (-10.0, -10.0, 0.0, 0.0, 10.0, 10.0)
 N_SOURCES = 6

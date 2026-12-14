@@ -38,6 +38,12 @@ from arrays import (
     source_angles,
     theoretical_correlation,
 )
+from crb import (
+    exact_conditional_doa_crb_quantized,
+    stochastic_doa_crb_quantized,
+    stochastic_doa_crb_unquantized,
+)
+from exp3_nonmusic_baseline import CoarraySparseSolvers
 from quantizer import (
     _bvn_lower_orthant,
     asymptotic_var_asymmetric_rho,
@@ -68,6 +74,7 @@ from quantizer import (
     second_moment,
     tables,
     two_bit_table,
+    zero_rate_with_dc_offset,
 )
 from ula_baseline import ULAMusic, sample_covariance, uniform_angles
 
@@ -329,6 +336,53 @@ def check_arrays_and_music() -> None:
     print("[PASS] arrays and MUSIC checks")
 
 
+def check_crb_and_extensions() -> None:
+    # 1. Low-SNR (-20 dB) Bussgang CRB efficiency ratios (1.571 / 1.270 / 1.163)
+    pos_ula = np.arange(12)
+    ang_6 = uniform_angles(6)
+    p_low = np.full(6, 10.0 ** (-20.0 / 10.0))
+    crb_u = stochastic_doa_crb_unquantized(pos_ula, ang_6, p_low, 1.0, 200)["rmse_deg"]
+    for mode, kv, target_ratio in (("1bit", 0.0, math.pi / 2.0), ("1.5bit", 0.4, 1.270354), ("2bit", 0.7, 1.162685)):
+        crb_q = stochastic_doa_crb_quantized(pos_ula, ang_6, p_low, 1.0, 200, mode=mode, kappa=kv)["rmse_deg"]
+        assert abs(crb_q / crb_u - target_ratio) < 0.02, f"Low-SNR CRB ratio mismatch for {mode}: {crb_q/crb_u}"
+
+    # 2. Underdetermined sparse coarray CRB (K=12 > M=10): PD FIM and bit ordering
+    nested = nested_positions()
+    ang_12 = source_angles(12)
+    p_0 = np.ones(12)
+    cu = stochastic_doa_crb_unquantized(nested, ang_12, p_0, 1.0, 200)["rmse_deg"]
+    c2 = stochastic_doa_crb_quantized(nested, ang_12, p_0, 1.0, 200, mode="2bit", kappa=0.7)["rmse_deg"]
+    c15 = stochastic_doa_crb_quantized(nested, ang_12, p_0, 1.0, 200, mode="1.5bit", kappa=0.4)["rmse_deg"]
+    c1 = stochastic_doa_crb_quantized(nested, ang_12, p_0, 1.0, 200, mode="1bit")["rmse_deg"]
+    assert cu < c2 < c15 < c1, f"Sparse CRB bit ordering violated: {(cu, c2, c15, c1)}"
+
+    # 3. Exact conditional ULA Q-CRB finite & positive
+    rng = np.random.default_rng(999)
+    srcs = math.sqrt(0.5) * (rng.standard_normal((4, 60)) + 1j * rng.standard_normal((4, 60)))
+    cond_res = exact_conditional_doa_crb_quantized(np.arange(10), uniform_angles(4), srcs, 1.0, 0.4 * math.sqrt(2.5), mode="1.5bit")
+    assert math.isfinite(cond_res["rmse_deg"]) and cond_res["rmse_deg"] > 0.0
+
+    # 4. Unequal powers & QPSK/16-QAM unit-power normalization
+    for mod in ("qpsk", "16qam"):
+        snap_m = simulate_snapshots(np.arange(4), np.array([-10.0, 15.0]), 0.0, 20000, rng, modulation=mod)
+        emp_var = float(np.mean(np.abs(snap_m) ** 2))
+        assert abs(emp_var - 3.0) < 0.08, f"{mod} power mismatch: {emp_var}"
+
+    # 5. Comparator DC offset second-order Taylor accuracy
+    dc_chk = zero_rate_with_dc_offset(0.4, 0.05)
+    assert abs(dc_chk["p0_exact"] - dc_chk["p0_taylor2"]) < 1e-4
+
+    # 6. Coarray IAA and SPICE noiseless recovery on nested & coprime
+    for pos in (nested, coprime_positions()):
+        m = CoarrayMUSIC(pos, 12)
+        s = CoarraySparseSolvers(m, grid_step_deg=0.5)
+        cov_t = theoretical_correlation(pos, ang_12, 10.0)
+        assert rmse(s.estimate_iaa(cov_t), ang_12) < 0.5
+        assert rmse(s.estimate_spice(cov_t), ang_12) < 0.5
+
+    print("[PASS] CRB and IEEE extension checks")
+
+
 def _assert_all_finite(node, path: str = "") -> None:
     if isinstance(node, dict):
         for k, v in node.items():
@@ -459,6 +513,52 @@ def check_outputs() -> None:
             fp = up_dir / f_rel
             assert fp.exists() and fp.stat().st_size > 1000, f"Invalid figure: {fp}"
 
+    # Cross-check 500-trial unification on earlier modules
+    assert loaded["2026-11"]["section_v_e_snr"]["n_trials"] == 500
+    assert loaded["2027-02"]["n_trials"] == 500
+    assert ext["sparse_tracking"]["n_trials"] == 500
+
+    # Cross-check 2027-06_ieee_submission results & IEEE vector figures
+    ieee_dir = bootstrap.MONTHS["2027-06_ieee_submission"]
+    for j_name in (
+        "exp1_doa_crb.json",
+        "exp2_robustness_suite.json",
+        "exp3_nonmusic_baseline.json",
+        "exp4_shrink_ablation.json",
+    ):
+        jp = ieee_dir / "results" / j_name
+        assert jp.exists(), f"Missing IEEE JSON: {jp}"
+        jdata = json.loads(jp.read_text(encoding="utf-8"))
+        _assert_all_finite(jdata, j_name)
+        if j_name == "exp1_doa_crb.json":
+            for row in jdata["ula_12x6"]:
+                for m_emp, m_crb in (
+                    ("unquantized", "unquantized"),
+                    ("recon_1bit", "1bit"),
+                    ("recon_1p5", "1.5bit"),
+                    ("recon_2bit", "2bit"),
+                ):
+                    assert row["methods"][m_emp]["rmse_deg"] >= 0.95 * row["stochastic_crb_deg"][m_crb], (
+                        f"ULA SNR={row['snr_db']} {m_emp} RMSE below CRB"
+                    )
+
+    fig_dir = ROOT / "paper" / "figures"
+    stems = (
+        "fig1_ula_coarray_crb",
+        "fig2_blind_crb_and_fig9",
+        "fig3_shrink_pre_vs_post_ablation",
+        "fig4_asymptotic_zero_bias",
+        "fig5_1_1p5_2bit_sparse",
+        "fig6_nonmusic_spice_iaa",
+        "fig7_robustness_unequal_mod",
+        "fig8_robustness_dc_offset",
+        "fig9_tracking_and_runtime",
+    )
+    for stem in stems:
+        for ext_fmt in ("pdf", "eps", "png"):
+            fp = fig_dir / f"{stem}.{ext_fmt}"
+            assert fp.exists() and fp.stat().st_size > 1000, f"Invalid IEEE figure: {fp}"
+
     print("[PASS] output JSON and figure checks")
 
 
@@ -469,6 +569,7 @@ def main() -> None:
 
     check_quantizer_math()
     check_arrays_and_music()
+    check_crb_and_extensions()
     if not args.unit_only:
         check_outputs()
     print("ALL VERIFICATION CHECKS PASSED")

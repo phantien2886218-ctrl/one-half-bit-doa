@@ -198,7 +198,7 @@ def main() -> None:
     for name, n_sensors, angles, snr in anchor_specs:
         print(f"anchor {name}", flush=True)
         methods = one_configuration(
-            n_sensors, angles, snr, n_snapshots=200, n_trials=200, rng=rng
+            n_sensors, angles, snr, n_snapshots=200, n_trials=500, rng=rng
         )
         row = {
             "name": name,
@@ -225,7 +225,7 @@ def main() -> None:
     angles = uniform_angles(6)
     for snr in (-10, -5, 0, 5, 10, 15, 20):
         print(f"snr curve {snr}", flush=True)
-        methods = one_configuration(12, angles, float(snr), 200, n_trials=100, rng=rng)
+        methods = one_configuration(12, angles, float(snr), 200, n_trials=500, rng=rng)
         curve.append({"snr_db": snr, "methods": methods})
         print(
             f"  direct 1.5-bit {methods['direct_1p5']['rmse_deg']:.4f}  "
@@ -246,7 +246,7 @@ def main() -> None:
             "n_sensors": 12,
             "n_sources": 6,
             "n_snapshots": 200,
-            "n_trials": 100,
+            "n_trials": 500,
             "angles_deg": angles.tolist(),
             "curve": curve,
         },

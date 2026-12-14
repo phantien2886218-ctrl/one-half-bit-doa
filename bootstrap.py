@@ -18,6 +18,7 @@ MONTHS = {
     "2027-03": ROOT / "2027-03",
     "2027-04": ROOT / "2027-04",
     "2027-05_upgrades": ROOT / "2027-05_upgrades",
+    "2027-06_ieee_submission": ROOT / "2027-06_ieee_submission",
     "预备": ROOT / "预备",
 }
 

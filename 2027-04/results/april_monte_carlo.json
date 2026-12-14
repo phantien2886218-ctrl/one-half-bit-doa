@@ -1529,388 +1529,388 @@
     "ula_baseline": [
       {
         "path": "section_v_d_anchors[0]/methods/unquantized",
-        "rmse_deg": 0.5083629341452978,
-        "median_deg": 0.42807661226725807,
+        "rmse_deg": 0.4924983367681177,
+        "median_deg": 0.42062729101435464,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[0]/methods/direct_1bit",
-        "rmse_deg": 0.81978707364828,
-        "median_deg": 0.6423282523883789,
+        "rmse_deg": 0.8107651531487798,
+        "median_deg": 0.6414798264781485,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[0]/methods/recon_1bit",
-        "rmse_deg": 0.8206553122172409,
-        "median_deg": 0.6442730134680074,
+        "rmse_deg": 0.8114145190831604,
+        "median_deg": 0.6445173626360292,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[0]/methods/direct_1p5",
-        "rmse_deg": 0.6584923664802947,
-        "median_deg": 0.5562445661543225,
+        "rmse_deg": 0.6354143264819236,
+        "median_deg": 0.5354701905018374,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[0]/methods/recon_1p5",
-        "rmse_deg": 0.6581847184370229,
-        "median_deg": 0.5570330863684554,
+        "rmse_deg": 0.6342540642266982,
+        "median_deg": 0.5315554444278856,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[1]/methods/unquantized",
-        "rmse_deg": 0.03210482578064888,
-        "median_deg": 0.022798459279170173,
+        "rmse_deg": 0.03386109271177185,
+        "median_deg": 0.023539224211205575,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[1]/methods/direct_1bit",
-        "rmse_deg": 0.11468222536357535,
-        "median_deg": 0.09498223379066567,
+        "rmse_deg": 0.11256112618030834,
+        "median_deg": 0.09360338679588277,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[1]/methods/recon_1bit",
-        "rmse_deg": 0.11556572712145938,
-        "median_deg": 0.09574963121953801,
+        "rmse_deg": 0.11483997203421835,
+        "median_deg": 0.09151240590794457,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[1]/methods/direct_1p5",
-        "rmse_deg": 0.081356639905793,
-        "median_deg": 0.06993136060644156,
+        "rmse_deg": 0.07778487431433746,
+        "median_deg": 0.0636888102876288,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[1]/methods/recon_1p5",
-        "rmse_deg": 0.08352789366797994,
-        "median_deg": 0.07311593953752782,
+        "rmse_deg": 0.08062420504928093,
+        "median_deg": 0.06694362282577518,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[2]/methods/unquantized",
-        "rmse_deg": 0.7568271828813748,
-        "median_deg": 0.693747591024529,
+        "rmse_deg": 0.794217156272558,
+        "median_deg": 0.7273067990137407,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[2]/methods/direct_1bit",
-        "rmse_deg": 1.3647312240411507,
-        "median_deg": 1.175737495393343,
-        "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "rmse_deg": 1.8242528487721643,
+        "median_deg": 1.2039002983568694,
+        "failure_rate_gt5": 0.006,
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[2]/methods/recon_1bit",
-        "rmse_deg": 1.364294356755947,
-        "median_deg": 1.1804620433397677,
-        "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "rmse_deg": 1.8257483928288862,
+        "median_deg": 1.2073059886772426,
+        "failure_rate_gt5": 0.006,
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[2]/methods/direct_1p5",
-        "rmse_deg": 1.0628713910356131,
-        "median_deg": 0.9511896334798735,
-        "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "rmse_deg": 1.3623209227383732,
+        "median_deg": 0.9611574958320657,
+        "failure_rate_gt5": 0.002,
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[2]/methods/recon_1p5",
-        "rmse_deg": 1.0512921733166694,
-        "median_deg": 0.9835900546724771,
+        "rmse_deg": 1.060988460873557,
+        "median_deg": 0.9659063895410095,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[3]/methods/unquantized",
-        "rmse_deg": 0.05047875430840026,
-        "median_deg": 0.0478604549196939,
+        "rmse_deg": 0.051033585226660176,
+        "median_deg": 0.048458318876692184,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[3]/methods/direct_1bit",
-        "rmse_deg": 0.33585889084314163,
-        "median_deg": 0.3145091890216077,
+        "rmse_deg": 0.34987584583506554,
+        "median_deg": 0.3218488774972834,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[3]/methods/recon_1bit",
-        "rmse_deg": 0.33735332400560525,
-        "median_deg": 0.31605796179055534,
+        "rmse_deg": 0.35053165852717283,
+        "median_deg": 0.3252647744701014,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[3]/methods/direct_1p5",
-        "rmse_deg": 0.22535888147481095,
-        "median_deg": 0.2077879415558356,
+        "rmse_deg": 0.2107936892494006,
+        "median_deg": 0.19654579203849765,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_d_anchors[3]/methods/recon_1p5",
-        "rmse_deg": 0.2242196521430767,
-        "median_deg": 0.20276997145263614,
+        "rmse_deg": 0.2114528912386517,
+        "median_deg": 0.19315766435157739,
         "failure_rate_gt5": 0.0,
-        "n_trials": 200
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[0]/methods/unquantized",
-        "rmse_deg": 0.5750939012990289,
-        "median_deg": 0.5001238772421047,
+        "rmse_deg": 0.5547364312147061,
+        "median_deg": 0.5120097906056778,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[0]/methods/direct_1bit",
-        "rmse_deg": 1.4210618248777183,
-        "median_deg": 0.8703286513209052,
-        "failure_rate_gt5": 0.01,
-        "n_trials": 100
+        "rmse_deg": 1.066324927959952,
+        "median_deg": 0.8499363346059331,
+        "failure_rate_gt5": 0.002,
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[0]/methods/recon_1bit",
-        "rmse_deg": 1.421620270586638,
-        "median_deg": 0.8665300463828488,
-        "failure_rate_gt5": 0.01,
-        "n_trials": 100
+        "rmse_deg": 1.0673692488421527,
+        "median_deg": 0.8538599425356703,
+        "failure_rate_gt5": 0.002,
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[0]/methods/direct_1p5",
-        "rmse_deg": 0.7127713575911228,
-        "median_deg": 0.6575719984894934,
+        "rmse_deg": 0.729229239486728,
+        "median_deg": 0.6724375305342543,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[0]/methods/recon_1p5",
-        "rmse_deg": 0.709932775831475,
-        "median_deg": 0.6521679654204655,
+        "rmse_deg": 0.7279217655951767,
+        "median_deg": 0.6796169600575819,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[1]/methods/unquantized",
-        "rmse_deg": 0.24658539900765608,
-        "median_deg": 0.2178762430261662,
+        "rmse_deg": 0.24520989570879154,
+        "median_deg": 0.22180965304958297,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[1]/methods/direct_1bit",
-        "rmse_deg": 0.4626131207031948,
-        "median_deg": 0.44907501903875086,
+        "rmse_deg": 0.4662834988230815,
+        "median_deg": 0.4227684510093526,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[1]/methods/recon_1bit",
-        "rmse_deg": 0.46290923835836995,
-        "median_deg": 0.451348445981691,
+        "rmse_deg": 0.46740197496612107,
+        "median_deg": 0.42753943601082134,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[1]/methods/direct_1p5",
-        "rmse_deg": 0.3615348926117118,
-        "median_deg": 0.33646537557516193,
+        "rmse_deg": 0.34408463554250607,
+        "median_deg": 0.3134539956748483,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[1]/methods/recon_1p5",
-        "rmse_deg": 0.3638633570418183,
-        "median_deg": 0.33601982316762125,
+        "rmse_deg": 0.3449683495712083,
+        "median_deg": 0.3142477357811021,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[2]/methods/unquantized",
-        "rmse_deg": 0.12394245379929926,
-        "median_deg": 0.1120529371714571,
+        "rmse_deg": 0.12730538465176602,
+        "median_deg": 0.11502841779837811,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[2]/methods/direct_1bit",
-        "rmse_deg": 0.3107129867325598,
-        "median_deg": 0.28268155574764053,
+        "rmse_deg": 0.3136164774841953,
+        "median_deg": 0.2879402888396224,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[2]/methods/recon_1bit",
-        "rmse_deg": 0.31221898844716983,
-        "median_deg": 0.2911958601534332,
+        "rmse_deg": 0.3140170500240713,
+        "median_deg": 0.2907838927078347,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[2]/methods/direct_1p5",
-        "rmse_deg": 0.22897625634095561,
-        "median_deg": 0.21028717987697187,
+        "rmse_deg": 0.22522931859901116,
+        "median_deg": 0.20676465887753237,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[2]/methods/recon_1p5",
-        "rmse_deg": 0.22739885333359502,
-        "median_deg": 0.20182069267106467,
+        "rmse_deg": 0.22466979375020785,
+        "median_deg": 0.20577701816962832,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[3]/methods/unquantized",
-        "rmse_deg": 0.06706371883488664,
-        "median_deg": 0.060397966046924156,
+        "rmse_deg": 0.06964786843703069,
+        "median_deg": 0.062367341988548965,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[3]/methods/direct_1bit",
-        "rmse_deg": 0.2644036851445258,
-        "median_deg": 0.23605308902052863,
+        "rmse_deg": 0.2726839707927283,
+        "median_deg": 0.2515085594554727,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[3]/methods/recon_1bit",
-        "rmse_deg": 0.26650454755648384,
-        "median_deg": 0.24519961433458742,
+        "rmse_deg": 0.2717148163423826,
+        "median_deg": 0.24724313869609493,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[3]/methods/direct_1p5",
-        "rmse_deg": 0.17596305467596068,
-        "median_deg": 0.16202819634026366,
+        "rmse_deg": 0.1800332893961686,
+        "median_deg": 0.16799893625354645,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[3]/methods/recon_1p5",
-        "rmse_deg": 0.17572707465202847,
-        "median_deg": 0.16412199913412523,
+        "rmse_deg": 0.17950148413228767,
+        "median_deg": 0.16757875698239183,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[4]/methods/unquantized",
-        "rmse_deg": 0.036327332946961007,
-        "median_deg": 0.03411242112709379,
+        "rmse_deg": 0.03658205019917288,
+        "median_deg": 0.0330236814969484,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[4]/methods/direct_1bit",
-        "rmse_deg": 0.2432421075428033,
-        "median_deg": 0.23091180542606293,
+        "rmse_deg": 0.2528417600112453,
+        "median_deg": 0.23383038654612456,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[4]/methods/recon_1bit",
-        "rmse_deg": 0.24039035086711974,
-        "median_deg": 0.2332496848010316,
+        "rmse_deg": 0.2516580636269714,
+        "median_deg": 0.23249540631045212,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[4]/methods/direct_1p5",
-        "rmse_deg": 0.16085421149576656,
-        "median_deg": 0.151961062870069,
+        "rmse_deg": 0.16260515020560778,
+        "median_deg": 0.15281172006177218,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[4]/methods/recon_1p5",
-        "rmse_deg": 0.15757237182414108,
-        "median_deg": 0.14815856380168008,
+        "rmse_deg": 0.16106996836177592,
+        "median_deg": 0.14888051411297776,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[5]/methods/unquantized",
-        "rmse_deg": 0.01650824682037967,
-        "median_deg": 0.009992690315729837,
+        "rmse_deg": 0.016244677864758736,
+        "median_deg": 0.010100467516036691,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[5]/methods/direct_1bit",
-        "rmse_deg": 0.24468742431267843,
-        "median_deg": 0.2201446811005633,
+        "rmse_deg": 0.24135063346987837,
+        "median_deg": 0.22745596510769744,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[5]/methods/recon_1bit",
-        "rmse_deg": 0.24166080725359648,
-        "median_deg": 0.22293699134853723,
+        "rmse_deg": 0.24071663816895736,
+        "median_deg": 0.22624786100858968,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[5]/methods/direct_1p5",
-        "rmse_deg": 0.15207292089848992,
-        "median_deg": 0.13944079364588613,
+        "rmse_deg": 0.1580539892428079,
+        "median_deg": 0.14646561586686452,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[5]/methods/recon_1p5",
-        "rmse_deg": 0.1482636259815244,
-        "median_deg": 0.13722090163451417,
+        "rmse_deg": 0.1570065237595364,
+        "median_deg": 0.1464266593703724,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[6]/methods/unquantized",
-        "rmse_deg": 0.0035816926213296718,
-        "median_deg": 0.0022921557169807184,
+        "rmse_deg": 0.003996167977480205,
+        "median_deg": 0.0023401181603303076,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[6]/methods/direct_1bit",
-        "rmse_deg": 0.2470217254294337,
-        "median_deg": 0.22774670323468454,
+        "rmse_deg": 0.24013390849918245,
+        "median_deg": 0.22188252409044917,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[6]/methods/recon_1bit",
-        "rmse_deg": 0.24476280424642338,
-        "median_deg": 0.21605217094324128,
+        "rmse_deg": 0.23934260761505513,
+        "median_deg": 0.2218433596661749,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[6]/methods/direct_1p5",
-        "rmse_deg": 0.1521976071601697,
-        "median_deg": 0.13827703744176584,
+        "rmse_deg": 0.15631361587580941,
+        "median_deg": 0.14289990615810474,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "section_v_e_snr/curve[6]/methods/recon_1p5",
-        "rmse_deg": 0.15024565262499467,
-        "median_deg": 0.13005023924605308,
+        "rmse_deg": 0.15430178359720112,
+        "median_deg": 0.1405605052551535,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       }
     ],
     "fisher_kappa": [
@@ -2128,234 +2128,234 @@
     "february_threshold": [
       {
         "path": "tracking/blocks[0]/tracking",
-        "rmse_deg": 1.1330754832966037,
-        "median_deg": 0.9657324662404903,
+        "rmse_deg": 1.075118299749451,
+        "median_deg": 0.9754333330173857,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[0]/frozen",
-        "rmse_deg": 1.1330754832966037,
-        "median_deg": 0.9657324662404903,
+        "rmse_deg": 1.075118299749451,
+        "median_deg": 0.9754333330173857,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[0]/known_variance",
-        "rmse_deg": 1.0962766732041496,
-        "median_deg": 0.9375274089431294,
+        "rmse_deg": 1.047839290177886,
+        "median_deg": 0.9554100974100206,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[1]/tracking",
-        "rmse_deg": 1.0744210068773126,
-        "median_deg": 0.9203294082149789,
+        "rmse_deg": 1.0622313503226923,
+        "median_deg": 0.9365127619276343,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[1]/frozen",
-        "rmse_deg": 1.0947699968394151,
-        "median_deg": 0.9489547567639773,
-        "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "rmse_deg": 1.1694421106837545,
+        "median_deg": 0.9587431755433381,
+        "failure_rate_gt5": 0.002,
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[1]/known_variance",
-        "rmse_deg": 1.0886407151177342,
-        "median_deg": 0.900663103597832,
+        "rmse_deg": 1.058673641492957,
+        "median_deg": 0.9440052804614163,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[2]/tracking",
-        "rmse_deg": 0.3548711650543012,
-        "median_deg": 0.3086191696571471,
+        "rmse_deg": 0.3520455404908794,
+        "median_deg": 0.33184905774988727,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[2]/frozen",
-        "rmse_deg": 0.32129789377884144,
-        "median_deg": 0.2879186921823795,
+        "rmse_deg": 0.30988120481237613,
+        "median_deg": 0.2898686355897286,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[2]/known_variance",
-        "rmse_deg": 0.32129789377884144,
-        "median_deg": 0.2879186921823795,
+        "rmse_deg": 0.30988120481237613,
+        "median_deg": 0.2898686355897286,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[3]/tracking",
-        "rmse_deg": 0.3117624969880546,
-        "median_deg": 0.2870334434274828,
+        "rmse_deg": 0.30411433153564643,
+        "median_deg": 0.2846444626863954,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[3]/frozen",
-        "rmse_deg": 0.307296158401162,
-        "median_deg": 0.2862486322391804,
+        "rmse_deg": 0.3053671634481866,
+        "median_deg": 0.28122067649389887,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[3]/known_variance",
-        "rmse_deg": 0.307296158401162,
-        "median_deg": 0.2862486322391804,
+        "rmse_deg": 0.3053671634481866,
+        "median_deg": 0.28122067649389887,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[4]/tracking",
-        "rmse_deg": 0.2885526288962717,
-        "median_deg": 0.2678089532214775,
+        "rmse_deg": 0.28827800462500364,
+        "median_deg": 0.2686390079460316,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[4]/frozen",
-        "rmse_deg": 0.2885738990594429,
-        "median_deg": 0.26765091283845144,
+        "rmse_deg": 0.288040933489056,
+        "median_deg": 0.2683228639307884,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[4]/known_variance",
-        "rmse_deg": 0.21968559264716747,
-        "median_deg": 0.20002738998905145,
+        "rmse_deg": 0.21617893445246347,
+        "median_deg": 0.2038328719360667,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[5]/tracking",
-        "rmse_deg": 0.21521059712951884,
-        "median_deg": 0.1975922355239968,
+        "rmse_deg": 0.21868174682044,
+        "median_deg": 0.20201907456970825,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[5]/frozen",
-        "rmse_deg": 0.2771887719653902,
-        "median_deg": 0.2595948329877588,
+        "rmse_deg": 0.2828312906818901,
+        "median_deg": 0.2635630044934344,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "tracking/blocks[5]/known_variance",
-        "rmse_deg": 0.21428301339910957,
-        "median_deg": 0.20320462790278326,
+        "rmse_deg": 0.21990794748149636,
+        "median_deg": 0.20250130020248858,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[0]/direct",
-        "rmse_deg": 0.30942342280632085,
-        "median_deg": 0.27914105334447725,
+        "rmse_deg": 0.31079425750808654,
+        "median_deg": 0.2735146704504846,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[0]/recon",
-        "rmse_deg": 0.3094216783207711,
-        "median_deg": 0.287543892304147,
+        "rmse_deg": 0.31071699439025174,
+        "median_deg": 0.27457362076278624,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[0]/recon_scaled",
-        "rmse_deg": 0.3094216783207711,
-        "median_deg": 0.287543892304147,
+        "rmse_deg": 0.31071699439025174,
+        "median_deg": 0.27457362076278624,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[1]/direct",
-        "rmse_deg": 0.29297316489968545,
-        "median_deg": 0.2463262766524663,
+        "rmse_deg": 0.29551062207886525,
+        "median_deg": 0.26818973616514374,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[1]/recon",
-        "rmse_deg": 0.29130935376607314,
-        "median_deg": 0.25154016433571913,
+        "rmse_deg": 0.29291754841266093,
+        "median_deg": 0.26390736962850914,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[1]/recon_scaled",
-        "rmse_deg": 0.29819727020027464,
-        "median_deg": 0.260022501762167,
+        "rmse_deg": 0.30304635879636127,
+        "median_deg": 0.26777333896470795,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[2]/direct",
-        "rmse_deg": 0.2987405383324928,
-        "median_deg": 0.27220793751918504,
+        "rmse_deg": 0.29484831004024975,
+        "median_deg": 0.2581198444205417,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[2]/recon",
-        "rmse_deg": 0.3010836485510378,
-        "median_deg": 0.27927571810222657,
+        "rmse_deg": 0.2935873167057935,
+        "median_deg": 0.2600855244783047,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[2]/recon_scaled",
-        "rmse_deg": 0.3383332285681605,
-        "median_deg": 0.28895829010194796,
+        "rmse_deg": 0.3262986059949864,
+        "median_deg": 0.291786035320598,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[3]/direct",
-        "rmse_deg": 0.31934423566070835,
-        "median_deg": 0.2865823890278286,
+        "rmse_deg": 0.3032308270326157,
+        "median_deg": 0.27622050082886845,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[3]/recon",
-        "rmse_deg": 0.3274260883537089,
-        "median_deg": 0.2985637627250526,
+        "rmse_deg": 0.30017751344569443,
+        "median_deg": 0.27571198202162017,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[3]/recon_scaled",
-        "rmse_deg": 0.43611596033031563,
-        "median_deg": 0.3643747640467627,
+        "rmse_deg": 0.3728700054547455,
+        "median_deg": 0.3316408866370987,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[4]/direct",
-        "rmse_deg": 0.3120386828474692,
-        "median_deg": 0.2627774671400296,
+        "rmse_deg": 0.31715352663189755,
+        "median_deg": 0.2790831329501875,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[4]/recon",
-        "rmse_deg": 0.310944098980109,
-        "median_deg": 0.26435818029323566,
+        "rmse_deg": 0.3067076040603156,
+        "median_deg": 0.2817330392910392,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       },
       {
         "path": "journal_reference[4]/recon_scaled",
-        "rmse_deg": 0.4676260542367386,
-        "median_deg": 0.3807017396514708,
+        "rmse_deg": 0.44378149682545404,
+        "median_deg": 0.3715848403709385,
         "failure_rate_gt5": 0.0,
-        "n_trials": 100
+        "n_trials": 500
       }
     ]
   }

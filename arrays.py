@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 PAPER_N_SOURCES = 12
@@ -51,6 +53,20 @@ def sensor_power(n_sources: int, snr_db: float) -> tuple[float, float, float]:
     return source_power, noise_power, total
 
 
+def theoretical_covariance_general(
+    positions: np.ndarray,
+    angles_deg: np.ndarray,
+    source_powers: np.ndarray | float,
+    noise_power: float = 1.0,
+) -> np.ndarray:
+    """Exact covariance A diag(p) A^H + noise_power * I for arbitrary source powers."""
+    n_sources = len(angles_deg)
+    powers = np.broadcast_to(np.asarray(source_powers, dtype=float), (n_sources,)).astype(float)
+    mat = steering(positions, angles_deg)
+    cov = (mat * powers[None, :]) @ mat.conj().T + float(noise_power) * np.eye(len(positions))
+    return 0.5 * (cov + cov.conj().T)
+
+
 def theoretical_correlation(
     positions: np.ndarray,
     angles_deg: np.ndarray,
@@ -63,22 +79,50 @@ def theoretical_correlation(
     return cov / total
 
 
+def _draw_unit_sources(
+    n_sources: int,
+    n_snapshots: int,
+    rng: np.random.Generator,
+    modulation: str,
+) -> np.ndarray:
+    mod = modulation.lower()
+    if mod == "gaussian":
+        return math.sqrt(0.5) * (
+            rng.standard_normal((n_sources, n_snapshots))
+            + 1j * rng.standard_normal((n_sources, n_snapshots))
+        )
+    if mod == "qpsk":
+        re = rng.choice((-1.0, 1.0), size=(n_sources, n_snapshots))
+        im = rng.choice((-1.0, 1.0), size=(n_sources, n_snapshots))
+        return math.sqrt(0.5) * (re + 1j * im)
+    if mod == "16qam":
+        levels = (-3.0, -1.0, 1.0, 3.0)
+        re = rng.choice(levels, size=(n_sources, n_snapshots))
+        im = rng.choice(levels, size=(n_sources, n_snapshots))
+        return (re + 1j * im) / math.sqrt(10.0)
+    raise ValueError(f"Unsupported modulation: {modulation}")
+
+
 def simulate_snapshots(
     positions: np.ndarray,
     angles_deg: np.ndarray,
     snr_db: float,
     n_snapshots: int,
     rng: np.random.Generator,
+    source_powers: np.ndarray | None = None,
+    modulation: str = "gaussian",
 ) -> np.ndarray:
-    """Circular complex array snapshots, shape (M, P)."""
-    source_power, _, _ = sensor_power(len(angles_deg), snr_db)
+    """Complex array snapshots, shape (M, P), with optional unequal powers & modulation."""
     mat = steering(positions, angles_deg)
     n_sources = len(angles_deg)
-    sources = np.sqrt(source_power / 2.0) * (
-        rng.standard_normal((n_sources, n_snapshots))
-        + 1j * rng.standard_normal((n_sources, n_snapshots))
-    )
-    noise = np.sqrt(0.5) * (
+    if source_powers is None:
+        p_vec = np.full(n_sources, 10.0 ** (snr_db / 10.0), dtype=float)
+    else:
+        p_vec = np.broadcast_to(np.asarray(source_powers, dtype=float), (n_sources,)).astype(float)
+
+    unit_sources = _draw_unit_sources(n_sources, n_snapshots, rng, modulation)
+    sources = np.sqrt(p_vec)[:, None] * unit_sources
+    noise = math.sqrt(0.5) * (
         rng.standard_normal((len(positions), n_snapshots))
         + 1j * rng.standard_normal((len(positions), n_snapshots))
     )

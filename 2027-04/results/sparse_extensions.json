@@ -19,7 +19,7 @@
     "target_kappa": 0.4,
     "alpha0": 1.019803902718557,
     "block_snapshots": 200,
-    "n_trials": 200,
+    "n_trials": 500,
     "snr_schedule_db": [
       -10.0,
       -10.0,
@@ -36,203 +36,203 @@
             "snr_db": -10.0,
             "true_kappa_mean": 0.9723448696087954,
             "true_kappa_std": 0.0,
-            "hat_kappa_mean": 0.9715058166823022,
-            "hat_kappa_std": 0.016052833690854584,
+            "hat_kappa_mean": 0.9709173547672696,
+            "hat_kappa_std": 0.014885615624703329,
             "voltage_mean": 1.019803902718557,
             "frozen_kappa": 0.9723448696087954,
             "tracking": {
-              "rmse_deg": 2.7220104535234446,
-              "median_deg": 0.5617526858674846,
-              "failure_rate_gt5": 0.11,
-              "n_trials": 200
+              "rmse_deg": 2.7006256289754025,
+              "median_deg": 0.5405171006421678,
+              "failure_rate_gt5": 0.094,
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 2.7220104535234446,
-              "median_deg": 0.5617526858674846,
-              "failure_rate_gt5": 0.11,
-              "n_trials": 200
+              "rmse_deg": 2.7006256289754025,
+              "median_deg": 0.5405171006421678,
+              "failure_rate_gt5": 0.094,
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 2.2828039642934614,
-              "median_deg": 0.5140448197678369,
-              "failure_rate_gt5": 0.065,
-              "n_trials": 200
+              "rmse_deg": 2.0345109977584297,
+              "median_deg": 0.4966554808583791,
+              "failure_rate_gt5": 0.064,
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 4.135197129887559,
-              "median_deg": 0.9332740056640598,
-              "failure_rate_gt5": 0.215,
-              "n_trials": 200
+              "rmse_deg": 4.0329700124365075,
+              "median_deg": 0.8626729050553357,
+              "failure_rate_gt5": 0.21,
+              "n_trials": 500
             }
           },
           {
             "block": 2,
             "snr_db": -10.0,
-            "true_kappa_mean": 0.40045514837193963,
-            "true_kappa_std": 0.006639736989827231,
-            "hat_kappa_mean": 0.3993733560747221,
-            "hat_kappa_std": 0.01184045347757478,
-            "voltage_mean": 0.4200009029077812,
+            "true_kappa_mean": 0.4006823140837383,
+            "true_kappa_std": 0.0061458891506472315,
+            "hat_kappa_mean": 0.3996741576135433,
+            "hat_kappa_std": 0.011927250618048862,
+            "voltage_mean": 0.42023915631631653,
             "frozen_kappa": 0.9723448696087954,
             "tracking": {
-              "rmse_deg": 2.1635393806249863,
-              "median_deg": 0.5040308173442902,
-              "failure_rate_gt5": 0.075,
-              "n_trials": 200
+              "rmse_deg": 2.2784502641182685,
+              "median_deg": 0.49829252607637897,
+              "failure_rate_gt5": 0.066,
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 2.757604842920206,
-              "median_deg": 0.573628969743525,
-              "failure_rate_gt5": 0.105,
-              "n_trials": 200
+              "rmse_deg": 2.7404041396270094,
+              "median_deg": 0.5531932086537152,
+              "failure_rate_gt5": 0.1,
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 2.1257668847935434,
-              "median_deg": 0.4990891058926136,
-              "failure_rate_gt5": 0.07,
-              "n_trials": 200
+              "rmse_deg": 2.2619748679042178,
+              "median_deg": 0.4998104997916251,
+              "failure_rate_gt5": 0.066,
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 4.1844047131020075,
-              "median_deg": 1.0617872683080563,
-              "failure_rate_gt5": 0.275,
-              "n_trials": 200
+              "rmse_deg": 4.134699432115882,
+              "median_deg": 0.8932040131981622,
+              "failure_rate_gt5": 0.244,
+              "n_trials": 500
             }
           },
           {
             "block": 3,
             "snr_db": 0.0,
-            "true_kappa_mean": 0.16510360512882838,
-            "true_kappa_std": 0.004353981404576845,
-            "hat_kappa_mean": 0.16514826702786528,
-            "hat_kappa_std": 0.00895609925118596,
-            "voltage_mean": 0.42093325215820676,
-            "frozen_kappa": 0.4000000000000001,
+            "true_kappa_mean": 0.16507475015650197,
+            "true_kappa_std": 0.004270016687153786,
+            "hat_kappa_mean": 0.16474096157593848,
+            "hat_kappa_std": 0.00843935185982361,
+            "voltage_mean": 0.42085968612472857,
+            "frozen_kappa": 0.40000000000000013,
             "tracking": {
-              "rmse_deg": 0.30233122013226976,
-              "median_deg": 0.2838452778344659,
+              "rmse_deg": 0.3003159951945567,
+              "median_deg": 0.28544223290328263,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.27317160773537114,
-              "median_deg": 0.2584919649140506,
+              "rmse_deg": 0.2704334343683163,
+              "median_deg": 0.2552479483786585,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.27317160773537114,
-              "median_deg": 0.2584919649140506,
+              "rmse_deg": 0.2704334343683163,
+              "median_deg": 0.2552479483786585,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.34507300501180727,
-              "median_deg": 0.32543643641850306,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.45084869463551247,
+              "median_deg": 0.3186143358036744,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             }
           },
           {
             "block": 4,
             "snr_db": 0.0,
-            "true_kappa_mean": 0.40074346049024284,
-            "true_kappa_std": 0.01795697013616832,
-            "hat_kappa_mean": 0.4018377812445027,
-            "hat_kappa_std": 0.02015126994547855,
-            "voltage_mean": 1.0216993624922237,
-            "frozen_kappa": 0.4000000000000001,
+            "true_kappa_mean": 0.4015784896733232,
+            "true_kappa_std": 0.017396861836417317,
+            "hat_kappa_mean": 0.4028939560693672,
+            "hat_kappa_std": 0.02069784726462379,
+            "voltage_mean": 1.023828277541697,
+            "frozen_kappa": 0.40000000000000013,
             "tracking": {
-              "rmse_deg": 0.29467624761607614,
-              "median_deg": 0.2598775554836835,
+              "rmse_deg": 0.2863950439726938,
+              "median_deg": 0.26436028163045655,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.29464346713829037,
-              "median_deg": 0.2595888254785204,
+              "rmse_deg": 0.2865627013729836,
+              "median_deg": 0.26514718611184707,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.29464346713829037,
-              "median_deg": 0.2595888254785204,
+              "rmse_deg": 0.2865627013729836,
+              "median_deg": 0.26514718611184707,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.6830682227784409,
-              "median_deg": 0.3239784495553937,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 0.6639471045013737,
+              "median_deg": 0.32514564978906835,
+              "failure_rate_gt5": 0.004,
+              "n_trials": 500
             }
           },
           {
             "block": 5,
             "snr_db": 10.0,
-            "true_kappa_mean": 0.13083441473596985,
-            "true_kappa_std": 0.003565292156132659,
-            "hat_kappa_mean": 0.13092280295690437,
-            "hat_kappa_std": 0.0067768543605231015,
-            "voltage_mean": 1.0176529205961518,
+            "true_kappa_mean": 0.13078236231398288,
+            "true_kappa_std": 0.0036418257249250306,
+            "hat_kappa_mean": 0.13030455172204894,
+            "hat_kappa_std": 0.006990434923011167,
+            "voltage_mean": 1.017248047769946,
             "frozen_kappa": 0.1311109554714178,
             "tracking": {
-              "rmse_deg": 0.28050414570479293,
-              "median_deg": 0.2715679988864549,
+              "rmse_deg": 0.28820736432035304,
+              "median_deg": 0.273515266970283,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.28106130033402765,
-              "median_deg": 0.2664297811282407,
+              "rmse_deg": 0.28791176047216566,
+              "median_deg": 0.27254412156802227,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.25008483409120247,
+              "rmse_deg": 0.2485128494940177,
               "median_deg": 0.23685117363939828,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.637826862134707,
-              "median_deg": 0.2987345978155911,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 0.4816247753619245,
+              "median_deg": 0.3053794215125144,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             }
           },
           {
             "block": 6,
             "snr_db": 10.0,
-            "true_kappa_mean": 0.4005099622702372,
-            "true_kappa_std": 0.017699913489890414,
-            "hat_kappa_mean": 0.4002650872931066,
-            "hat_kappa_std": 0.01973313907273113,
-            "voltage_mean": 3.1152364127945833,
+            "true_kappa_mean": 0.4023056466119791,
+            "true_kappa_std": 0.018317619707020536,
+            "hat_kappa_mean": 0.4020037006181477,
+            "hat_kappa_std": 0.020579126397629946,
+            "voltage_mean": 3.129203559118661,
             "frozen_kappa": 0.1311109554714178,
             "tracking": {
-              "rmse_deg": 0.2502740921712059,
-              "median_deg": 0.23371175805459465,
+              "rmse_deg": 0.2547146353363808,
+              "median_deg": 0.23963350650154355,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.2816624080725223,
-              "median_deg": 0.2689766997653415,
+              "rmse_deg": 0.2852160265801728,
+              "median_deg": 0.2714997628214802,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.2486585220861345,
-              "median_deg": 0.23167585351585748,
+              "rmse_deg": 0.2543533095137668,
+              "median_deg": 0.23677115632360865,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.7058355246647681,
-              "median_deg": 0.303888526039657,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 0.5109710007782866,
+              "median_deg": 0.30457371463800026,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             }
           }
         ]
@@ -244,203 +244,203 @@
             "snr_db": -10.0,
             "true_kappa_mean": 0.9723448696087954,
             "true_kappa_std": 0.0,
-            "hat_kappa_mean": 0.9749180014755545,
-            "hat_kappa_std": 0.013306403766795616,
+            "hat_kappa_mean": 0.9716447849092192,
+            "hat_kappa_std": 0.015516729660832628,
             "voltage_mean": 1.019803902718557,
             "frozen_kappa": 0.9723448696087954,
             "tracking": {
-              "rmse_deg": 3.1680008752294477,
-              "median_deg": 0.8708001686558638,
-              "failure_rate_gt5": 0.12,
-              "n_trials": 200
+              "rmse_deg": 2.5815588137966006,
+              "median_deg": 0.8674238841256271,
+              "failure_rate_gt5": 0.086,
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 3.1680008752294477,
-              "median_deg": 0.8708001686558638,
-              "failure_rate_gt5": 0.12,
-              "n_trials": 200
+              "rmse_deg": 2.5815588137966006,
+              "median_deg": 0.8674238841256271,
+              "failure_rate_gt5": 0.086,
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 2.67758923117589,
-              "median_deg": 0.795439606948432,
-              "failure_rate_gt5": 0.09,
-              "n_trials": 200
+              "rmse_deg": 2.5438404812290005,
+              "median_deg": 0.8026942765782152,
+              "failure_rate_gt5": 0.082,
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 3.6840752200888534,
-              "median_deg": 1.0889597210391366,
-              "failure_rate_gt5": 0.165,
-              "n_trials": 200
+              "rmse_deg": 4.263619514407491,
+              "median_deg": 1.101788843302987,
+              "failure_rate_gt5": 0.214,
+              "n_trials": 500
             }
           },
           {
             "block": 2,
             "snr_db": -10.0,
-            "true_kappa_mean": 0.399018458259544,
-            "true_kappa_std": 0.0054366922900277205,
-            "hat_kappa_mean": 0.3984207740701177,
-            "hat_kappa_std": 0.010914547955052416,
-            "voltage_mean": 0.4184940896058221,
+            "true_kappa_mean": 0.40039029978507495,
+            "true_kappa_std": 0.0063945331616666904,
+            "hat_kappa_mean": 0.40027718865673967,
+            "hat_kappa_std": 0.011833969259271677,
+            "voltage_mean": 0.4199328891360862,
             "frozen_kappa": 0.9723448696087954,
             "tracking": {
-              "rmse_deg": 2.063765314353178,
-              "median_deg": 0.7700587373171055,
-              "failure_rate_gt5": 0.055,
-              "n_trials": 200
+              "rmse_deg": 2.676822630272577,
+              "median_deg": 0.8054950696598416,
+              "failure_rate_gt5": 0.08,
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 2.857711258396068,
-              "median_deg": 0.8810274978775939,
-              "failure_rate_gt5": 0.09,
-              "n_trials": 200
+              "rmse_deg": 3.071465867587914,
+              "median_deg": 0.8696694088297781,
+              "failure_rate_gt5": 0.112,
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 2.1663950295923473,
-              "median_deg": 0.7680178648266203,
-              "failure_rate_gt5": 0.05,
-              "n_trials": 200
+              "rmse_deg": 2.5064303664411236,
+              "median_deg": 0.807164883597457,
+              "failure_rate_gt5": 0.072,
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 4.134790218561899,
-              "median_deg": 1.1383706333008763,
-              "failure_rate_gt5": 0.185,
-              "n_trials": 200
+              "rmse_deg": 4.121868839164189,
+              "median_deg": 1.0981882653300983,
+              "failure_rate_gt5": 0.212,
+              "n_trials": 500
             }
           },
           {
             "block": 3,
             "snr_db": 0.0,
-            "true_kappa_mean": 0.16489509830019103,
-            "true_kappa_std": 0.00409399330053782,
-            "hat_kappa_mean": 0.1645526117180241,
-            "hat_kappa_std": 0.007729134908279271,
-            "voltage_mean": 0.4204016619642373,
-            "frozen_kappa": 0.4000000000000001,
+            "true_kappa_mean": 0.16469619113345654,
+            "true_kappa_std": 0.003977231110072962,
+            "hat_kappa_mean": 0.16445544126448505,
+            "hat_kappa_std": 0.007735572035010581,
+            "voltage_mean": 0.419894546201951,
+            "frozen_kappa": 0.40000000000000013,
             "tracking": {
-              "rmse_deg": 0.4853790302745917,
-              "median_deg": 0.4596185931652679,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.7603672358362984,
+              "median_deg": 0.4700492035358031,
+              "failure_rate_gt5": 0.004,
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.44103184795328704,
-              "median_deg": 0.4147832618570325,
+              "rmse_deg": 0.45530875305232227,
+              "median_deg": 0.425779143204406,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.44103184795328704,
-              "median_deg": 0.4147832618570325,
+              "rmse_deg": 0.45530875305232227,
+              "median_deg": 0.425779143204406,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.5517568359890126,
-              "median_deg": 0.5356954843669386,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.9437989802661986,
+              "median_deg": 0.5338887647029653,
+              "failure_rate_gt5": 0.006,
+              "n_trials": 500
             }
           },
           {
             "block": 4,
             "snr_db": 0.0,
-            "true_kappa_mean": 0.40145704438831376,
-            "true_kappa_std": 0.015614036795638895,
-            "hat_kappa_mean": 0.4016115204458539,
-            "hat_kappa_std": 0.018865077514382204,
-            "voltage_mean": 1.0235186516026482,
-            "frozen_kappa": 0.4000000000000001,
+            "true_kappa_mean": 0.40124368298330565,
+            "true_kappa_std": 0.016336418170273637,
+            "hat_kappa_mean": 0.4012766177070806,
+            "hat_kappa_std": 0.019361531110141033,
+            "voltage_mean": 1.022974684618856,
+            "frozen_kappa": 0.40000000000000013,
             "tracking": {
-              "rmse_deg": 0.46394144745502874,
-              "median_deg": 0.44051433640357274,
+              "rmse_deg": 0.45243918057702764,
+              "median_deg": 0.42296748942011797,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.46062539831815397,
-              "median_deg": 0.4447077743862987,
+              "rmse_deg": 0.4532966785537691,
+              "median_deg": 0.42857227348638416,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.46062539831815397,
-              "median_deg": 0.4447077743862987,
+              "rmse_deg": 0.4532966785537691,
+              "median_deg": 0.42857227348638416,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.5805039607830845,
-              "median_deg": 0.5503785703949462,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.8641779243005946,
+              "median_deg": 0.5456087966226729,
+              "failure_rate_gt5": 0.004,
+              "n_trials": 500
             }
           },
           {
             "block": 5,
             "snr_db": 10.0,
-            "true_kappa_mean": 0.13115638480258732,
-            "true_kappa_std": 0.0036096179068466376,
-            "hat_kappa_mean": 0.13070376967376526,
-            "hat_kappa_std": 0.007411500758375223,
-            "voltage_mean": 1.0201572599880389,
+            "true_kappa_mean": 0.1311856764565894,
+            "true_kappa_std": 0.0033091317336974356,
+            "hat_kappa_mean": 0.13113451817061905,
+            "hat_kappa_std": 0.007088541563102646,
+            "voltage_mean": 1.0203850955869864,
             "frozen_kappa": 0.1311109554714178,
             "tracking": {
-              "rmse_deg": 0.4586896686445119,
-              "median_deg": 0.43046834881440565,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.5502416824368264,
+              "median_deg": 0.444750517761736,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.45926324398184437,
-              "median_deg": 0.4347585882533444,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.5567613329050268,
+              "median_deg": 0.44814425025331517,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.3988107320521853,
-              "median_deg": 0.37784275698050496,
+              "rmse_deg": 0.42054726250446567,
+              "median_deg": 0.4012763699061897,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.5222141091138537,
-              "median_deg": 0.4947449001744799,
+              "rmse_deg": 0.5443435022895455,
+              "median_deg": 0.49136482169228257,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             }
           },
           {
             "block": 6,
             "snr_db": 10.0,
-            "true_kappa_mean": 0.4023576669752035,
-            "true_kappa_std": 0.01963024079805146,
-            "hat_kappa_mean": 0.4034332110180102,
-            "hat_kappa_std": 0.021608182049313238,
-            "voltage_mean": 3.1296081825862143,
+            "true_kappa_mean": 0.4010743763791213,
+            "true_kappa_std": 0.01920133468774356,
+            "hat_kappa_mean": 0.4018866973992396,
+            "hat_kappa_std": 0.02174001435488191,
+            "voltage_mean": 3.1196265242762653,
             "frozen_kappa": 0.1311109554714178,
             "tracking": {
-              "rmse_deg": 0.4149858522597579,
-              "median_deg": 0.3917714237726484,
+              "rmse_deg": 0.4227672187056622,
+              "median_deg": 0.39172271678379855,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "frozen": {
-              "rmse_deg": 0.4713552350146945,
-              "median_deg": 0.4395676060195306,
+              "rmse_deg": 0.46973235448336403,
+              "median_deg": 0.44606863559234955,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "known_variance": {
-              "rmse_deg": 0.41662196729932977,
-              "median_deg": 0.38871388253383743,
+              "rmse_deg": 0.4188684251358147,
+              "median_deg": 0.3919163990325736,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "one_bit": {
-              "rmse_deg": 0.685512968734385,
-              "median_deg": 0.4898561974289163,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 0.7207340534188567,
+              "median_deg": 0.48834710931807573,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             }
           }
         ]
@@ -448,7 +448,7 @@
     }
   },
   "high_corr_stress": {
-    "n_trials": 200,
+    "n_trials": 500,
     "kappa": 0.4,
     "asymptotic_bias_20db": [
       {
@@ -603,34 +603,34 @@
         "p200": [
           {
             "unquantized": {
-              "rmse_deg": 0.26221810260417444,
-              "median_deg": 0.24152294576982497,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.9587005093701924,
+              "median_deg": 0.25495097567963915,
+              "failure_rate_gt5": 0.004,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 7.5860749622801205,
-              "median_deg": 0.41733160658013174,
-              "failure_rate_gt5": 0.18,
-              "n_trials": 200
+              "rmse_deg": 7.972482883853269,
+              "median_deg": 0.4301162633521339,
+              "failure_rate_gt5": 0.212,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 7.701260719302176,
-              "median_deg": 0.4193236768488284,
-              "failure_rate_gt5": 0.185,
-              "n_trials": 200
+              "rmse_deg": 8.079304012929168,
+              "median_deg": 0.43779751788545657,
+              "failure_rate_gt5": 0.218,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 2.0902212801519364,
-              "median_deg": 0.3000000000000023,
-              "failure_rate_gt5": 0.03,
-              "n_trials": 200
+              "rmse_deg": 3.6748972774759294,
+              "median_deg": 0.3135814620371125,
+              "failure_rate_gt5": 0.034,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 2.090518277046787,
-              "median_deg": 0.30276503540974764,
-              "failure_rate_gt5": 0.03,
-              "n_trials": 200
+              "rmse_deg": 3.675285022960804,
+              "median_deg": 0.31358146203711335,
+              "failure_rate_gt5": 0.034,
+              "n_trials": 500
             },
             "max_abs_rho": 0.36509089073952883,
             "array": "nested",
@@ -639,34 +639,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.17204650534085233,
-              "median_deg": 0.16329931618554536,
+              "rmse_deg": 0.17644640357154717,
+              "median_deg": 0.15811388300842047,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.46197943677181114,
-              "median_deg": 0.20816659994661169,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 1.0498349076561198,
+              "median_deg": 0.21793656129240924,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.46912151943819397,
-              "median_deg": 0.21407836215144704,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 1.108780110451722,
+              "median_deg": 0.22730302828309562,
+              "failure_rate_gt5": 0.004,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.19733643015588015,
-              "median_deg": 0.18257418583505472,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
-            },
-            "recon_1p5": {
-              "rmse_deg": 0.20033305601755608,
+              "rmse_deg": 0.20396078054371117,
               "median_deg": 0.18257418583505602,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
+            },
+            "recon_1p5": {
+              "rmse_deg": 0.20729206448873028,
+              "median_deg": 0.18482852758687668,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
             },
             "max_abs_rho": 0.6375548164434377,
             "array": "nested",
@@ -675,34 +675,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.140593978059754,
-              "median_deg": 0.12909944487357874,
+              "rmse_deg": 0.13780420893426995,
+              "median_deg": 0.12247448713915775,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.1821400560008697,
-              "median_deg": 0.16329931618554536,
+              "rmse_deg": 0.18344844870789542,
+              "median_deg": 0.16329931618554752,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.1912894839416601,
-              "median_deg": 0.17076508153146192,
+              "rmse_deg": 0.19402748946133033,
+              "median_deg": 0.17795130420052307,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.16031219541881386,
-              "median_deg": 0.14719601443879632,
+              "rmse_deg": 0.157871255563935,
+              "median_deg": 0.14142135623731486,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.1658563635599589,
-              "median_deg": 0.15275252316519372,
+              "rmse_deg": 0.16402235619979755,
+              "median_deg": 0.14719601443879873,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.8344934645474943,
             "array": "nested",
@@ -711,34 +711,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.13086252328302367,
+              "rmse_deg": 0.12916397846665004,
               "median_deg": 0.11547005383792475,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.16512621435334415,
-              "median_deg": 0.15543320308680875,
+              "rmse_deg": 0.16452963258939085,
+              "median_deg": 0.1527525231651945,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.17902513789968125,
+              "rmse_deg": 0.17704989880445177,
               "median_deg": 0.16329931618554608,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.1461734129952041,
-              "median_deg": 0.13540064007726355,
+              "rmse_deg": 0.14439529078193608,
+              "median_deg": 0.12909944487357874,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.1527252434930122,
-              "median_deg": 0.1414213562373048,
+              "rmse_deg": 0.1511621645783093,
+              "median_deg": 0.13540064007726532,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.9248327432492542,
             "array": "nested",
@@ -747,34 +747,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.1324449571205587,
-              "median_deg": 0.11547005383792475,
+              "rmse_deg": 0.12405643876881164,
+              "median_deg": 0.1154700538379227,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.1608311744241973,
-              "median_deg": 0.14719601443879793,
+              "rmse_deg": 0.15817711591756853,
+              "median_deg": 0.1471960144387947,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.17392527130926072,
-              "median_deg": 0.1607065995969826,
+              "rmse_deg": 0.17318583467862855,
+              "median_deg": 0.15811388300841822,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.14488501187723515,
-              "median_deg": 0.12909944487357874,
+              "rmse_deg": 0.1393676193860441,
+              "median_deg": 0.12247448713915775,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.15318833724101374,
-              "median_deg": 0.13540064007726532,
+              "rmse_deg": 0.14549914089093424,
+              "median_deg": 0.12909944487358055,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.9576154511200755,
             "array": "nested",
@@ -783,34 +783,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.11944315244779247,
-              "median_deg": 0.10801234497346258,
+              "rmse_deg": 0.12479316220584073,
+              "median_deg": 0.10801234497346478,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.15085865349171482,
-              "median_deg": 0.14142135623730565,
+              "rmse_deg": 0.15624766664924386,
+              "median_deg": 0.14142135623730984,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.16522711641858315,
-              "median_deg": 0.15275252316519297,
+              "rmse_deg": 0.170117606378646,
+              "median_deg": 0.15275252316519375,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.1369306393762913,
-              "median_deg": 0.12909944487357689,
+              "rmse_deg": 0.13864823595463913,
+              "median_deg": 0.12909944487357874,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.14282856857085674,
-              "median_deg": 0.13540064007726182,
+              "rmse_deg": 0.1460136979875517,
+              "median_deg": 0.13540064007726355,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.9684714160993392,
             "array": "nested",
@@ -819,34 +819,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.11933845426628671,
-              "median_deg": 0.10801234497346258,
+              "rmse_deg": 0.12362577940435099,
+              "median_deg": 0.10801234497346478,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.15529541740394814,
-              "median_deg": 0.14142135623730565,
+              "rmse_deg": 0.16019779440845391,
+              "median_deg": 0.1471960144387931,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.16955824957813134,
-              "median_deg": 0.15275252316519297,
+              "rmse_deg": 0.1746520350105697,
+              "median_deg": 0.1554332030868072,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.1343812983020078,
-              "median_deg": 0.12909944487357689,
+              "rmse_deg": 0.1387563812346418,
+              "median_deg": 0.1224744871391587,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.14156859350387907,
-              "median_deg": 0.12909944487357874,
+              "rmse_deg": 0.14557930255820448,
+              "median_deg": 0.12909944487357966,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.971955782334852,
             "array": "nested",
@@ -855,34 +855,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 15.233006378694041,
-              "median_deg": 12.674465370101675,
-              "failure_rate_gt5": 0.955,
-              "n_trials": 200
+              "rmse_deg": 16.599511438593606,
+              "median_deg": 13.285899957794296,
+              "failure_rate_gt5": 0.964,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 19.239430648194002,
-              "median_deg": 15.301495498527897,
-              "failure_rate_gt5": 0.975,
-              "n_trials": 200
+              "rmse_deg": 19.111931526317967,
+              "median_deg": 15.367195224138406,
+              "failure_rate_gt5": 0.97,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 19.234141086446606,
-              "median_deg": 15.301495498527897,
-              "failure_rate_gt5": 0.98,
-              "n_trials": 200
+              "rmse_deg": 19.146130853691215,
+              "median_deg": 15.437342827588406,
+              "failure_rate_gt5": 0.97,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 16.10419614055086,
-              "median_deg": 13.593104840683068,
-              "failure_rate_gt5": 0.945,
-              "n_trials": 200
+              "rmse_deg": 17.08104124460801,
+              "median_deg": 13.490397473151686,
+              "failure_rate_gt5": 0.962,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 16.14544569427139,
-              "median_deg": 13.600121168149455,
-              "failure_rate_gt5": 0.955,
-              "n_trials": 200
+              "rmse_deg": 17.090771388871442,
+              "median_deg": 13.496697125098173,
+              "failure_rate_gt5": 0.962,
+              "n_trials": 500
             },
             "max_abs_rho": 0.3422305343271548,
             "array": "coprime",
@@ -891,34 +891,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 16.229213115038366,
-              "median_deg": 12.629179626403708,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 16.41537450075386,
+              "median_deg": 12.294097673671436,
+              "failure_rate_gt5": 0.984,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 16.542221485237906,
-              "median_deg": 12.63350725190655,
-              "failure_rate_gt5": 0.955,
-              "n_trials": 200
+              "rmse_deg": 16.828858547150485,
+              "median_deg": 12.7962708159601,
+              "failure_rate_gt5": 0.934,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 16.516484694591238,
-              "median_deg": 12.635983896693322,
-              "failure_rate_gt5": 0.965,
-              "n_trials": 200
+              "rmse_deg": 16.731982149962587,
+              "median_deg": 12.965206177261017,
+              "failure_rate_gt5": 0.956,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 16.59962901191871,
-              "median_deg": 12.311428244985159,
-              "failure_rate_gt5": 0.98,
-              "n_trials": 200
+              "rmse_deg": 16.93019895531847,
+              "median_deg": 12.52032885442443,
+              "failure_rate_gt5": 0.97,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 16.59209374973514,
-              "median_deg": 12.293297056519144,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 16.625429518261072,
+              "median_deg": 12.493448933223704,
+              "failure_rate_gt5": 0.976,
+              "n_trials": 500
             },
             "max_abs_rho": 0.5976339893124182,
             "array": "coprime",
@@ -927,34 +927,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 16.216483383685052,
-              "median_deg": 12.649995369220509,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 16.535917170410194,
+              "median_deg": 12.91689071127158,
+              "failure_rate_gt5": 0.998,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 16.81828791326077,
-              "median_deg": 12.492131312377909,
-              "failure_rate_gt5": 0.98,
-              "n_trials": 200
+              "rmse_deg": 17.647419358081795,
+              "median_deg": 13.695072046803755,
+              "failure_rate_gt5": 0.972,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 17.11542189566669,
-              "median_deg": 13.351191067731207,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 17.630875758169246,
+              "median_deg": 13.8175739580631,
+              "failure_rate_gt5": 0.986,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 16.9928431013373,
-              "median_deg": 13.220984604134713,
-              "failure_rate_gt5": 0.985,
-              "n_trials": 200
+              "rmse_deg": 16.53867316322564,
+              "median_deg": 12.255939798195733,
+              "failure_rate_gt5": 0.988,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 16.931492353993292,
-              "median_deg": 13.598444891526606,
-              "failure_rate_gt5": 0.99,
-              "n_trials": 200
+              "rmse_deg": 16.53124939823565,
+              "median_deg": 12.738477240015461,
+              "failure_rate_gt5": 0.994,
+              "n_trials": 500
             },
             "max_abs_rho": 0.7822412213192108,
             "array": "coprime",
@@ -963,34 +963,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 15.41902342346406,
-              "median_deg": 11.163651945854584,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 15.50001376343475,
+              "median_deg": 12.333925558115148,
+              "failure_rate_gt5": 0.988,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 16.167689228829207,
-              "median_deg": 11.596790889236361,
-              "failure_rate_gt5": 0.965,
-              "n_trials": 200
+              "rmse_deg": 16.57884987969109,
+              "median_deg": 12.105905029873867,
+              "failure_rate_gt5": 0.968,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 15.696220351834175,
-              "median_deg": 11.772390805005337,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 16.366696978926445,
+              "median_deg": 12.993939482317339,
+              "failure_rate_gt5": 0.994,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 15.31479322964129,
-              "median_deg": 11.41852051134295,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 16.291704842240016,
+              "median_deg": 12.22893231427076,
+              "failure_rate_gt5": 0.968,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 15.608364744584872,
-              "median_deg": 11.951073500385213,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 16.243898649441682,
+              "median_deg": 12.472140535431016,
+              "failure_rate_gt5": 0.994,
+              "n_trials": 500
             },
             "max_abs_rho": 0.8669238589994,
             "array": "coprime",
@@ -999,34 +999,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 14.045940694734547,
-              "median_deg": 11.063072778810115,
-              "failure_rate_gt5": 0.99,
-              "n_trials": 200
+              "rmse_deg": 14.978602849843284,
+              "median_deg": 11.312750801950015,
+              "failure_rate_gt5": 0.986,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 15.375585354710891,
-              "median_deg": 10.494523151955072,
-              "failure_rate_gt5": 0.97,
-              "n_trials": 200
+              "rmse_deg": 16.399827133235277,
+              "median_deg": 12.31080134955145,
+              "failure_rate_gt5": 0.95,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 16.112312579721966,
-              "median_deg": 11.945546201408408,
-              "failure_rate_gt5": 0.99,
-              "n_trials": 200
+              "rmse_deg": 16.10551841243657,
+              "median_deg": 12.851585810149786,
+              "failure_rate_gt5": 0.988,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 15.961721398395602,
-              "median_deg": 11.343387134991232,
-              "failure_rate_gt5": 0.965,
-              "n_trials": 200
+              "rmse_deg": 16.828415849389984,
+              "median_deg": 11.781836585573602,
+              "failure_rate_gt5": 0.978,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 16.274826675984396,
-              "median_deg": 12.43659996784116,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 16.3026291335682,
+              "median_deg": 12.010753143986083,
+              "failure_rate_gt5": 0.996,
+              "n_trials": 500
             },
             "max_abs_rho": 0.8976538605302421,
             "array": "coprime",
@@ -1035,34 +1035,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 15.568501587072106,
-              "median_deg": 11.502492539986552,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 14.647118260372357,
+              "median_deg": 11.07832844774228,
+              "failure_rate_gt5": 0.984,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 16.941840956637506,
-              "median_deg": 11.661115173935434,
-              "failure_rate_gt5": 0.955,
-              "n_trials": 200
+              "rmse_deg": 16.93414578103464,
+              "median_deg": 11.954130219369365,
+              "failure_rate_gt5": 0.948,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 17.3383258034525,
-              "median_deg": 13.69250604959084,
-              "failure_rate_gt5": 0.99,
-              "n_trials": 200
+              "rmse_deg": 16.70452463655681,
+              "median_deg": 12.820230890399385,
+              "failure_rate_gt5": 0.992,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 16.698412848731063,
-              "median_deg": 11.819492583082441,
-              "failure_rate_gt5": 0.98,
-              "n_trials": 200
+              "rmse_deg": 16.962736905739394,
+              "median_deg": 11.676488965916363,
+              "failure_rate_gt5": 0.968,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 16.033424462665486,
-              "median_deg": 12.776535427621297,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 15.884432840572767,
+              "median_deg": 12.011154781493694,
+              "failure_rate_gt5": 0.992,
+              "n_trials": 500
             },
             "max_abs_rho": 0.9078300736041006,
             "array": "coprime",
@@ -1071,34 +1071,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 16.182375186191507,
-              "median_deg": 12.494336836711252,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 15.776530987514334,
+              "median_deg": 12.07397088963474,
+              "failure_rate_gt5": 0.992,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 16.823270589672312,
-              "median_deg": 11.3658549826374,
-              "failure_rate_gt5": 0.965,
-              "n_trials": 200
+              "rmse_deg": 17.097797421500427,
+              "median_deg": 12.65596031911846,
+              "failure_rate_gt5": 0.952,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 17.355455674417385,
-              "median_deg": 13.523288437336582,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 16.36021719497228,
+              "median_deg": 12.5875257668598,
+              "failure_rate_gt5": 0.99,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 16.33387048436469,
-              "median_deg": 11.819790258201262,
-              "failure_rate_gt5": 0.97,
-              "n_trials": 200
+              "rmse_deg": 16.018488068478874,
+              "median_deg": 11.81503067964821,
+              "failure_rate_gt5": 0.972,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 16.660832812317636,
-              "median_deg": 13.24357885217826,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 16.077499909293525,
+              "median_deg": 12.290476070647475,
+              "failure_rate_gt5": 0.996,
+              "n_trials": 500
             },
             "max_abs_rho": 0.9110962644316932,
             "array": "coprime",
@@ -1109,34 +1109,34 @@
         "p1000": [
           {
             "unquantized": {
-              "rmse_deg": 0.06708203932499428,
-              "median_deg": 0.0642228525188108,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
-            },
-            "direct_1bit": {
-              "rmse_deg": 0.08485281374238607,
-              "median_deg": 0.07618016810571583,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
-            },
-            "recon_1bit": {
-              "rmse_deg": 0.08916277250063524,
-              "median_deg": 0.08164965809277376,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
-            },
-            "direct_1p5": {
-              "rmse_deg": 0.07393691004272997,
+              "rmse_deg": 0.0680196050169857,
               "median_deg": 0.07071067811865409,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
-            "recon_1p5": {
-              "rmse_deg": 0.07702813338860943,
+            "direct_1bit": {
+              "rmse_deg": 0.08642916174532789,
+              "median_deg": 0.08164965809277376,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
+            },
+            "recon_1bit": {
+              "rmse_deg": 0.08955445270895267,
+              "median_deg": 0.08164965809277376,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
+            },
+            "direct_1p5": {
+              "rmse_deg": 0.07765307463326913,
               "median_deg": 0.07071067811865743,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
+            },
+            "recon_1p5": {
+              "rmse_deg": 0.07991662321861903,
+              "median_deg": 0.07071067811865743,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
             },
             "max_abs_rho": 0.8344934645474943,
             "array": "nested",
@@ -1145,34 +1145,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.059511903571191176,
+              "rmse_deg": 0.06374428078920831,
               "median_deg": 0.0577350269189634,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.07222649560006865,
-              "median_deg": 0.07071067811865409,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
-            },
-            "recon_1bit": {
-              "rmse_deg": 0.07702813338860937,
+              "rmse_deg": 0.07814516406449445,
               "median_deg": 0.07071067811865743,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
+            },
+            "recon_1bit": {
+              "rmse_deg": 0.08274458693272171,
+              "median_deg": 0.07071067811865743,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.0667707520800345,
-              "median_deg": 0.0577350269189675,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
-            },
-            "recon_1p5": {
-              "rmse_deg": 0.06800735254367779,
+              "rmse_deg": 0.06858085252702413,
               "median_deg": 0.07071067811865409,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
+            },
+            "recon_1p5": {
+              "rmse_deg": 0.07115710318255966,
+              "median_deg": 0.07071067811865409,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
             },
             "max_abs_rho": 0.9576154511200755,
             "array": "nested",
@@ -1181,34 +1181,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.06013872850889638,
+              "rmse_deg": 0.06274286147974732,
               "median_deg": 0.0577350269189634,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.07593857166596363,
-              "median_deg": 0.07071067811865409,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
-            },
-            "recon_1bit": {
-              "rmse_deg": 0.07942501704962585,
+              "rmse_deg": 0.07674633541739995,
               "median_deg": 0.07071067811865743,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
+            },
+            "recon_1bit": {
+              "rmse_deg": 0.08047774019358844,
+              "median_deg": 0.07071067811865743,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.06861729616746345,
-              "median_deg": 0.0577350269189675,
+              "rmse_deg": 0.06710687992548463,
+              "median_deg": 0.0577350269189634,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.0714726054746389,
+              "rmse_deg": 0.06920982589199373,
               "median_deg": 0.07071067811865409,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.971955782334852,
             "array": "nested",
@@ -1217,34 +1217,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 11.786974095726746,
-              "median_deg": 8.011772162995353,
-              "failure_rate_gt5": 0.865,
-              "n_trials": 200
+              "rmse_deg": 12.032465527341714,
+              "median_deg": 8.090941247319723,
+              "failure_rate_gt5": 0.862,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 13.962312666603625,
-              "median_deg": 7.996963115585777,
-              "failure_rate_gt5": 0.92,
-              "n_trials": 200
+              "rmse_deg": 13.527235366720973,
+              "median_deg": 7.8937559884934565,
+              "failure_rate_gt5": 0.904,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 14.990432226368036,
-              "median_deg": 11.354954011812735,
-              "failure_rate_gt5": 0.99,
-              "n_trials": 200
+              "rmse_deg": 14.301059634400056,
+              "median_deg": 10.953419053915908,
+              "failure_rate_gt5": 0.976,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 12.26566379505542,
-              "median_deg": 7.057100726395355,
-              "failure_rate_gt5": 0.865,
-              "n_trials": 200
+              "rmse_deg": 13.320069569387892,
+              "median_deg": 7.219821276283707,
+              "failure_rate_gt5": 0.87,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 13.778330510866208,
-              "median_deg": 10.71115144697362,
-              "failure_rate_gt5": 0.94,
-              "n_trials": 200
+              "rmse_deg": 14.469362575225398,
+              "median_deg": 10.560776271698142,
+              "failure_rate_gt5": 0.956,
+              "n_trials": 500
             },
             "max_abs_rho": 0.7822412213192108,
             "array": "coprime",
@@ -1253,34 +1253,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 10.776770156220277,
-              "median_deg": 6.835261897504759,
-              "failure_rate_gt5": 0.71,
-              "n_trials": 200
+              "rmse_deg": 9.6524820642154,
+              "median_deg": 6.494034036109397,
+              "failure_rate_gt5": 0.694,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 11.29690333675561,
-              "median_deg": 7.025192725241208,
-              "failure_rate_gt5": 0.825,
-              "n_trials": 200
+              "rmse_deg": 11.73081511802711,
+              "median_deg": 6.8987317672418715,
+              "failure_rate_gt5": 0.812,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 14.56328316921245,
-              "median_deg": 10.743331110225292,
-              "failure_rate_gt5": 0.99,
-              "n_trials": 200
+              "rmse_deg": 14.256829357656398,
+              "median_deg": 10.668759984055296,
+              "failure_rate_gt5": 0.972,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 10.156791652222992,
-              "median_deg": 6.755783896210621,
-              "failure_rate_gt5": 0.735,
-              "n_trials": 200
+              "rmse_deg": 10.830854229160938,
+              "median_deg": 6.406050676778738,
+              "failure_rate_gt5": 0.69,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 13.407575905683572,
-              "median_deg": 8.802810559010517,
-              "failure_rate_gt5": 0.92,
-              "n_trials": 200
+              "rmse_deg": 12.910187450227049,
+              "median_deg": 8.14974436649597,
+              "failure_rate_gt5": 0.904,
+              "n_trials": 500
             },
             "max_abs_rho": 0.8976538605302421,
             "array": "coprime",
@@ -1289,34 +1289,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 8.945498402362311,
-              "median_deg": 6.543290782097656,
-              "failure_rate_gt5": 0.66,
-              "n_trials": 200
+              "rmse_deg": 10.79068008360301,
+              "median_deg": 6.559341403582012,
+              "failure_rate_gt5": 0.694,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 10.644406199189007,
-              "median_deg": 6.807096730201564,
-              "failure_rate_gt5": 0.795,
-              "n_trials": 200
+              "rmse_deg": 11.282327478553942,
+              "median_deg": 6.696573615276222,
+              "failure_rate_gt5": 0.786,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 13.73965337990737,
-              "median_deg": 9.96856057527049,
-              "failure_rate_gt5": 0.97,
-              "n_trials": 200
+              "rmse_deg": 14.599123261346897,
+              "median_deg": 10.859557774038223,
+              "failure_rate_gt5": 0.956,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 9.959117681802942,
-              "median_deg": 6.685430806503502,
-              "failure_rate_gt5": 0.675,
-              "n_trials": 200
+              "rmse_deg": 10.271125546891149,
+              "median_deg": 5.928813751387096,
+              "failure_rate_gt5": 0.622,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 12.555665056061349,
-              "median_deg": 8.53685338320178,
-              "failure_rate_gt5": 0.915,
-              "n_trials": 200
+              "rmse_deg": 11.961437343953834,
+              "median_deg": 8.125627410517708,
+              "failure_rate_gt5": 0.914,
+              "n_trials": 500
             },
             "max_abs_rho": 0.9110962644316932,
             "array": "coprime",
@@ -1343,34 +1343,34 @@
         "p200": [
           {
             "unquantized": {
-              "rmse_deg": 2.831182762262679,
-              "median_deg": 0.34641016151377646,
-              "failure_rate_gt5": 0.065,
-              "n_trials": 200
+              "rmse_deg": 1.932823064845823,
+              "median_deg": 0.3397297317169846,
+              "failure_rate_gt5": 0.024,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 10.583037725530415,
-              "median_deg": 7.911205091285124,
-              "failure_rate_gt5": 0.685,
-              "n_trials": 200
+              "rmse_deg": 10.335698734644568,
+              "median_deg": 7.896491439326423,
+              "failure_rate_gt5": 0.714,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 10.830144851293541,
-              "median_deg": 7.93924578470513,
-              "failure_rate_gt5": 0.705,
-              "n_trials": 200
+              "rmse_deg": 10.433839977049038,
+              "median_deg": 7.9904282634574235,
+              "failure_rate_gt5": 0.722,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 6.539780513646208,
-              "median_deg": 0.6156922135497382,
-              "failure_rate_gt5": 0.325,
-              "n_trials": 200
+              "rmse_deg": 6.3812506611165185,
+              "median_deg": 0.5755431078318076,
+              "failure_rate_gt5": 0.312,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 6.630618686568145,
-              "median_deg": 0.634055378068878,
-              "failure_rate_gt5": 0.34,
-              "n_trials": 200
+              "rmse_deg": 6.682667631018818,
+              "median_deg": 0.5992906343598146,
+              "failure_rate_gt5": 0.326,
+              "n_trials": 500
             },
             "max_abs_rho": 0.35727454946869236,
             "array": "nested",
@@ -1379,34 +1379,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.25609243123008046,
-              "median_deg": 0.24152294576982472,
+              "rmse_deg": 0.24849211925800246,
+              "median_deg": 0.23804761428476257,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 3.480961912077369,
-              "median_deg": 0.3713709088808998,
+              "rmse_deg": 3.488728039462711,
+              "median_deg": 0.3763863263545393,
               "failure_rate_gt5": 0.1,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 3.643696611958795,
-              "median_deg": 0.3780428057417758,
-              "failure_rate_gt5": 0.11,
-              "n_trials": 200
+              "rmse_deg": 3.7075623168509697,
+              "median_deg": 0.3835140652479829,
+              "failure_rate_gt5": 0.112,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.59563691401166,
-              "median_deg": 0.2864935848743384,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.7296574538781879,
+              "median_deg": 0.2943920288775961,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.7966126202029863,
-              "median_deg": 0.29509800901628735,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 1.0018457965176077,
+              "median_deg": 0.2972092416687855,
+              "failure_rate_gt5": 0.004,
+              "n_trials": 500
             },
             "max_abs_rho": 0.5183944170182112,
             "array": "nested",
@@ -1415,34 +1415,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.2208128921357025,
-              "median_deg": 0.21602468994692875,
+              "rmse_deg": 0.21302973188422938,
+              "median_deg": 0.20412414523193093,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 1.3311336021101214,
-              "median_deg": 0.3055050463303923,
-              "failure_rate_gt5": 0.01,
-              "n_trials": 200
+              "rmse_deg": 1.1311734320312397,
+              "median_deg": 0.3082207001484478,
+              "failure_rate_gt5": 0.008,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 1.9580166410596886,
-              "median_deg": 0.31224989991992036,
-              "failure_rate_gt5": 0.02,
-              "n_trials": 200
+              "rmse_deg": 1.3475774560298936,
+              "median_deg": 0.31490739379485344,
+              "failure_rate_gt5": 0.01,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.26804073073571005,
-              "median_deg": 0.25331140255951234,
+              "rmse_deg": 0.26058907626120237,
+              "median_deg": 0.25000000000000067,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.2710319784330502,
-              "median_deg": 0.25900325544124647,
+              "rmse_deg": 0.264307270678151,
+              "median_deg": 0.25166114784235816,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6046184683316334,
             "array": "nested",
@@ -1451,34 +1451,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.20010413955404976,
-              "median_deg": 0.196847351762572,
+              "rmse_deg": 0.20736441353327703,
+              "median_deg": 0.1999999999999969,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.36791643072850116,
-              "median_deg": 0.28430825789966185,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 1.0422659609395932,
+              "median_deg": 0.2857738033247034,
+              "failure_rate_gt5": 0.006,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.373173328807584,
-              "median_deg": 0.29154759474226466,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 1.115,
+              "median_deg": 0.2915475947422645,
+              "failure_rate_gt5": 0.01,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.2487719839531775,
-              "median_deg": 0.23540578465190015,
+              "rmse_deg": 0.24805913273518757,
+              "median_deg": 0.23804761428476257,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
               "rmse_deg": 0.25237207980810134,
-              "median_deg": 0.23804761428476207,
+              "median_deg": 0.2449489742783155,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6381856715900301,
             "array": "nested",
@@ -1487,34 +1487,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.20331625611347476,
-              "median_deg": 0.19364916731037146,
+              "rmse_deg": 0.20347809054867133,
+              "median_deg": 0.19148542155126907,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.8007080200256106,
-              "median_deg": 0.27913457260197216,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 0.529347082105242,
+              "median_deg": 0.28136571693556994,
+              "failure_rate_gt5": 0.0,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.6127159483262483,
-              "median_deg": 0.28795163346085645,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 0.6484635687530953,
+              "median_deg": 0.28722813232690037,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.24503401124469787,
-              "median_deg": 0.23629078131263154,
+              "rmse_deg": 0.244144765798218,
+              "median_deg": 0.2309401076758518,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.24878035828149037,
-              "median_deg": 0.24238246887929776,
+              "rmse_deg": 0.24807592923672933,
+              "median_deg": 0.23273733406281544,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6495900899430772,
             "array": "nested",
@@ -1523,34 +1523,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.2043281674170254,
-              "median_deg": 0.1968473517625705,
+              "rmse_deg": 0.20036217207846388,
+              "median_deg": 0.1936491673103681,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.5146762736581776,
-              "median_deg": 0.28504291923928604,
-              "failure_rate_gt5": 0.005,
-              "n_trials": 200
+              "rmse_deg": 0.38106211217245606,
+              "median_deg": 0.28062332199900675,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.7681037256343273,
-              "median_deg": 0.2929732638541169,
-              "failure_rate_gt5": 0.01,
-              "n_trials": 200
+              "rmse_deg": 0.6815778263216411,
+              "median_deg": 0.28577380332470653,
+              "failure_rate_gt5": 0.004,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.24197107265125714,
-              "median_deg": 0.23804761428476084,
+              "rmse_deg": 0.2440184419260151,
+              "median_deg": 0.23362906102699477,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.24564540839728022,
-              "median_deg": 0.24152294576982375,
+              "rmse_deg": 0.24789446679316304,
+              "median_deg": 0.23629078131263126,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6532817920120407,
             "array": "nested",
@@ -1559,34 +1559,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.19780040444852479,
-              "median_deg": 0.18818990709935124,
+              "rmse_deg": 0.19595067406535407,
+              "median_deg": 0.18484227510682114,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.42574933940054477,
-              "median_deg": 0.2806233219990059,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.4361020522767582,
+              "median_deg": 0.2738612787525839,
+              "failure_rate_gt5": 0.002,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.46178548410851283,
-              "median_deg": 0.2872281323269006,
-              "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "rmse_deg": 0.7944400543779246,
+              "median_deg": 0.28284271247462345,
+              "failure_rate_gt5": 0.006,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.24343034595820912,
-              "median_deg": 0.23003444621182068,
+              "rmse_deg": 0.23733941939762146,
+              "median_deg": 0.22730302828309878,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.24772296354328288,
-              "median_deg": 0.2336290610269935,
+              "rmse_deg": 0.2407592158153037,
+              "median_deg": 0.23003444621182279,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6544579590600528,
             "array": "nested",
@@ -1595,34 +1595,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 19.14945288600521,
-              "median_deg": 18.43639698540766,
+              "rmse_deg": 19.6740336907983,
+              "median_deg": 18.97322667337239,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 20.156415955389157,
-              "median_deg": 19.003239279604454,
+              "rmse_deg": 20.15173032272911,
+              "median_deg": 19.907262124367996,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 20.223171734423854,
-              "median_deg": 19.165693691090397,
+              "rmse_deg": 20.155886278372048,
+              "median_deg": 20.00624721918419,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 19.601347530208223,
-              "median_deg": 18.895293133943845,
+              "rmse_deg": 19.806153715449145,
+              "median_deg": 19.70100692288652,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 19.63443616031113,
-              "median_deg": 18.96949309521899,
+              "rmse_deg": 19.817028788393078,
+              "median_deg": 19.74880789062953,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.35727454946869247,
             "array": "coprime",
@@ -1631,34 +1631,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 18.53463761897347,
-              "median_deg": 17.800312415961184,
+              "rmse_deg": 18.982810821020855,
+              "median_deg": 18.53043178737444,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 18.60971542859625,
-              "median_deg": 17.954759878976393,
+              "rmse_deg": 19.4957769358734,
+              "median_deg": 18.953156923309336,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 19.06674056658173,
-              "median_deg": 18.294014490151135,
+              "rmse_deg": 19.711286614526205,
+              "median_deg": 19.05689926838219,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 19.419779006638223,
-              "median_deg": 18.534982973334714,
+              "rmse_deg": 19.667798470257583,
+              "median_deg": 19.066724508379345,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 19.533204102246,
-              "median_deg": 18.97908558429535,
+              "rmse_deg": 19.68383888710059,
+              "median_deg": 19.158725452549746,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.5183944170182112,
             "array": "coprime",
@@ -1667,34 +1667,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 18.814266417623976,
-              "median_deg": 17.83677562761925,
+              "rmse_deg": 19.231442136945077,
+              "median_deg": 18.774750271466417,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 18.729429382658726,
-              "median_deg": 18.366772490543667,
+              "rmse_deg": 18.513490126571668,
+              "median_deg": 17.42128378437198,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 19.482013499636015,
-              "median_deg": 19.095151890524857,
+              "rmse_deg": 19.555240985474967,
+              "median_deg": 18.937904847055798,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 18.694148037108654,
-              "median_deg": 17.878781006690005,
+              "rmse_deg": 18.57945451298288,
+              "median_deg": 18.183830761934807,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 19.747927317400507,
-              "median_deg": 19.254452365396602,
+              "rmse_deg": 19.372139229660032,
+              "median_deg": 18.843204445728965,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6046184683316335,
             "array": "coprime",
@@ -1703,34 +1703,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 20.08884599307121,
-              "median_deg": 19.03138639115339,
+              "rmse_deg": 19.397200356408824,
+              "median_deg": 18.849939994976115,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 18.910623116826862,
-              "median_deg": 18.10399288210426,
+              "rmse_deg": 19.02124789982683,
+              "median_deg": 18.474689133411676,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 19.83265499540257,
-              "median_deg": 19.299403391956794,
+              "rmse_deg": 19.776775141564407,
+              "median_deg": 19.175946076809474,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 18.619460809414793,
-              "median_deg": 17.99081842962496,
+              "rmse_deg": 18.731726384221325,
+              "median_deg": 18.103141489013066,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 19.64557329272933,
-              "median_deg": 18.96946747459939,
+              "rmse_deg": 19.86300308781798,
+              "median_deg": 19.42749123633902,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6381856715900303,
             "array": "coprime",
@@ -1739,34 +1739,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 19.659453090900907,
-              "median_deg": 19.54104625636025,
+              "rmse_deg": 20.028987451524685,
+              "median_deg": 19.61835614445337,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 18.93433048283813,
-              "median_deg": 18.93221576797772,
+              "rmse_deg": 18.978246099152575,
+              "median_deg": 18.109999348245672,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 19.353924666588945,
-              "median_deg": 19.08557725779358,
+              "rmse_deg": 19.600703558801147,
+              "median_deg": 19.177058178703632,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 18.616339709155145,
-              "median_deg": 18.35210000759371,
+              "rmse_deg": 19.056084067824635,
+              "median_deg": 18.67247232206687,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 20.457589056386873,
-              "median_deg": 20.04670262716025,
+              "rmse_deg": 19.800903472653296,
+              "median_deg": 19.31700313188444,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6495900899430771,
             "array": "coprime",
@@ -1775,34 +1775,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 19.852721161090233,
-              "median_deg": 19.204031356481515,
+              "rmse_deg": 19.5628434794127,
+              "median_deg": 19.152377241797083,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 19.381169232874814,
-              "median_deg": 18.352303888178007,
+              "rmse_deg": 18.556112065839653,
+              "median_deg": 17.708260716071294,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 20.223180902947323,
-              "median_deg": 20.12272751266474,
+              "rmse_deg": 19.258581420585816,
+              "median_deg": 18.662562655345205,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 18.931807670337943,
-              "median_deg": 17.972525184423702,
+              "rmse_deg": 18.53033571381443,
+              "median_deg": 17.63423915999912,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 19.758289610523814,
-              "median_deg": 19.426144998555714,
+              "rmse_deg": 19.884652289307613,
+              "median_deg": 19.37576422207683,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.653281792012041,
             "array": "coprime",
@@ -1811,34 +1811,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 19.518145083485777,
-              "median_deg": 18.982074815618013,
+              "rmse_deg": 19.758980152494374,
+              "median_deg": 19.232781055564182,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 18.30555061540989,
-              "median_deg": 17.186956891338525,
+              "rmse_deg": 18.59545621023229,
+              "median_deg": 18.04762218539436,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 19.634958725871225,
-              "median_deg": 19.326448009626503,
+              "rmse_deg": 19.895757169138683,
+              "median_deg": 19.602945787268148,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 18.889597335570706,
-              "median_deg": 18.40794217953217,
+              "rmse_deg": 18.923117211495573,
+              "median_deg": 18.292848252084994,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 19.92540453374368,
-              "median_deg": 18.8899653819947,
+              "rmse_deg": 19.856798457958924,
+              "median_deg": 19.434290105496615,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6544579590600528,
             "array": "coprime",
@@ -1849,34 +1849,34 @@
         "p1000": [
           {
             "unquantized": {
-              "rmse_deg": 0.09954061147759347,
-              "median_deg": 0.09574271077563332,
+              "rmse_deg": 0.0973053612774406,
+              "median_deg": 0.09128709291752898,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.140608795362642,
-              "median_deg": 0.13540064007726665,
+              "rmse_deg": 0.1393735986476635,
+              "median_deg": 0.132287565553235,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.14277021164561343,
-              "median_deg": 0.138443731048634,
+              "rmse_deg": 0.14153327052911116,
+              "median_deg": 0.1354006400772653,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.11935591034101867,
-              "median_deg": 0.1154700538379273,
+              "rmse_deg": 0.11760810629657553,
+              "median_deg": 0.11180339887498897,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.12051970793193904,
-              "median_deg": 0.11902380714238003,
+              "rmse_deg": 0.11932448756786357,
+              "median_deg": 0.1154700538379227,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6046184683316334,
             "array": "nested",
@@ -1885,34 +1885,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.0912186019040705,
-              "median_deg": 0.0866025403784444,
+              "rmse_deg": 0.09160604055774181,
+              "median_deg": 0.08660254037844442,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.12980754985747148,
-              "median_deg": 0.12583057392118144,
+              "rmse_deg": 0.13000641009837427,
+              "median_deg": 0.12583057392117955,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.13165611772087607,
-              "median_deg": 0.12909944487357597,
+              "rmse_deg": 0.13258330714435068,
+              "median_deg": 0.12583057392117955,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.10690728069999086,
-              "median_deg": 0.1040832999733047,
+              "rmse_deg": 0.1103554861949931,
+              "median_deg": 0.1080123449734626,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.10833974340010186,
-              "median_deg": 0.10801234497346258,
+              "rmse_deg": 0.1118928058455945,
+              "median_deg": 0.10801234497346478,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6495900899430772,
             "array": "nested",
@@ -1921,34 +1921,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 0.09190121508083164,
-              "median_deg": 0.09128709291752574,
+              "rmse_deg": 0.09073771725877434,
+              "median_deg": 0.08660254037844509,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 0.12885715605532622,
-              "median_deg": 0.12247448713916259,
+              "rmse_deg": 0.12870508925446578,
+              "median_deg": 0.1258305739211772,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 0.13022416570411685,
-              "median_deg": 0.12247448713916209,
+              "rmse_deg": 0.13246383154154412,
+              "median_deg": 0.12909944487357783,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 0.1105290308772616,
-              "median_deg": 0.10408329997330584,
+              "rmse_deg": 0.10931605554537711,
+              "median_deg": 0.10408329997330924,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 0.11262030604350728,
-              "median_deg": 0.1080123449734615,
+              "rmse_deg": 0.11061946784660723,
+              "median_deg": 0.10801234497346258,
               "failure_rate_gt5": 0.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6544579590600528,
             "array": "nested",
@@ -1957,34 +1957,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 16.783439134059105,
-              "median_deg": 15.84935309188607,
+              "rmse_deg": 16.995857436446094,
+              "median_deg": 16.097819391214728,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 17.95036861274256,
-              "median_deg": 17.565497953676598,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 17.498430167684564,
+              "median_deg": 16.990107363215863,
+              "failure_rate_gt5": 0.996,
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 18.442167488304257,
-              "median_deg": 18.104890698523427,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 18.234123139505957,
+              "median_deg": 17.402083147335684,
+              "failure_rate_gt5": 0.998,
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 17.079452933276286,
-              "median_deg": 16.619782309789134,
+              "rmse_deg": 17.427019442999043,
+              "median_deg": 16.4897175337534,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 17.294979040172322,
-              "median_deg": 16.632356542565137,
+              "rmse_deg": 17.65960687557908,
+              "median_deg": 17.00459488680635,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6046184683316335,
             "array": "coprime",
@@ -1993,34 +1993,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 16.92747064685093,
-              "median_deg": 16.38945290771826,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 17.256018370412104,
+              "median_deg": 16.439084580826723,
+              "failure_rate_gt5": 0.998,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 17.221000866190483,
-              "median_deg": 16.5186509010624,
+              "rmse_deg": 17.798223038644426,
+              "median_deg": 17.09947591590876,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 18.53604911157355,
-              "median_deg": 18.230487664643277,
+              "rmse_deg": 18.83332768436493,
+              "median_deg": 18.3487508134697,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 17.61053590893815,
-              "median_deg": 16.713928029214724,
+              "rmse_deg": 17.16007230948246,
+              "median_deg": 16.36938198078266,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 18.124246191221303,
-              "median_deg": 17.305229633115186,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 17.66816317561053,
+              "median_deg": 16.872771346426088,
+              "failure_rate_gt5": 0.998,
+              "n_trials": 500
             },
             "max_abs_rho": 0.6495900899430771,
             "array": "coprime",
@@ -2029,34 +2029,34 @@
           },
           {
             "unquantized": {
-              "rmse_deg": 17.014714832559882,
-              "median_deg": 16.472701604240623,
-              "failure_rate_gt5": 0.995,
-              "n_trials": 200
+              "rmse_deg": 17.77785710746189,
+              "median_deg": 17.12684296182062,
+              "failure_rate_gt5": 1.0,
+              "n_trials": 500
             },
             "direct_1bit": {
-              "rmse_deg": 17.61073453417924,
-              "median_deg": 17.161163878032966,
+              "rmse_deg": 17.489420039936522,
+              "median_deg": 17.037625320161553,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "recon_1bit": {
-              "rmse_deg": 18.45636283688275,
-              "median_deg": 17.815265810405364,
+              "rmse_deg": 18.590503489685265,
+              "median_deg": 18.271391426009362,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "direct_1p5": {
-              "rmse_deg": 17.608932747330257,
-              "median_deg": 17.02975884097456,
-              "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "rmse_deg": 17.264390084795927,
+              "median_deg": 16.594965959810494,
+              "failure_rate_gt5": 0.998,
+              "n_trials": 500
             },
             "recon_1p5": {
-              "rmse_deg": 18.052203466613154,
-              "median_deg": 17.13188837414968,
+              "rmse_deg": 18.411226240168432,
+              "median_deg": 18.159327559557006,
               "failure_rate_gt5": 1.0,
-              "n_trials": 200
+              "n_trials": 500
             },
             "max_abs_rho": 0.6544579590600528,
             "array": "coprime",
