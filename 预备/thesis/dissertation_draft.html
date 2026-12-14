@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Yuxi" />
+  <title>A 1.5-Bit Quantizer for Direction Estimation: Exact Correlation, Threshold Selection, and Sparse Arrays</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">A 1.5-Bit Quantizer for Direction Estimation: Exact
+Correlation, Threshold Selection, and Sparse Arrays</h1>
+<p class="author">Yuxi</p>
+<p class="date">October 2026</p>
+</header>
+<h1
+id="a-1.5-bit-quantizer-for-direction-estimation-exact-correlation-threshold-selection-and-sparse-arrays">A
+1.5-Bit Quantizer for Direction Estimation: Exact Correlation, Threshold
+Selection, and Sparse Arrays</h1>
+<p><strong>Dissertation draft</strong></p>
+<p>Yuxi</p>
+<p>Department of Electronic and Information Engineering<br />
+The Hong Kong Polytechnic University</p>
+<p>A draft submitted in partial fulfilment of the requirements for the
+degree of Master of Science in Electronic and Information
+Engineering</p>
+<p>October 2026</p>
+<hr />
+<p><strong>Front matter still to be completed before
+submission.</strong> Replace the author line with the name on the
+student record, and add the student number, the supervisor, the month of
+submission, and the University’s certificate of originality. The current
+regulations on generative-AI assistance must be checked and the required
+declaration attached. This file is a technical draft, not a submitted
+dissertation.</p>
+<p>The numerical claims in Chapters 3–6 come from the programs in the
+parent directory (<code>experiments.py</code>,
+<code>thesis_experiments.py</code>, <code>theory.py</code>). Figures are
+in <code>figures/</code> and in the parent <code>figures/</code>
+folder.</p>
+<h1 id="abstract">Abstract</h1>
+<p>Low-resolution analogue-to-digital converters make large arrays
+practical, but a one-bit converter keeps only the sign of each sample
+and distorts the spatial covariance on which direction-of-arrival (DOA)
+estimators depend. A three-level, or “1.5-bit”, converter inserts one
+symmetric dead zone. A 2024 conference paper fitted that dead zone with
+a scaled arcsine law. A 2025 journal paper replaced the fit by a Hermite
+series, showed that the quantized covariance can often be used directly
+for MUSIC, and selected the normalized threshold <span
+class="math inline">\(\kappa=0.4\)</span> by a grid search on a uniform
+linear array.</p>
+<p>This dissertation treats the same quantizer and closes the remaining
+gaps that matter for estimation. The quantized correlation of a standard
+Gaussian pair is written as a difference of bivariate normal
+probabilities. The Hermite series is the Taylor expansion of that
+function: with the threshold used in the journal, ten terms still leave
+a maximum absolute error of about <span
+class="math inline">\(0.012\)</span> on <span
+class="math inline">\(\rho\in[0.05,0.98]\)</span>, while thirty terms
+reduce it to <span class="math inline">\(0.0028\)</span>. Because the
+map is strictly increasing, each correlation coefficient is recovered by
+interpolation rather than by a gradient iteration on every matrix
+entry.</p>
+<p>The threshold is then treated as unknown. The fraction of zeros
+identifies the normalized threshold <span
+class="math inline">\(u=\Lambda/\sigma\)</span> when the comparator
+level <span class="math inline">\(\Lambda\)</span> is a fixed voltage,
+and the same fraction identifies the sensor scale <span
+class="math inline">\(\sigma\)</span>. A ternary-pair Fisher information
+calculation shows that the threshold which maximises information about a
+correlation coefficient lies near <span
+class="math inline">\(u=0.6\)</span> for <span
+class="math inline">\(\rho=0.2\)</span> and <span
+class="math inline">\(\rho=0.5\)</span>, whereas the product-moment
+criterion at <span class="math inline">\(\rho=0.5\)</span> peaks at
+<span class="math inline">\(u=0.4\)</span>, the value chosen empirically
+for DOA. On a ten-element uniform array with six sources, using the
+quantized covariance directly and inverting it give essentially the same
+DOA error, and both improve on one-bit quantization, most clearly at
+<span class="math inline">\(-10\,\mathrm{dB}\)</span> (<span
+class="math inline">\(1.12^\circ\)</span> against <span
+class="math inline">\(9.0^\circ\)</span> in 40 trials). The journal
+threshold <span class="math inline">\(\kappa=0.4\)</span> is as good as,
+and at high signal-to-noise ratio slightly better than, an adaptive rule
+that maximises the array-wide moment information. The same inversion
+extends to nested and coprime arrays with twelve sources on ten sensors.
+Absolute sensor power is recoverable from the zero rate; individual
+source powers then follow from the normalized covariance when the array
+model is identifiable. Common-texture elliptical noise changes the <span
+class="math inline">\(0\,\mathrm{dB}\)</span> error only from <span
+class="math inline">\(0.31^\circ\)</span> to <span
+class="math inline">\(0.33^\circ\)</span>. Coherent sources still
+require spatial smoothing: at <span
+class="math inline">\(10\,\mathrm{dB}\)</span> the smoothed 1.5-bit
+error is <span class="math inline">\(0.97^\circ\)</span>, against <span
+class="math inline">\(3.72^\circ\)</span> without smoothing.</p>
+<p>The exact DOA Cramér–Rao bound of a large quantized array, a
+threshold rule that is optimal for that bound, and a closed-form
+correlation law for arbitrary non-Gaussian snapshots are left open.</p>
+<p><strong>Keywords:</strong> 1.5-bit quantization, direction of
+arrival, covariance estimation, sparse arrays, threshold selection</p>
+<h1 id="摘要">摘要</h1>
+<p>1-bit 量化只保留符号，会扭曲波达方向估计所用的协方差。1.5-bit
+量化在对称门限内增加一个零电平。2024
+年的会议论文用缩放反正弦去拟合该相关函数；2025 年的期刊论文改用 Hermite
+级数，并在均匀线阵上把归一化门限经验地取为 <span
+class="math inline">\(0.4\)</span>。</p>
+<p>本稿给出同一映射的二元正态闭式，证明该级数是其泰勒展开，并用单调插值代替逐元梯度下降。比较器门限为固定电压时，输出为零的比例可以识别
+<span
+class="math inline">\(u=\Lambda/\sigma\)</span>，因而也可以识别阵元尺度。相关参数的三电平
+Fisher 信息在 <span class="math inline">\(\rho=0.5\)</span> 时仍偏向
+<span
+class="math inline">\(u=0.6\)</span>，而乘积矩准则在该相关强度下的峰值是
+<span class="math inline">\(u=0.4\)</span>，与期刊论文的 DOA
+经验门限一致。十元均匀线阵、六个源的实验中，直接使用 1.5-bit
+协方差与先反演再做 MUSIC 的误差几乎相同，并明显优于
+1-bit。该反演可以接到十元嵌套阵和互质阵对十二个源的欠定估计上。绝对功率可由零率恢复。椭圆分布下性能下降很小；相干源仍然需要空间平滑。大阵列量化观测的
+DOA
+克拉美罗界、对该界最优的门限，以及任意非高斯的闭式相关，本文没有解决。</p>
+<h1 id="acknowledgements">Acknowledgements</h1>
+<p>To be written by the author. Thank the supervisor and the Department
+of Electronic and Information Engineering.</p>
+<h1 id="contents">Contents</h1>
+<p>The headings below are the contents. A word processor will generate
+the page numbers.</p>
+<ol type="1">
+<li>Introduction</li>
+<li>Array models and low-bit quantization</li>
+<li>An exact correlation map</li>
+<li>Information, power, and the threshold</li>
+<li>Direction estimation on uniform and sparse arrays</li>
+<li>Numerical study</li>
+<li>Conclusion</li>
+</ol>
+<h1 id="chapter-1.-introduction">Chapter 1. Introduction</h1>
+<h2 id="cost-and-direction-estimation">1.1 Cost and direction
+estimation</h2>
+<p>A fully digital array gives a complex sample at every sensor.
+Subspace methods such as MUSIC turn the spatial covariance of those
+samples into directions of arrival. The covariance is only as accurate
+as the converters that produce the samples. In a large array the
+converters dominate power and cost, which is why one-bit conversion, a
+single comparator at zero, has been studied for direction finding. The
+sign of a Gaussian sample still carries correlation, through the arcsine
+law, but the amplitude is discarded and the direction estimates
+degrade.</p>
+<p>A three-level converter keeps that simplicity and adds one threshold
+pair. Samples inside <span
+class="math inline">\([-\Lambda,\Lambda]\)</span> become <span
+class="math inline">\(0\)</span>; samples outside become <span
+class="math inline">\(\pm 1\)</span>. The output alphabet has three
+symbols, so the entropy is at most <span class="math inline">\(\log_2
+3\approx 1.585\)</span> bits. The name “1.5-bit” is only a reminder that
+the scheme sits between a sign quantizer and a four-level quantizer. It
+needs one more comparator than a one-bit converter and one fewer than
+the usual two-bit converter.</p>
+<h2 id="what-the-two-source-papers-already-did">1.2 What the two source
+papers already did</h2>
+<p>Lu, Liu, and Alomainy introduced this quantizer for sparse-array
+direction finding at ISWCS 2024. They observed that the quantized
+correlation still looked like a scaled arcsine, fitted</p>
+<p><span class="math display">\[
+f(\alpha)=0.6341-0.5959\alpha+0.1980\alpha^2,
+\]</span></p>
+<p>and inverted it elementwise before building a difference-coarray
+MUSIC spectrum. The fit was numerical. The threshold was chosen by
+searching the direction error against an unquantized reference: about
+<span class="math inline">\(0.15\)</span> on a nested array and <span
+class="math inline">\(0.3\)</span> on a coprime array. The paper listed
+a closed form and an adaptive threshold as open.</p>
+<p>The same authors’ IEEE Transactions on Signal Processing paper in
+2025 derives a series. For a normalized threshold <span
+class="math inline">\(\kappa=\Lambda/\sigma\)</span>, the quantized
+correlation of a unit-variance Gaussian pair is</p>
+<p><span class="math display">\[
+g_{\mathrm{H}}(\rho,\kappa)=\frac{2}{\pi}e^{-\kappa^2}\sum_{n=0}^{\infty}\frac{\rho^{2n+1}}{4^{n}(2n+1)!}H_{2n}^{2}\!\left(\frac{\kappa}{\sqrt{2}}\right),
+\]</span></p>
+<p>with <span class="math inline">\(H_n\)</span> the physicist Hermite
+polynomials. At <span class="math inline">\(\kappa=0\)</span> the series
+is the arcsine law. They extend the argument to any symmetric multi-bit
+quantizer, reconstruct the normalized covariance by gradient descent on
+a truncated series, and prove that a first-order approximation of the
+map has smaller error than the one-bit arcsine linearization. On that
+approximation, the quantized covariance and the unquantized covariance
+share eigenvectors when correlations are small, so MUSIC can run on the
+quantized sample covariance directly. Their experiments use uniform
+linear arrays. A grid search puts the 1.5-bit threshold near <span
+class="math inline">\(\kappa=0.4\)</span> and a two-bit threshold near
+<span class="math inline">\(\kappa=0.7\)</span>. Moving from one bit to
+1.5 bits helps more than moving from 1.5 bits to two bits. They assume
+the sensor variance is known when the threshold is set, and they state
+that no closed-form rule for the optimal threshold is available.</p>
+<h2 id="what-this-dissertation-adds">1.3 What this dissertation
+adds</h2>
+<p>The series is a closed form in the sense of a convergent expansion.
+It is not an object one can invert by a formula, and the journal paper
+leaves five practical questions open: how to invert it cheaply and
+accurately, how to choose <span class="math inline">\(\kappa\)</span>
+without an unquantized reference and without a known variance, whether
+absolute power is identifiable, whether the direct-covariance shortcut
+and the three-level law survive sparse arrays, coherent sources, and
+non-Gaussian snapshots, and what information limit the ternary
+observation imposes.</p>
+<p>The contributions of this draft are as follows.</p>
+<ol type="1">
+<li>The quantized correlation is the bivariate probability <span
+class="math display">\[
+g(\rho,u)=2\big[\Phi_2(-u,-u;\rho)-\Phi_2(-u,-u;-\rho)\big].
+\]</span> Chapter 3 shows that the Hermite series is the Taylor
+expansion of this function, and that a ten-term truncation, the order
+used for the journal reconstructions, is already visibly short of the
+exact curve near <span class="math inline">\(|\rho|\to 1\)</span>.</li>
+<li>The map is strictly increasing, so inversion is one-dimensional
+interpolation. Complex circular snapshots separate into the same real
+map on the real and imaginary parts of the normalized correlation.</li>
+<li>If the comparator voltage is fixed, the proportion of zeros
+identifies <span class="math inline">\(u\)</span> and therefore the
+sensor scale. Normalized correlations then restore the covariance up to
+that scale, which is enough to separate sensor power into source power
+and noise power when the array model is identifiable.</li>
+<li>The Fisher information of one ternary pair for the correlation
+coefficient is computed from the nine cell probabilities. Its maximizer
+and the maximizer of the product-moment information are not the same
+number, and neither is automatically the DOA-optimal threshold. A
+two-sensor moment calculation predicts the direction error of the
+inversion estimator within about twenty percent.</li>
+<li>Direct use of the 1.5-bit covariance and explicit inversion are
+compared on the journal’s uniform-array problem and on the conference
+paper’s nested and coprime arrays with more sources than sensors.
+Common-texture elliptical snapshots and coherent sources are included so
+that the boundary of the Gaussian theory is visible.</li>
+</ol>
+<p>The exact Cramér–Rao bound for direction, as a function of a long
+quantized array snapshot, is not derived. The threshold rule is optimal
+for correlation information, and the experiments show where that rule
+loses to <span class="math inline">\(\kappa=0.4\)</span> on direction
+error. Those limits are stated in Chapter 7 rather than absorbed into
+the claims.</p>
+<h2 id="organisation">1.4 Organisation</h2>
+<p>Chapter 2 fixes notation and reviews one-bit, 1.5-bit, and
+sparse-array estimation. Chapter 3 derives <span
+class="math inline">\(g\)</span> and its relation to the series. Chapter
+4 treats information, power, and threshold updates. Chapter 5 specifies
+the estimators used on uniform arrays, sparse arrays, and coherent
+sources. Chapter 6 reports the measurements. Chapter 7 lists what is
+settled and what is not.</p>
+<h1 id="chapter-2.-array-models-and-low-bit-quantization">Chapter 2.
+Array models and low-bit quantization</h1>
+<h2 id="narrowband-array">2.1 Narrowband array</h2>
+<p><span class="math inline">\(K\)</span> far-field narrowband sources
+arrive at <span class="math inline">\(M\)</span> sensors from angles
+<span class="math inline">\(\theta_k\)</span>. Sensor <span
+class="math inline">\(i\)</span> lies at <span
+class="math inline">\(r_i\)</span> half-wavelengths. The snapshot is</p>
+<p><span class="math display">\[
+\mathbf{x}(t)=\mathbf{A}(\theta)\mathbf{s}(t)+\mathbf{n}(t),
+\]</span></p>
+<p>with steering entries <span
+class="math inline">\(a_i(\theta_k)=\exp(-j\pi
+r_i\sin\theta_k)\)</span>. The sources are modelled as uncorrelated and
+circular unless a later section says otherwise, and the noise is
+spatially white with variance <span
+class="math inline">\(\sigma_n^2\)</span>. The per-source
+signal-to-noise ratio used throughout is <span
+class="math inline">\(10\log_{10}(\sigma_s^2/\sigma_n^2)\)</span> with
+<span class="math inline">\(\sigma_n^2=1\)</span>. The covariance is</p>
+<p><span class="math display">\[
+\mathbf{R}_x=\sum_{k=1}^{K}\sigma_{s,k}^2\mathbf{a}(\theta_k)\mathbf{a}(\theta_k)^{H}+\sigma_n^2\mathbf{I}.
+\]</span></p>
+<p>When every sensor has the same power <span
+class="math inline">\(\sigma^2\)</span>, the normalized correlation is
+<span
+class="math inline">\(\rho_{ik}=[\mathbf{R}_x]_{ik}/\sigma^2\)</span>.</p>
+<p>MUSIC partitions the sample covariance into a signal subspace and a
+noise subspace and searches for steering vectors orthogonal to the noise
+subspace. The search grid in all experiments is <span
+class="math inline">\(0.1^\circ\)</span>. Direction error is the root
+mean square error after sorting estimates and true angles in each trial,
+then averaging squared errors across sources and trials, which is the
+definition used in both source papers.</p>
+<h2 id="difference-coarrays">2.2 Difference coarrays</h2>
+<p>A uniform line of <span class="math inline">\(M\)</span> sensors
+supports fewer than <span class="math inline">\(M\)</span> sources. A
+nested or coprime geometry creates more lags. The nested array used here
+has positions <span
+class="math inline">\(\{1,\ldots,5\}\cup\{6,12,18,24,30\}\)</span>. The
+coprime array has positions <span
+class="math inline">\(\{0,3,5,6,9,10,12,15,20,25\}\)</span>. Both have
+ten sensors. The hole-free central difference coarray has half-length
+<span class="math inline">\(29\)</span> for the nested array and <span
+class="math inline">\(17\)</span> for the coprime array, so a spatially
+smoothed coarray covariance can hold twelve sources. The conference
+experiment uses twelve sources at</p>
+<p><span class="math display">\[
+\theta_i=-60+(i-1)\frac{120}{11}\quad\text{degrees},\qquad
+i=1,\ldots,12.
+\]</span></p>
+<p>Vectorizing <span class="math inline">\(\mathbf{R}_x\)</span>
+produces one snapshot of this virtual array. Forward spatial smoothing
+turns the repeated lags into a full-rank covariance, and MUSIC runs on
+that smaller matrix.</p>
+<h2 id="one-bit-quantization">2.3 One-bit quantization</h2>
+<p>For a zero-mean unit-variance Gaussian pair with correlation <span
+class="math inline">\(\rho\)</span>, the sign quantizer <span
+class="math inline">\(Q(x)=\mathrm{sign}(x)\)</span> satisfies</p>
+<p><span class="math display">\[
+\mathbb{E}[Q(X)Q(Y)]=\frac{2}{\pi}\arcsin\rho.
+\]</span></p>
+<p>Inversion is <span class="math inline">\(\rho=\sin(\pi r/2)\)</span>
+on the sample correlation <span class="math inline">\(r\)</span>. The
+law is exact at a zero threshold and loses all amplitude information.
+Nonzero one-bit thresholds can carry power, at the price of a more
+complicated map. This dissertation stays with the symmetric three-level
+rule.</p>
+<h2 id="the-three-level-rule">2.4 The three-level rule</h2>
+<p><span class="math display">\[
+Q(x,\Lambda)=\begin{cases}
++1,&amp; x&gt;\Lambda,\\
+0,&amp; |x|\le\Lambda,\\
+-1,&amp; x&lt;-\Lambda.
+\end{cases}
+\]</span></p>
+<p>A complex sample is quantized on its real and imaginary parts and
+scaled by <span class="math inline">\(1/\sqrt{2}\)</span>,</p>
+<p><span class="math display">\[
+y=\frac{1}{\sqrt{2}}\big(Q(x_r,\Lambda)+jQ(x_i,\Lambda)\big).
+\]</span></p>
+<p>Write <span class="math inline">\(u=\Lambda/\sigma_r\)</span> for the
+threshold in units of the real or imaginary standard deviation. If the
+complex sensor power is <span class="math inline">\(\sigma^2\)</span>,
+then <span class="math inline">\(\sigma_r=\sigma/\sqrt{2}\)</span> and
+<span class="math inline">\(u=\Lambda\sqrt{2}/\sigma\)</span>. The
+journal’s <span class="math inline">\(\kappa\)</span> is this <span
+class="math inline">\(u\)</span> when the real and imaginary parts are
+scaled to unit variance; the two papers use the symbol differently, and
+this draft uses <span class="math inline">\(u\)</span> for the
+normalized threshold.</p>
+<p>The conference model assumed <span class="math inline">\(g\approx
+f(u)\arcsin\rho\)</span> with a single <span
+class="math inline">\(f(u)\)</span>. Chapter 3 replaces that assumption.
+The journal model is the series <span
+class="math inline">\(g_{\mathrm{H}}\)</span>. Chapter 3 identifies
+<span class="math inline">\(g_{\mathrm{H}}\)</span> with <span
+class="math inline">\(g\)</span>.</p>
+<h2 id="direct-subspace-use">2.5 Direct subspace use</h2>
+<p>The journal’s Lemma 4 expands the series for small <span
+class="math inline">\(\rho\)</span>:</p>
+<p><span class="math display">\[
+g(\rho,u)=\frac{2}{\pi}e^{-u^2}\rho+O(\rho^3).
+\]</span></p>
+<p>Off-diagonal entries of the quantized covariance are then a scalar
+multiple of the unquantized covariances, and the diagonal is a different
+constant. Adding a multiple of the identity does not change
+eigenvectors, so a small-correlation quantized covariance has the same
+subspaces as <span class="math inline">\(\mathbf{R}_x\)</span>. Their
+Lemma 5 bounds the first-order remainder by the corresponding one-bit
+remainder. The lemma explains why “direct” MUSIC, which skips inversion,
+can match reconstructed MUSIC. It does not by itself cover coherent
+sources, correlations near one, or a coarray built from a badly scaled
+matrix. Those cases are measured in Chapter 6.</p>
+<h2 id="related-estimation-results">2.6 Related estimation results</h2>
+<p>The arcsine law for clipped Gaussian noise goes back to Van Vleck and
+Middleton. Price’s theorem is the differentiation step that turns a
+static nonlinearity of a Gaussian pair into an expectation of
+derivatives; Chapter 3 uses it once, at the jumps of the three-level
+quantizer. Schmidt’s MUSIC is the subspace search used everywhere below.
+Nested and coprime geometries, and the one-bit coarray estimator of Liu
+and Vaidyanathan, are the reason a ten-sensor array is asked to resolve
+twelve sources in Chapter 6. One-bit MUSIC in the sense of Huang and
+Liao shows that a sign covariance, after the arcsine correction, can
+still feed a subspace method on a filled array. Nonzero one-bit
+thresholds, as in Liu and Lin, are the nearest neighbour of the dead
+zone studied here: they also try to put amplitude back into a
+comparator, but they keep a two-letter alphabet. The 2025 journal paper
+is the first of these lines to give a Hermite expansion for the
+symmetric three-level rule and to compare it with a four-level quantizer
+on a uniform array. This draft does not re-derive that expansion. It
+identifies the expansion with <span class="math inline">\(g\)</span> and
+then asks the questions the expansion does not answer.</p>
+<h1 id="chapter-3.-an-exact-correlation-map">Chapter 3. An exact
+correlation map</h1>
+<h2 id="bivariate-probabilities">3.1 Bivariate probabilities</h2>
+<p>Let <span class="math inline">\(X\)</span> and <span
+class="math inline">\(Y\)</span> be standard normal with correlation
+<span class="math inline">\(\rho\)</span>, and let <span
+class="math inline">\(u\ge 0\)</span>. The product <span
+class="math inline">\(Q(X,u)Q(Y,u)\)</span> equals <span
+class="math inline">\(+1\)</span> when both variables fall in the same
+outer tail, <span class="math inline">\(-1\)</span> when they fall in
+opposite outer tails, and <span class="math inline">\(0\)</span>
+otherwise. Symmetry of the centred Gaussian gives</p>
+<p><span class="math display">\[
+g(\rho,u)=2\,P(X&gt;u,Y&gt;u)-2\,P(X&gt;u,Y&lt;-u).
+\]</span></p>
+<p>In the lower orthant,</p>
+<p><span class="math display">\[
+P(X&gt;u,Y&gt;u)=\Phi_2(-u,-u;\rho),\qquad
+P(X&gt;u,Y&lt;-u)=\Phi_2(-u,-u;-\rho),
+\]</span></p>
+<p>which is the expression in the abstract. Here <span
+class="math inline">\(\Phi_2(a,b;\rho)=P(X\le a,Y\le b)\)</span>.</p>
+<p>At <span class="math inline">\(u=0\)</span>,</p>
+<p><span class="math display">\[
+\Phi_2(0,0;\rho)=\frac14+\frac{\arcsin\rho}{2\pi},
+\]</span></p>
+<p>and <span
+class="math inline">\(g(\rho,0)=(2/\pi)\arcsin\rho\)</span>. The
+reduction was checked to machine precision. At <span
+class="math inline">\(\rho=\pm 1\)</span> the variables coincide or
+negate, and <span class="math inline">\(g(1,u)=2\,(1-\Phi(u))\)</span>,
+<span class="math inline">\(g(-1,u)=-g(1,u)\)</span>.</p>
+<h2 id="prices-identity-and-the-series">3.2 Price’s identity and the
+series</h2>
+<p>Price’s theorem differentiates the Gaussian expectation in <span
+class="math inline">\(\rho\)</span>. The three-level quantizer jumps by
+one at <span class="math inline">\(\pm u\)</span>, so</p>
+<p><span class="math display">\[
+\frac{\partial
+g}{\partial\rho}=\frac{1}{\pi\sqrt{1-\rho^2}}\left[\exp\left(-\frac{u^2}{1+\rho}\right)+\exp\left(-\frac{u^2}{1-\rho}\right)\right].
+\]</span></p>
+<p>The right-hand side is positive on <span
+class="math inline">\((-1,1)\)</span>, so <span
+class="math inline">\(g(\cdot,u)\)</span> is strictly increasing and the
+inverse exists. At <span class="math inline">\(\rho=0\)</span> the
+derivative is <span class="math inline">\((2/\pi)e^{-u^2}\)</span>,
+which is the leading coefficient of the journal series. A centred
+difference of <span class="math inline">\(g\)</span> at <span
+class="math inline">\(u=0.3\)</span> matches this derivative to a
+relative error of about <span
+class="math inline">\(10^{-8}\)</span>.</p>
+<p>Mehler’s formula expands the Gaussian density in Hermite polynomials
+and integrates the Price derivative term by term. The odd terms cancel
+by symmetry of <span class="math inline">\(H_n\)</span>, and the
+remaining series is <span class="math inline">\(g_{\mathrm{H}}\)</span>.
+Therefore <span class="math inline">\(g_{\mathrm{H}}\)</span> is not a
+different estimator. It is the power series of <span
+class="math inline">\(g\)</span> about <span
+class="math inline">\(\rho=0\)</span>. Absolute convergence for <span
+class="math inline">\(|\rho|\le 1\)</span> is the journal’s Lemma 2; the
+numerical content added here is the truncation error against <span
+class="math inline">\(g\)</span>, which the series definition alone does
+not display.</p>
+<p>For <span class="math inline">\(u=0.4\)</span> and <span
+class="math inline">\(\rho\)</span> from <span
+class="math inline">\(0.05\)</span> to <span
+class="math inline">\(0.98\)</span>, the maximum absolute gap is <span
+class="math inline">\(0.0126\)</span> with five terms, <span
+class="math inline">\(0.0115\)</span> with ten terms, and <span
+class="math inline">\(0.0028\)</span> with thirty terms. Ten terms, the
+order used for the journal’s gradient reconstructions, barely improve on
+five terms over this interval because the leftover mass sits near <span
+class="math inline">\(|\rho|=1\)</span>, where the series converges
+slowly. At <span class="math inline">\(u=0\)</span> and <span
+class="math inline">\(\rho=0.95\)</span>, eight terms still miss the
+arcsine value by <span class="math inline">\(0.015\)</span>; forty terms
+miss it by less than <span class="math inline">\(10^{-4}\)</span>. The
+bivariate expression does not truncate.</p>
+<figure>
+<img src="figures/hermite_truncation.png"
+alt="Series truncation at u=0.4" />
+<figcaption aria-hidden="true">Series truncation at u=0.4</figcaption>
+</figure>
+<h2 id="the-conference-polynomial">3.3 The conference polynomial</h2>
+<p>The conference factor <span class="math inline">\(f(u)\)</span> is
+the least-squares scale in <span
+class="math inline">\(f\arcsin\rho\)</span> only at <span
+class="math inline">\(u=0\)</span>, where <span
+class="math inline">\(f(0)=0.6341\)</span> and <span
+class="math inline">\(2/\pi=0.6366\)</span>. The ratio <span
+class="math inline">\(g(\rho,u)/\arcsin\rho\)</span> is not constant. At
+<span class="math inline">\(u=0.3\)</span> it falls from about <span
+class="math inline">\(0.58\)</span> at small <span
+class="math inline">\(\rho\)</span> toward <span
+class="math inline">\(0.49\)</span> as <span
+class="math inline">\(\rho\to 1\)</span>, while <span
+class="math inline">\(f(0.3)=0.473\)</span>. A least-squares constant
+fitted to <span class="math inline">\(g\)</span> on that slice is <span
+class="math inline">\(0.557\)</span>, and the median relative error of
+the published polynomial is <span class="math inline">\(18\%\)</span>.
+At <span class="math inline">\(u=0.6\)</span> the median relative error
+is <span class="math inline">\(19\%\)</span>. The polynomial is a useful
+one-parameter picture of the <span class="math inline">\(u=0\)</span>
+law. It is the wrong inverse once the dead zone is wide or the sensor
+variance is not the variance assumed during the fit.</p>
+<h2 id="complex-snapshots">3.4 Complex snapshots</h2>
+<p>Let the normalized spatial correlation be <span
+class="math inline">\(\rho_r+j\rho_i\)</span>. For circular complex
+Gaussians the four real correlations are <span
+class="math inline">\(\rho_r\)</span> on the two like pairs (real–real
+and imaginary–imaginary) and <span
+class="math inline">\(\pm\rho_i\)</span> on the two cross pairs.
+Substituting the three-level map and the factor <span
+class="math inline">\(1/\sqrt{2}\)</span> produces</p>
+<p><span class="math display">\[
+\operatorname{Re} R_y=g(\rho_r,u),\qquad \operatorname{Im}
+R_y=g(\rho_i,u).
+\]</span></p>
+<p>Inversion is therefore two real inversions. A single source at <span
+class="math inline">\(20^\circ\)</span>, passed through the quantizer
+and inverted, reproduced the theoretical inter-sensor correlation with a
+phase error of <span class="math inline">\(0.35^\circ\)</span> in <span
+class="math inline">\(5000\)</span> snapshots. The conference formula
+applies <span class="math inline">\(\sin(\cdot/f)\)</span> separately to
+the real and imaginary parts of <span
+class="math inline">\(R_y\)</span>. That is the same splitting, with
+<span class="math inline">\(f\arcsin\)</span> in place of <span
+class="math inline">\(g\)</span>.</p>
+<p>Sample covariances are Hermitianised before inversion. After
+inversion the diagonal of a normalized correlation is set to one, which
+matches equal sensor powers. Unequal sensor powers need the per-sensor
+scales of Chapter 4 instead of this replacement.</p>
+<h2 id="inversion-and-cost">3.5 Inversion and cost</h2>
+<p>The implementation builds a table of <span
+class="math inline">\(\Phi_2\)</span> over <span
+class="math inline">\(u\in[0,2.5]\)</span> and <span
+class="math inline">\(\rho\in[-0.999,0.999]\)</span> and inverts by
+interpolation. The table matches <span class="math inline">\(g\)</span>
+to about <span class="math inline">\(10^{-5}\)</span>. Each <span
+class="math inline">\(M\times M\)</span> covariance is then inverted in
+closed form relative to the table, with no iteration.</p>
+<p>The journal reconstruction runs gradient descent on every entry of a
+<span class="math inline">\(2M\times 2M\)</span> real covariance, with a
+truncated series inside each gradient. Its complexity is of order <span
+class="math inline">\(PM^2+M^2 M_{\max} N^2\)</span>. Their timing
+table, for <span class="math inline">\(M=10\)</span>, shows about <span
+class="math inline">\(1.9\,\mathrm{s}\)</span> per trial at order <span
+class="math inline">\(10\)</span> and <span
+class="math inline">\(200\)</span> iterations, against <span
+class="math inline">\(1.6\,\mathrm{ms}\)</span> for direct MUSIC.
+Interpolation sits with the direct method in cost and with the
+reconstruction in intent: it returns the normalized correlation, not an
+approximation of it.</p>
+<p>There is still no elementary inverse. The gap that can be closed is
+the gap between an infinite series and a stable numerical inverse of a
+monotone special function. That is what <span
+class="math inline">\(g^{-1}\)</span> is.</p>
+<h1 id="chapter-4.-information-power-and-the-threshold">Chapter 4.
+Information, power, and the threshold</h1>
+<h2 id="what-a-fixed-voltage-reveals">4.1 What a fixed voltage
+reveals</h2>
+<p>The journal sets <span
+class="math inline">\(\Lambda=\kappa\sigma\)</span> and treats <span
+class="math inline">\(\sigma\)</span> as known, then studies errors in
+that knowledge as a robustness test. A converter does not have to be
+built that way. If <span class="math inline">\(\Lambda\)</span> is a
+fixed voltage, the zero rate of a Gaussian component is</p>
+<p><span class="math display">\[
+p_0=P(|X|\le\Lambda)=2\Phi(\Lambda/\sigma)-1,
+\]</span></p>
+<p>so</p>
+<p><span class="math display">\[
+\hat u=Q^{-1}\big((1-\hat p_0)/2\big),\qquad \hat\sigma=\Lambda/\hat u.
+\]</span></p>
+<p>The normalized threshold and the scale are the same measurement. With
+<span class="math inline">\(\sigma=1.7\)</span> and <span
+class="math inline">\(\Lambda=0.6\)</span>, the root mean square error
+of <span class="math inline">\(\hat\sigma\)</span> was <span
+class="math inline">\(0.475\)</span>, <span
+class="math inline">\(0.197\)</span>, and <span
+class="math inline">\(0.068\)</span> at <span
+class="math inline">\(50\)</span>, <span
+class="math inline">\(200\)</span>, and <span
+class="math inline">\(2000\)</span> snapshots (200 trials). At <span
+class="math inline">\(200\)</span> snapshots the relative error is about
+<span class="math inline">\(12\%\)</span>; at <span
+class="math inline">\(2000\)</span> snapshots it is about <span
+class="math inline">\(4\%\)</span>.</p>
+<figure>
+<img src="figures/power_recovery.png"
+alt="Scale error versus snapshots" />
+<figcaption aria-hidden="true">Scale error versus snapshots</figcaption>
+</figure>
+<p>If instead the hardware enforces <span
+class="math inline">\(\Lambda=\kappa\sigma\)</span> with <span
+class="math inline">\(\kappa\)</span> fixed, <span
+class="math inline">\(p_0\)</span> depends only on <span
+class="math inline">\(\kappa\)</span>. The zero rate then checks the
+threshold setting and does not reveal <span
+class="math inline">\(\sigma\)</span>. Absolute power is identifiable
+exactly when the threshold does not scale with the unknown
+amplitude.</p>
+<p>Once <span class="math inline">\(\sigma\)</span> is known and <span
+class="math inline">\(g^{-1}\)</span> has produced the normalized
+correlation <span class="math inline">\(\bar{\mathbf{R}}\)</span>, the
+covariance estimate is <span
+class="math inline">\(\sigma^2\bar{\mathbf{R}}\)</span>. For one source,
+the off-diagonal magnitude is <span
+class="math inline">\(\sigma_s^2/(\sigma_s^2+\sigma_n^2)\)</span> and
+the diagonal is <span
+class="math inline">\(\sigma_s^2+\sigma_n^2\)</span>, so the two powers
+separate. For several uncorrelated sources the same <span
+class="math inline">\(\sigma^2\bar{\mathbf{R}}\)</span> is a standard
+covariance, and source powers are identifiable to the extent that the
+usual coarray or covariance-fitting problem is identifiable. Normalized
+correlation alone, without <span class="math inline">\(\sigma\)</span>,
+does not separate them.</p>
+<h2 id="fisher-information-of-one-ternary-pair">4.2 Fisher information
+of one ternary pair</h2>
+<p>The product moment <span
+class="math inline">\(\mathbb{E}[Q(X)Q(Y)]=g(\rho,u)\)</span> has
+variance <span
+class="math inline">\(v(\rho,u)=P(|X|&gt;u,|Y|&gt;u)-g(\rho,u)^2\)</span>.
+One snapshot of the product therefore carries moment information <span
+class="math inline">\((g&#39;)^2/v\)</span> about <span
+class="math inline">\(\rho\)</span>. That quantity is what the adaptive
+rule in Section 4.4 maximises. It is not the full information in the
+pair <span class="math inline">\((Q(X),Q(Y))\)</span>.</p>
+<p>The pair has nine possible outcomes. Each probability is a rectangle
+of the bivariate normal,</p>
+<p><span class="math display">\[
+P(Q(X)=a,Q(Y)=b)=P(X\in I_a,Y\in I_b),
+\]</span></p>
+<p>with <span class="math inline">\(I_{-1}=(-\infty,-u)\)</span>, <span
+class="math inline">\(I_0=[-u,u]\)</span>, and <span
+class="math inline">\(I_{1}=(u,\infty)\)</span>. The Fisher information
+is</p>
+<p><span class="math display">\[
+I(\rho;u)=\sum_{a,b}\frac{1}{p_{ab}}\left(\frac{\partial
+p_{ab}}{\partial\rho}\right)^2.
+\]</span></p>
+<p>This is the Cramér–Rao information for <span
+class="math inline">\(\rho\)</span> from one ternary pair. A numerical
+derivative of the nine probabilities gives <span
+class="math inline">\(I\)</span>. The moment information never exceeds
+it. At <span class="math inline">\(\rho=0.2\)</span> the two criteria
+both peak near <span class="math inline">\(u=0.55\)</span> to <span
+class="math inline">\(0.60\)</span>, and the multinomial information is
+only about <span class="math inline">\(5\%\)</span> larger. At <span
+class="math inline">\(\rho=0.5\)</span> the moment information peaks at
+<span class="math inline">\(u=0.40\)</span> and the multinomial
+information peaks at <span class="math inline">\(u=0.60\)</span>; at
+those separate peaks the multinomial information is about <span
+class="math inline">\(28\%\)</span> larger than the moment
+information.</p>
+<figure>
+<img src="figures/correlation_crb.png"
+alt="Scaled information against the threshold" />
+<figcaption aria-hidden="true">Scaled information against the
+threshold</figcaption>
+</figure>
+<p>The journal value <span class="math inline">\(\kappa=0.4\)</span> is
+therefore explained by one precise statement: it maximises the
+product-moment information at a moderate correlation. It does not
+maximise the ternary-pair information, which stays near <span
+class="math inline">\(0.6\)</span> for both correlations tested. Chapter
+6 shows that direction error on the arrays prefers the moment peak <span
+class="math inline">\(0.4\)</span> over the information peak <span
+class="math inline">\(0.6\)</span>. The DOA-optimal threshold is not the
+correlation CRB maximizer.</p>
+<h2 id="a-two-sensor-direction-variance">4.3 A two-sensor direction
+variance</h2>
+<p>A full-array quantized likelihood has <span
+class="math inline">\(3^{2M}\)</span> atoms. For <span
+class="math inline">\(M=10\)</span> that likelihood is not a practical
+CRB. For two sensors and one source the moment estimator is explicit,
+and its variance can be written down.</p>
+<p>Place sensors at <span class="math inline">\(0\)</span> and <span
+class="math inline">\(1\)</span>. The normalized correlation is</p>
+<p><span class="math display">\[
+\rho=\frac{\xi}{1+\xi}\exp(-j\pi\sin\theta),\qquad
+\xi=\sigma_s^2/\sigma_n^2.
+\]</span></p>
+<p>The real–real and imaginary–imaginary products each see <span
+class="math inline">\(\rho_r=\operatorname{Re}\rho\)</span>. The two
+cross products see <span class="math inline">\(\pm\rho_i\)</span>.
+Counting both duplicates and inserting the derivatives <span
+class="math inline">\(\partial\rho_r/\partial\theta\)</span> and <span
+class="math inline">\(\partial\rho_i/\partial\theta\)</span> produces a
+moment information <span class="math inline">\(I(\theta)\)</span>. The
+predicted standard deviation is <span
+class="math inline">\(I(\theta)^{-1/2}\)</span>. Dependence between the
+four products is ignored, so the formula is an asymptotic variance for
+this moment method, not the ternary-pair CRB of Section 4.2 chained all
+the way to <span class="math inline">\(\theta\)</span>.</p>
+<p>With <span class="math inline">\(u=0.4\)</span> and <span
+class="math inline">\(400\)</span> snapshots, the predicted standard
+deviations at <span class="math inline">\(-5\)</span>, <span
+class="math inline">\(0\)</span>, <span
+class="math inline">\(5\)</span>, and <span
+class="math inline">\(10\,\mathrm{dB}\)</span> are <span
+class="math inline">\(3.58^\circ\)</span>, <span
+class="math inline">\(1.64^\circ\)</span>, <span
+class="math inline">\(0.99^\circ\)</span>, and <span
+class="math inline">\(0.75^\circ\)</span>. The inversion estimator, read
+from the phase of the single normalized correlation, achieved <span
+class="math inline">\(3.20^\circ\)</span>, <span
+class="math inline">\(1.51^\circ\)</span>, <span
+class="math inline">\(0.82^\circ\)</span>, and <span
+class="math inline">\(0.64^\circ\)</span> in <span
+class="math inline">\(150\)</span> trials. The formula tracks the
+measurement and sits slightly above it.</p>
+<figure>
+<img src="figures/two_sensor_bound.png"
+alt="Two-sensor prediction and measurement" />
+<figcaption aria-hidden="true">Two-sensor prediction and
+measurement</figcaption>
+</figure>
+<p>Extending the same counting over lags of a longer uniform array,
+weighting lag <span class="math inline">\(\ell\)</span> by <span
+class="math inline">\(M-\ell\)</span>, gives a quick prediction for
+design. It still ignores dependence across overlapping pairs, so it is a
+design formula rather than a bound one can cite as the CRB.</p>
+<h2 id="updating-the-threshold-from-quantized-data-only">4.4 Updating
+the threshold from quantized data only</h2>
+<p>The comparator for a block must be set before the block is taken.
+Unquantized residuals, which the conference grid search needs, are not
+observed. The update uses only quantized blocks.</p>
+<ol type="1">
+<li>Start at a small voltage, <span
+class="math inline">\(\Lambda=0.05\)</span>, so the first block is not
+almost entirely zero.</li>
+<li>On the current block, estimate <span class="math inline">\(\hat
+u\)</span> from the zero rate and invert <span
+class="math inline">\(g(\cdot,\hat u)\)</span> to a normalized
+correlation.</li>
+<li>Maximise the sum of moment informations <span
+class="math inline">\((g&#39;)^2/v\)</span> over the real and imaginary
+parts of the off-diagonal correlations, with <span
+class="math inline">\(|\rho|&gt;0.95\)</span> left out. Call the
+maximizer <span class="math inline">\(u^\star\)</span>.</li>
+<li>Set the next voltage to <span
+class="math inline">\(\Lambda\leftarrow\Lambda(u^\star/\hat
+u)^{\mu}\)</span> with <span class="math inline">\(\mu=0.5\)</span>, and
+limit one step to a factor between <span
+class="math inline">\(1/2\)</span> and <span
+class="math inline">\(2\)</span>.</li>
+</ol>
+<p>The average of the per-block normalized correlations is the matrix
+passed to MUSIC. On the twelve-source scene at <span
+class="math inline">\(-10\,\mathrm{dB}\)</span>, this array-wide moment
+criterion peaks at <span class="math inline">\(u^\star=0.60\)</span> for
+both the nested and the coprime geometry. The corresponding voltage,
+given the sensor scale <span class="math inline">\(1.049\)</span>, is
+<span class="math inline">\(0.63\)</span>. In <span
+class="math inline">\(40\)</span> trials of <span
+class="math inline">\(800\)</span> snapshots the voltage settled at
+<span class="math inline">\(0.623\pm 0.011\)</span> (nested) and <span
+class="math inline">\(0.626\pm 0.010\)</span> (coprime).</p>
+<p>That experiment demonstrates identification and tracking. It does not
+demonstrate that <span class="math inline">\(u=0.6\)</span> is the best
+DOA threshold. Section 4.2 already separates <span
+class="math inline">\(u=0.6\)</span> from the moment peak at moderate
+correlation, and Chapter 6 finds that <span
+class="math inline">\(\kappa=0.4\)</span> wins on direction error for
+the Gaussian arrays tested. The adaptive rule is the right tool when the
+scale is unknown or drifting, because <span
+class="math inline">\(\kappa=0.4\)</span> cannot be applied until <span
+class="math inline">\(\sigma\)</span> is known. It is the wrong tool if
+the designer already knows <span class="math inline">\(\sigma\)</span>
+and only wants the smallest direction error on these Gaussian models:
+then the empirical <span class="math inline">\(\kappa=0.4\)</span>
+remains the better fixed setting.</p>
+<h1 id="chapter-5.-direction-estimators">Chapter 5. Direction
+estimators</h1>
+<p>Five matrices are compared wherever the experiment allows it.</p>
+<ul>
+<li><strong>Unquantized.</strong> The sample covariance of <span
+class="math inline">\(\mathbf{x}(t)\)</span>, followed by MUSIC.</li>
+<li><strong>One-bit.</strong> Signs, inverted by the arcsine law, which
+is <span class="math inline">\(g^{-1}(\cdot,0)\)</span>.</li>
+<li><strong>Direct 1.5-bit.</strong> The sample covariance of <span
+class="math inline">\(\mathbf{y}(t)\)</span> with <span
+class="math inline">\(u=0.4\)</span>, passed to MUSIC unchanged. This is
+the journal’s direct algorithm.</li>
+<li><strong>Inverted 1.5-bit.</strong> The same voltages, then <span
+class="math inline">\(g^{-1}\)</span> on the real and imaginary parts.
+The threshold used to form <span
+class="math inline">\(\mathbf{y}\)</span> is <span
+class="math inline">\(0.4\)</span> times the sample real-part standard
+deviation, and <span class="math inline">\(\hat u\)</span> is read again
+from the zeros so that the inverse matches the quantizer that actually
+ran.</li>
+<li><strong>Adaptive 1.5-bit.</strong> Section 4.4, with block length
+<span class="math inline">\(\max(20,P/10)\)</span>.</li>
+</ul>
+<p>On a uniform array, MUSIC uses the <span
+class="math inline">\(M\times M\)</span> covariance. On a nested or
+coprime array, it uses the spatially smoothed coarray covariance. For
+two fully coherent sources, forward spatial smoothing is applied to the
+physical uniform array before MUSIC: an eight-element array is split
+into subarrays of length five. Smoothing does not require the sources to
+be uncorrelated. It is there because a coherent pair has rank one, and a
+noise subspace built for two sources is then wrongly dimensioned.</p>
+<p>Elliptical snapshots are generated by multiplying each Gaussian
+snapshot by a shared factor <span
+class="math inline">\(q^{-1/2}\)</span>, where <span
+class="math inline">\(q\)</span> is Gamma with mean one and shape <span
+class="math inline">\(\nu/2\)</span>. The direction geometry is
+unchanged in the second-order structure whenever the covariance exists
+(<span class="math inline">\(\nu&gt;2\)</span>). The quantizer is still
+nonlinear, so <span class="math inline">\(g\)</span> is misspecified.
+This is a narrower non-Gaussian test than independent heavy-tailed
+sensor noise. It is the elliptical model in which one-bit arcsine laws
+are often extended, and it is the test reported here.</p>
+<h1 id="chapter-6.-numerical-study">Chapter 6. Numerical study</h1>
+<h2 id="uniform-array-journal-threshold">6.1 Uniform array, journal
+threshold</h2>
+<p>Ten sensors at positions <span
+class="math inline">\(0,\ldots,9\)</span>, six equal-power sources
+spaced from <span class="math inline">\(-60^\circ\)</span> to <span
+class="math inline">\(60^\circ\)</span>, <span
+class="math inline">\(200\)</span> snapshots, <span
+class="math inline">\(40\)</span> trials.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">SNR (dB)</th>
+<th style="text-align: right;">Unquantized</th>
+<th style="text-align: right;">1-bit</th>
+<th style="text-align: right;">Direct 1.5</th>
+<th style="text-align: right;">Inverted 1.5</th>
+<th style="text-align: right;">Adaptive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span
+class="math inline">\(-10\)</span></td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">9.03</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;">1.14</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span
+class="math inline">\(-5\)</span></td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.49</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span
+class="math inline">\(0\)</span></td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span
+class="math inline">\(5\)</span></td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span
+class="math inline">\(10\)</span></td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+</tbody>
+</table>
+<p>Direct and inverted 1.5-bit errors agree to a few hundredths of a
+degree at every SNR. The journal conclusion carries over to inversion by
+<span class="math inline">\(g^{-1}\)</span>: once the threshold is <span
+class="math inline">\(\kappa=0.4\)</span>, reconstructing the normalized
+correlation does not change MUSIC on this array. Both cut the one-bit
+error, from <span class="math inline">\(0.65^\circ\)</span> to <span
+class="math inline">\(0.52^\circ\)</span> at <span
+class="math inline">\(-5\,\mathrm{dB}\)</span> and from <span
+class="math inline">\(0.33^\circ\)</span> to <span
+class="math inline">\(0.23^\circ\)</span> at <span
+class="math inline">\(10\,\mathrm{dB}\)</span>. The <span
+class="math inline">\(-10\,\mathrm{dB}\)</span> one-bit figure of <span
+class="math inline">\(9^\circ\)</span> is a heavy tail in <span
+class="math inline">\(40\)</span> trials; the 1.5-bit error stays next
+to the unquantized <span class="math inline">\(0.82^\circ\)</span>.</p>
+<p>The adaptive rule is slightly better at <span
+class="math inline">\(-5\,\mathrm{dB}\)</span> (<span
+class="math inline">\(0.49^\circ\)</span>) and worse from <span
+class="math inline">\(0\,\mathrm{dB}\)</span> upward. Knowing <span
+class="math inline">\(\sigma\)</span> and fixing <span
+class="math inline">\(\kappa=0.4\)</span> is the better DOA setting.
+Adapting toward <span class="math inline">\(u=0.6\)</span> spends
+snapshots on a threshold that is better for the correlation CRB than for
+these direction estimates.</p>
+<p>The largest principal angle between the estimated noise subspace and
+the subspace of the true covariance falls from about <span
+class="math inline">\(33^\circ\)</span> at <span
+class="math inline">\(-10\,\mathrm{dB}\)</span> to about <span
+class="math inline">\(6.5^\circ\)</span> at <span
+class="math inline">\(10\,\mathrm{dB}\)</span>. Direct and inverted
+angles differ by less than one degree. The large low-SNR angle is mostly
+finite-sample subspace error: the two quantized methods agree with each
+other, and their MUSIC peaks remain usable. Lemma 4’s shared-eigenvector
+statement should be read as a statement about the quantizer, not as a
+promise that <span class="math inline">\(200\)</span> snapshots produce
+a perfect subspace.</p>
+<figure>
+<img src="figures/ula_comparison.png"
+alt="ULA error and subspace angle" />
+<figcaption aria-hidden="true">ULA error and subspace angle</figcaption>
+</figure>
+<h2 id="sparse-arrays">6.2 Sparse arrays</h2>
+<p>Ten sensors, twelve sources at the conference angles, <span
+class="math inline">\(200\)</span> snapshots, <span
+class="math inline">\(30\)</span> trials, threshold <span
+class="math inline">\(0.4\)</span> where a threshold is fixed.</p>
+<p>At <span class="math inline">\(0\,\mathrm{dB}\)</span> and <span
+class="math inline">\(10\,\mathrm{dB}\)</span>, direct and inverted
+coarray MUSIC again agree. Nested-array errors at <span
+class="math inline">\(0\,\mathrm{dB}\)</span> are <span
+class="math inline">\(0.22^\circ\)</span> unquantized, <span
+class="math inline">\(0.34^\circ\)</span> one-bit, <span
+class="math inline">\(0.28^\circ\)</span> direct, <span
+class="math inline">\(0.28^\circ\)</span> inverted, and <span
+class="math inline">\(0.31^\circ\)</span> adaptive. Coprime-array errors
+at the same SNR are <span class="math inline">\(0.36^\circ\)</span>,
+<span class="math inline">\(0.60^\circ\)</span>, <span
+class="math inline">\(0.43^\circ\)</span>, <span
+class="math inline">\(0.43^\circ\)</span>, and <span
+class="math inline">\(0.47^\circ\)</span>. The 1.5-bit coarray sits
+between the unquantized coarray and the one-bit coarray. Inversion is
+not required for this operating region, which extends the journal’s
+direct-MUSIC claim from a determined uniform array to an underdetermined
+coarray.</p>
+<p>At <span class="math inline">\(-10\,\mathrm{dB}\)</span> every
+quantized coprime run is heavy-tailed (RMSE from <span
+class="math inline">\(9.8^\circ\)</span> to <span
+class="math inline">\(14^\circ\)</span>). The nested array is kinder:
+unquantized <span class="math inline">\(0.51^\circ\)</span>, direct and
+inverted about <span class="math inline">\(2.87^\circ\)</span>, one-bit
+<span class="math inline">\(4.44^\circ\)</span>. Inversion does not
+remove the low-SNR coprime failures. Fewer holes in the nested coarray
+matter more than the choice between direct and inverted covariances.</p>
+<p>A separate campaign compared the conference polynomial with <span
+class="math inline">\(g^{-1}\)</span> on the same sparse arrays, using
+the conference thresholds <span class="math inline">\(0.15\)</span> and
+<span class="math inline">\(0.3\)</span> rather than <span
+class="math inline">\(0.4\)</span>. At <span
+class="math inline">\(-10\,\mathrm{dB}\)</span> and <span
+class="math inline">\(200\)</span> snapshots the relative off-diagonal
+correlation error was <span class="math inline">\(0.94\)</span> (nested)
+and <span class="math inline">\(1.02\)</span> (coprime) for the
+polynomial, against <span class="math inline">\(0.82\)</span> and <span
+class="math inline">\(0.80\)</span> for <span
+class="math inline">\(g^{-1}\)</span> and <span
+class="math inline">\(0.91\)</span> and <span
+class="math inline">\(0.94\)</span> for one-bit. The polynomial,
+evaluated at a threshold it was not fitted to hold as a constant scale,
+is worse than one-bit on the correlation and no better on direction when
+the trial has already resolved the sources. Where the polynomial is
+applied at high SNR with a fixed voltage while the true <span
+class="math inline">\(u=\Lambda/\sigma\)</span> collapses toward zero, a
+fraction of coprime trials lose the spectrum entirely. Reading <span
+class="math inline">\(u\)</span> from the zeros and inverting <span
+class="math inline">\(g\)</span> removes that particular failure,
+because the inverse returns to the arcsine law as <span
+class="math inline">\(u\to 0\)</span>.</p>
+<figure>
+<img src="figures/sparse_direct.png" alt="Sparse-array comparison" />
+<figcaption aria-hidden="true">Sparse-array comparison</figcaption>
+</figure>
+<h2 id="elliptical-snapshots">6.3 Elliptical snapshots</h2>
+<p>The uniform ten-element, six-source scene at <span
+class="math inline">\(0\,\mathrm{dB}\)</span> was repeated with a shared
+texture. Gaussian errors were <span
+class="math inline">\(0.41^\circ\)</span> (one-bit), <span
+class="math inline">\(0.31^\circ\)</span> (direct), and <span
+class="math inline">\(0.31^\circ\)</span> (inverted). For a <span
+class="math inline">\(t\)</span> texture with <span
+class="math inline">\(\nu=5\)</span> they were <span
+class="math inline">\(0.44^\circ\)</span>, <span
+class="math inline">\(0.32^\circ\)</span>, and <span
+class="math inline">\(0.33^\circ\)</span>. For <span
+class="math inline">\(\nu=3\)</span> they were <span
+class="math inline">\(0.48^\circ\)</span>, <span
+class="math inline">\(0.33^\circ\)</span>, and <span
+class="math inline">\(0.33^\circ\)</span>. The Gaussian inverse is
+formally misspecified, and the direction error moves by only a few
+hundredths of a degree. Common-texture elliptical data keep a covariance
+of the same shape; the quantizer’s nonlinearity does not, on this scene,
+become the dominant error.</p>
+<p>This does not extend the closed form to arbitrary non-Gaussian noise.
+Independent heavy-tailed disturbances on each sensor, outliers that are
+not a shared texture, and distributions without a covariance are
+untested. The honest claim is narrower: for the elliptical model that
+preserves the spatial covariance shape, the 1.5-bit Gaussian pipeline
+does not break at <span class="math inline">\(\nu=3\)</span>.</p>
+<figure>
+<img src="figures/elliptical.png" alt="Elliptical comparison" />
+<figcaption aria-hidden="true">Elliptical comparison</figcaption>
+</figure>
+<h2 id="coherent-sources">6.4 Coherent sources</h2>
+<p>Two identical waveforms arrive at <span
+class="math inline">\(10^\circ\)</span> and <span
+class="math inline">\(22^\circ\)</span> on an eight-element uniform
+array, <span class="math inline">\(300\)</span> snapshots, <span
+class="math inline">\(40\)</span> trials. Without smoothing, a 1.5-bit
+inversion at <span class="math inline">\(10\,\mathrm{dB}\)</span> has
+RMSE <span class="math inline">\(3.72^\circ\)</span>. With forward
+smoothing the same inversion has RMSE <span
+class="math inline">\(0.97^\circ\)</span>, one-bit smoothing has <span
+class="math inline">\(1.25^\circ\)</span>, and unquantized smoothing has
+<span class="math inline">\(0.17^\circ\)</span>. Quantization does not
+restore rank. Smoothing is still required, and 1.5-bit smoothing is more
+accurate than one-bit smoothing.</p>
+<p>At <span class="math inline">\(0\,\mathrm{dB}\)</span> the RMSE of
+smoothed 1.5-bit data is <span
+class="math inline">\(22.7^\circ\)</span>, which looks like a collapse.
+The median trial is <span class="math inline">\(0.76^\circ\)</span>, and
+about <span class="math inline">\(23\%\)</span> of trials fail by more
+than <span class="math inline">\(5^\circ\)</span>. Smoothed one-bit
+behaviour is similar: median <span
+class="math inline">\(0.95^\circ\)</span>, failure rate about <span
+class="math inline">\(17\%\)</span>, RMSE <span
+class="math inline">\(23.7^\circ\)</span>. Unquantized smoothing has
+median <span class="math inline">\(0.68^\circ\)</span> and no such
+failures. The typical coherent trial is resolved by 1.5-bit smoothing
+even at <span class="math inline">\(0\,\mathrm{dB}\)</span>; the RMSE is
+a warning about a minority of lost trials, not about a bias of twenty
+degrees. Unsmoothed 1.5-bit data at <span
+class="math inline">\(0\,\mathrm{dB}\)</span> have median <span
+class="math inline">\(3.55^\circ\)</span> and do not show that failure
+tail, but they also do not reach the smoothed median.</p>
+<h2
+id="what-the-threshold-study-changes-in-the-earlier-sparse-array-runs">6.5
+What the threshold study changes in the earlier sparse-array runs</h2>
+<p>The first numerical study, before the journal threshold was imposed,
+adapted <span class="math inline">\(\Lambda\)</span> by the moment
+criterion and compared it with the conference polynomial. On the nested
+array at <span class="math inline">\(-5\,\mathrm{dB}\)</span> with <span
+class="math inline">\(200\)</span> snapshots and no unresolved-trial
+inflation, the errors were <span
+class="math inline">\(0.26^\circ\)</span> unquantized, <span
+class="math inline">\(0.42^\circ\)</span> one-bit, <span
+class="math inline">\(0.40^\circ\)</span> polynomial, <span
+class="math inline">\(0.40^\circ\)</span> inverted at the conference
+threshold, and <span class="math inline">\(0.34^\circ\)</span> adaptive.
+There the adaptive rule helped, because the conference thresholds <span
+class="math inline">\(0.15\)</span> and <span
+class="math inline">\(0.3\)</span> are not <span
+class="math inline">\(\kappa=0.4\)</span> and the sensor scale was not
+used to set them. Once the comparison is against a properly normalized
+<span class="math inline">\(\kappa=0.4\)</span>, the advantage
+disappears. Both statements belong in the dissertation: adaptation
+repairs an unnormalized or drifting threshold; it does not beat a
+correctly normalized <span class="math inline">\(\kappa=0.4\)</span> on
+these Gaussian DOA tasks.</p>
+<h1 id="chapter-7.-conclusion">Chapter 7. Conclusion</h1>
+<h2 id="settled-points">7.1 Settled points</h2>
+<p>The three-level correlation of a Gaussian pair is the bivariate
+expression <span class="math inline">\(g(\rho,u)\)</span>. The 2025
+Hermite series is its Taylor expansion. Ten terms are not enough near
+<span class="math inline">\(|\rho|=1\)</span>; the special-function
+expression does not need a truncation order. Inversion is monotone
+interpolation. On circular complex data the same <span
+class="math inline">\(g\)</span> applies to the real and imaginary parts
+of the normalized correlation.</p>
+<p>A fixed comparator voltage makes the sensor scale identifiable from
+the zero rate. Together with <span
+class="math inline">\(g^{-1}\)</span>, that scale restores a covariance
+rather than only a correlation, and source powers follow when the array
+model separates them.</p>
+<p>The Fisher information of a ternary pair and the information of the
+product moment peak at different thresholds once <span
+class="math inline">\(\rho\)</span> is near one half. The moment peak at
+<span class="math inline">\(\rho=0.5\)</span> is <span
+class="math inline">\(u=0.4\)</span>, which matches the journal’s DOA
+grid search. The pair CRB peaks at <span
+class="math inline">\(u=0.6\)</span>. Direction-of-arrival trials agree
+with <span class="math inline">\(0.4\)</span>, not with <span
+class="math inline">\(0.6\)</span>. An online rule that tracks the
+moment information is justified when <span
+class="math inline">\(\sigma\)</span> is unknown. It is not a substitute
+for <span class="math inline">\(\kappa=0.4\)</span> when <span
+class="math inline">\(\sigma\)</span> is known.</p>
+<p>On Gaussian uniform arrays, direct 1.5-bit MUSIC and inverted 1.5-bit
+MUSIC are the same estimator for practical purposes, and both improve on
+one-bit MUSIC. The agreement extends to nested and coprime coarrays at
+<span class="math inline">\(0\,\mathrm{dB}\)</span> and above. A shared
+elliptical texture does not upset that ordering. Coherent sources still
+need spatial smoothing; 1.5-bit smoothing outperforms one-bit smoothing
+when the trial resolves.</p>
+<p>A two-sensor moment variance predicts the inversion error from <span
+class="math inline">\(-5\,\mathrm{dB}\)</span> to <span
+class="math inline">\(10\,\mathrm{dB}\)</span> within roughly twenty
+percent.</p>
+<h2 id="open-points">7.2 Open points</h2>
+<p>The Cramér–Rao bound for <span class="math inline">\(\theta\)</span>
+from a full quantized array snapshot is open. Section 4.3 is a moment
+calculation for the estimator that was implemented.</p>
+<p>No threshold formula has been maximised against that DOA bound. The
+experiments are evidence that <span
+class="math inline">\(\kappa=0.4\)</span> is better than the
+correlation-information choice <span
+class="math inline">\(u=0.6\)</span> on the Gaussian scenes tested. They
+are not a proof that <span class="math inline">\(0.4\)</span> remains
+best for other source counts, correlated sources, or coloured noise.</p>
+<p>There is no elementary inverse of <span
+class="math inline">\(g\)</span>, and none should be expected from a
+bivariate normal rectangle.</p>
+<p>The non-Gaussian statement is limited to a shared texture. A
+closed-form correlation for a general 1.5-bit quantizer of non-Gaussian
+or non-circular data was not derived.</p>
+<p>Unequal sensor gains were reduced to a known diagonal scale. Joint
+estimation of many unknown gains and directions, with only ternary data,
+was not analysed.</p>
+<p>The coprime array at <span
+class="math inline">\(-10\,\mathrm{dB}\)</span> with twelve sources
+remains a hard finite-sample problem for every quantized method in this
+draft. A better threshold does not create virtual snapshots that the
+coarray does not have.</p>
+<h2 id="a-note-on-publication">7.3 A note on publication</h2>
+<p>Chapters 3 and 4, together with the uniform-array and two-sensor
+experiments, are the part of this draft that is not already contained in
+the 2024 conference paper or the 2025 journal paper: the bivariate form
+and its truncation study, the ternary-pair information and its
+disagreement with <span class="math inline">\(\kappa=0.4\)</span>, power
+recovery from a fixed voltage, and the sparse-array check of direct
+versus inverted MUSIC. A paper drawn from the dissertation should cite
+both source papers as the quantizer and the series, and should keep the
+claim about the threshold matched to the evidence in Chapter 6. The
+dissertation itself still needs the official front matter, a
+supervisor’s reading, and a pass through the University’s rules on
+originality and on assistance from generative models.</p>
+<h1 id="references">References</h1>
+<ol type="1">
+<li>X. Lu, W. Liu, and A. Alomainy, “A 1.5-bit quantization scheme and
+its application to sparse array direction estimation,” in <em>Proc. IEEE
+Int. Symp. Wireless Communication Systems (ISWCS)</em>, 2024.</li>
+<li>X. Lu, W. Liu, and A. Alomainy, “A 1.5-bit quantization scheme and
+its application to direction estimation,” <em>IEEE Trans. Signal
+Process.</em>, vol. 73, pp. 4364–4376, 2025.</li>
+<li>J. H. Van Vleck and D. Middleton, “The spectrum of clipped noise,”
+<em>Proc. IEEE</em>, vol. 54, no. 1, pp. 2–19, 1966.</li>
+<li>R. Price, “A useful theorem for nonlinear devices having Gaussian
+inputs,” <em>IRE Trans. Inf. Theory</em>, vol. 4, no. 2, pp. 69–72,
+1958.</li>
+<li>R. O. Schmidt, “Multiple emitter location and signal parameter
+estimation,” <em>IEEE Trans. Antennas Propag.</em>, vol. 34, no. 3,
+pp. 276–280, 1986.</li>
+<li>P. Pal and P. P. Vaidyanathan, “Nested arrays: A novel approach to
+array processing with enhanced degrees of freedom,” <em>IEEE Trans.
+Signal Process.</em>, vol. 58, no. 8, pp. 4167–4181, 2010.</li>
+<li>P. P. Vaidyanathan and P. Pal, “Sparse sensing with co-prime
+samplers and arrays,” <em>IEEE Trans. Signal Process.</em>, vol. 59, no.
+2, pp. 573–586, 2011.</li>
+<li>C.-L. Liu and P. P. Vaidyanathan, “One-bit sparse array DOA
+estimation,” in <em>Proc. IEEE ICASSP</em>, 2017, pp. 3126–3130.</li>
+<li>X. Huang and B. Liao, “One-bit MUSIC,” <em>IEEE Signal Process.
+Lett.</em>, vol. 26, no. 7, pp. 961–965, 2019.</li>
+<li>C.-L. Liu and Z.-M. Lin, “One-bit autocorrelation estimation with
+non-zero thresholds,” in <em>Proc. IEEE ICASSP</em>, 2021,
+pp. 4520–4524.</li>
+</ol>
+<h1 id="appendix-a.-programs">Appendix A. Programs</h1>
+<p>From <code>one_half_bit_closed_form/</code>:</p>
+<ul>
+<li><code>quantizer.py</code> implements <span
+class="math inline">\(g\)</span>, the Price derivative, complex
+quantization, and table inversion.</li>
+<li><code>theory.py</code> implements the Hermite truncation, the
+nine-cell information, the two-sensor moment variance, and the scale
+estimate.</li>
+<li><code>arrays.py</code> implements the nested and coprime geometries
+and coarray MUSIC.</li>
+<li><code>adaptive.py</code> implements the block threshold update.</li>
+<li><code>experiments.py</code> compares the conference polynomial with
+<span class="math inline">\(g^{-1}\)</span> on the sparse arrays (100
+trials).</li>
+<li><code>thesis_experiments.py</code> produces the figures in
+<code>thesis/figures/</code> and
+<code>thesis/results/gap_experiments.json</code> (40 trials on the
+uniform array, 30 on the sparse arrays).</li>
+</ul>
+<p>Random seeds are fixed in those programs. Counts are smaller than the
+500 trials of the journal paper; heavy-tailed RMSE values are
+interpreted with medians where a median was computed.</p>
+<h1 id="appendix-b.-symbols">Appendix B. Symbols</h1>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\Lambda\)</span></td>
+<td>Comparator voltage</td>
+</tr>
+<tr>
+<td><span class="math inline">\(u,\kappa\)</span></td>
+<td><span class="math inline">\(\Lambda\)</span> divided by the
+real-part standard deviation</td>
+</tr>
+<tr>
+<td><span class="math inline">\(g(\rho,u)\)</span></td>
+<td>Ternary correlation, bivariate form</td>
+</tr>
+<tr>
+<td><span class="math inline">\(g_{\mathrm{H}}\)</span></td>
+<td>Hermite series of <span class="math inline">\(g\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\Phi_2\)</span></td>
+<td>Standard bivariate normal distribution function</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\rho\)</span></td>
+<td>Normalized correlation</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\sigma^2\)</span></td>
+<td>Sensor power <span
+class="math inline">\(\mathbb{E}[|x|^2]\)</span></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,329 @@
+"""Self-contained verification suite for the 1.5-bit DOA dissertation project.
+
+Checks:
+1. Mathematical identities and numerical accuracy of ``quantizer.py`` against
+   mpmath high-precision quadrature, finite differences, and Monte Carlo draws.
+2. Array geometry, MUSIC covariance recovery, and peak selection in ``arrays.py``.
+3. Output JSON integrity (finite numbers, schema consistency) and PNG artifacts
+   across all five monthly experiment directories.
+
+Usage:
+    python verify_all.py --unit-only   # before re-running monthly scripts
+    python verify_all.py               # full unit + artifact verification
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import mpmath as mp
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import bootstrap  # noqa: F401
+from arrays import (
+    CoarrayMUSIC,
+    coprime_positions,
+    nested_positions,
+    rmse,
+    select_music_peaks,
+    simulate_snapshots,
+    source_angles,
+    theoretical_correlation,
+)
+from quantizer import (
+    _bvn_lower_orthant,
+    dg_drho,
+    estimate_normalized_threshold,
+    g_exact,
+    hermite_correlation,
+    multinomial_information,
+    norm_cdf,
+    normalized_u_from_zero_rate,
+    pair_probabilities,
+    quantize_complex,
+    recover_closed_form,
+    recover_one_bit,
+    second_moment,
+    tables,
+)
+from ula_baseline import ULAMusic, sample_covariance, uniform_angles
+
+
+def _mp_bvn_lower(u: float, rho: float) -> float:
+    mp.mp.dps = 40
+    u_mp = mp.mpf(u)
+    r_mp = mp.mpf(rho)
+    base = (mp.mpf("0.5") * mp.erfc(u_mp / mp.sqrt(2))) ** 2
+    if u == 0.0:
+        return float(mp.mpf("0.25") + mp.asin(r_mp) / (2 * mp.pi))
+    integral = mp.quad(lambda t: mp.exp(-(u_mp * u_mp) / (1 + mp.sin(t))), [0, mp.asin(r_mp)])
+    return float(base + integral / (2 * mp.pi))
+
+
+def check_quantizer_math() -> None:
+    # 1. 1-bit arcsine limit at u = 0
+    rho_grid = np.linspace(-0.99, 0.99, 199)
+    arcsine = (2.0 / math.pi) * np.arcsin(rho_grid)
+    err_zero = float(np.max(np.abs(g_exact(rho_grid, 0.0) - arcsine)))
+    assert err_zero < 1e-15, f"u=0 arcsine mismatch: {err_zero}"
+
+    # 2. _bvn_lower_orthant vs mpmath high-precision quadrature
+    max_bvn_err = 0.0
+    for u in (0.0, 0.02, 0.4, 0.8, 1.5):
+        for rho in (-0.999, -0.5, 0.0, 0.5, 0.999):
+            err = abs(_bvn_lower_orthant(u, rho) - _mp_bvn_lower(u, rho))
+            max_bvn_err = max(max_bvn_err, err)
+    assert max_bvn_err < 1e-14, f"_bvn_lower_orthant vs mpmath error: {max_bvn_err}"
+
+    # 3. Hermite series (TSP 2025 eq. 14) vs g_exact
+    rho_h = np.linspace(-0.9, 0.9, 91)
+    err_h10 = float(np.max(np.abs(hermite_correlation(rho_h, 0.4, order=10) - g_exact(rho_h, 0.4))))
+    err_h30 = float(np.max(np.abs(hermite_correlation(rho_h, 0.4, order=30) - g_exact(rho_h, 0.4))))
+    err_h70 = float(np.max(np.abs(hermite_correlation(rho_h, 0.4, order=70) - g_exact(rho_h, 0.4))))
+    assert err_h10 < 5e-4, f"Hermite order-10 error too large: {err_h10}"
+    assert err_h30 < 1e-5, f"Hermite order-30 error too large: {err_h30}"
+    assert err_h70 < 1e-10, f"Hermite order-70 error too large: {err_h70}"
+
+    # 4. Price derivative dg_drho vs central finite difference
+    eps = 1e-6
+    for u in (0.0, 0.3, 0.8):
+        r_test = np.linspace(-0.9, 0.9, 37)
+        analytic = dg_drho(r_test, u)
+        fd = (g_exact(r_test + eps, u) - g_exact(r_test - eps, u)) / (2.0 * eps)
+        rel = float(np.max(np.abs(analytic - fd) / np.maximum(np.abs(analytic), 1e-12)))
+        assert rel < 1e-8, f"dg_drho mismatch at u={u}: {rel}"
+
+    # 5. CorrelationTables accuracy, strict monotonicity, round-trip, and 1-bit exactness
+    tab = tables()
+    assert np.all(np.diff(tab.g_table, axis=1) >= 0.0), "g_table is not monotone"
+    max_tab_err = 0.0
+    max_inv_err = 0.0
+    for u in (0.0, 0.25, 0.4, 0.95):
+        r_test = np.linspace(-0.95, 0.95, 95)
+        g_tab = tab.g(r_test, u)
+        g_ex = g_exact(r_test, u)
+        max_tab_err = max(max_tab_err, float(np.max(np.abs(g_tab - g_ex))))
+        r_rec = tab.invert(g_ex, u)
+        max_inv_err = max(max_inv_err, float(np.max(np.abs(r_rec - r_test))))
+    assert max_tab_err < 2e-5, f"CorrelationTables g error: {max_tab_err}"
+    assert max_inv_err < 1e-4, f"CorrelationTables invert error: {max_inv_err}"
+
+    test_mat = np.array([[1.0, 0.3 - 0.2j], [0.3 + 0.2j, 1.0]])
+    ry_1bit = (2.0 / math.pi) * (np.arcsin(np.real(test_mat)) + 1j * np.arcsin(np.imag(test_mat)))
+    np.fill_diagonal(ry_1bit, 1.0 + 0j)
+    rec_1bit = recover_one_bit(ry_1bit)
+    err_1bit = float(np.max(np.abs(rec_1bit - test_mat)))
+    assert err_1bit < 1e-14, f"recover_one_bit exactness error: {err_1bit}"
+
+    # 6. pair_probabilities: non-negative, sums to 1, matches g_exact and second_moment
+    for u in (0.0, 0.4, 1.0):
+        for rho in (-0.8, 0.0, 0.6):
+            cells = pair_probabilities(u, rho)
+            probs = np.array(list(cells.values()), dtype=float)
+            assert np.all(probs >= 0.0), f"Negative probability at u={u}, rho={rho}"
+            assert abs(float(np.sum(probs)) - 1.0) < 1e-15, "Probabilities do not sum to 1"
+            mean_val = sum((a * b) * p for (a, b), p in cells.items())
+            sec_val = sum((a * b) ** 2 * p for (a, b), p in cells.items())
+            assert abs(mean_val - float(g_exact(rho, u))) < 1e-14
+            assert abs(sec_val - float(second_moment(rho, u))) < 1e-14
+
+    # 7. multinomial_information vs finite-difference and 1-bit closed form
+    h = 1e-5
+    for u in (0.2, 0.4, 0.8):
+        for rho in (-0.6, 0.0, 0.5, 0.8):
+            info_an = multinomial_information(u, rho)
+            p_hi = pair_probabilities(u, rho + h)
+            p_lo = pair_probabilities(u, rho - h)
+            p_mid = pair_probabilities(u, rho)
+            info_fd = sum(
+                ((p_hi[k] - p_lo[k]) / (2.0 * h)) ** 2 / p_mid[k]
+                for k in p_mid
+                if p_mid[k] > 1e-12
+            )
+            rel_info = abs(info_an - info_fd) / max(info_an, 1e-12)
+            assert rel_info < 1e-5, f"multinomial_information mismatch at u={u}, rho={rho}: {rel_info}"
+    for rho in (-0.7, 0.0, 0.5):
+        expected_1bit = 4.0 / (
+            math.pi**2 * (1.0 - rho**2) * (1.0 - ((2.0 / math.pi) * math.asin(rho)) ** 2)
+        )
+        got_1bit = multinomial_information(0.0, rho)
+        assert abs(got_1bit - expected_1bit) / expected_1bit < 1e-12
+
+    # 8. Zero-rate threshold inversion round-trip
+    for u in (0.05, 0.2, 0.4, 0.8, 1.5):
+        p0 = 1.0 - 2.0 * (1.0 - norm_cdf(u))
+        assert abs(normalized_u_from_zero_rate(p0) - u) < 1e-14
+
+    # 9. Complex Gaussian Monte Carlo check (P = 40000)
+    rng = np.random.default_rng(12345)
+    positions = np.array([0, 1, 2])
+    angles = np.array([-20.0, 15.0])
+    snr_db = 3.0
+    snapshots = simulate_snapshots(positions, angles, snr_db, 40000, rng)
+    r_theory = theoretical_correlation(positions, angles, snr_db)
+    sigma_comp = math.sqrt((len(angles) * (10.0 ** (snr_db / 10.0)) + 1.0) / 2.0)
+    u = 0.4
+    q = quantize_complex(snapshots, u * sigma_comp)
+    ry_mc = (q @ q.conj().T) / q.shape[1]
+    ry_theory = g_exact(np.real(r_theory), u) + 1j * g_exact(np.imag(r_theory), u)
+    np.fill_diagonal(ry_theory, 1.0 - (1.0 - 2.0 * (1.0 - norm_cdf(u))))
+    off_mask = ~np.eye(3, dtype=bool)
+    mc_err = float(np.max(np.abs(ry_mc[off_mask] - ry_theory[off_mask])))
+    assert mc_err < 0.015, f"Complex MC correlation mismatch: {mc_err}"
+    u_hat = estimate_normalized_threshold(q)
+    assert abs(u_hat - u) < 0.015, f"Complex MC zero-rate u mismatch: {u_hat}"
+
+    print("[PASS] quantizer math checks")
+
+
+def check_arrays_and_music() -> None:
+    nested = nested_positions(5, 5)
+    coprime = coprime_positions(3, 5)
+    assert nested.size == 10, f"Expected 10 nested sensors, got {nested.size}"
+    assert coprime.size == 10, f"Expected 10 coprime sensors, got {coprime.size}"
+
+    angles_12 = source_angles(12)
+    music_nested = CoarrayMUSIC(nested, 12)
+    music_coprime = CoarrayMUSIC(coprime, 12)
+    assert music_nested.half_length == 29, f"Expected nested half_length 29, got {music_nested.half_length}"
+    assert music_coprime.half_length == 17, f"Expected coprime half_length 17, got {music_coprime.half_length}"
+
+    # Theoretical covariance recovery on ULA and sparse coarrays
+    ula_angles = uniform_angles(6)
+    ula_cov = theoretical_correlation(np.arange(10), ula_angles, 0.0)
+    ula_est = ULAMusic(10, 6).estimate(ula_cov)
+    assert rmse(ula_est, ula_angles) < 0.05
+
+    cov_nested = theoretical_correlation(nested, angles_12, 0.0)
+    cov_coprime = theoretical_correlation(coprime, angles_12, 0.0)
+    assert rmse(music_nested.estimate(cov_nested), angles_12) < 0.05
+    assert rmse(music_coprime.estimate(cov_coprime), angles_12) < 0.05
+
+    # select_music_peaks: preserve all local peaks even when fewer than n_sources exist
+    grid = np.linspace(-90.0, 90.0, 1801)
+    # Tall peak at index 400 (10.0) with high shoulders (9.0), smaller peak at index 1200 (2.0)
+    spec = np.zeros_like(grid)
+    spec[398:403] = [5.0, 9.0, 10.0, 9.0, 5.0]
+    spec[1199:1202] = [1.0, 2.0, 1.0]
+    est = select_music_peaks(spec, grid, n_sources=3, parabolic=False)
+    assert np.isclose(grid[1200], est[-1], atol=1e-9), (
+        f"select_music_peaks dropped smaller local peak: got {est}"
+    )
+    assert np.isclose(grid[400], est[1], atol=1e-9) or np.isclose(grid[400], est[0], atol=1e-9)
+
+    # Also test recover_closed_form inverse + CoarrayMUSIC on noiseless quantized expectation
+    ry_n = g_exact(np.real(cov_nested), 0.4) + 1j * g_exact(np.imag(cov_nested), 0.4)
+    np.fill_diagonal(ry_n, 1.0 + 0j)
+    rec_n = recover_closed_form(ry_n, 0.4)
+    assert rmse(music_nested.estimate(rec_n), angles_12) < 0.05
+
+    print("[PASS] arrays and MUSIC checks")
+
+
+def _assert_all_finite(node, path: str = "") -> None:
+    if isinstance(node, dict):
+        for k, v in node.items():
+            _assert_all_finite(v, f"{path}.{k}" if path else str(k))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            _assert_all_finite(v, f"{path}[{i}]")
+    elif isinstance(node, float):
+        assert math.isfinite(node), f"Non-finite float at {path}: {node}"
+
+
+def check_outputs() -> None:
+    expected = {
+        "2026-11": {
+            "json": "results/ula_baseline_kappa04.json",
+            "figs": ["figures/ula_baseline_rmse_snr.png"],
+        },
+        "2026-12_2027-01": {
+            "json": "results/fisher_kappa.json",
+            "figs": [
+                "figures/correlation_fisher.png",
+                "figures/kappa_star.png",
+                "figures/doa_compare.png",
+            ],
+        },
+        "2027-02": {
+            "json": "results/february_threshold.json",
+            "figs": [
+                "figures/zero_rate.png",
+                "figures/tracking.png",
+                "figures/journal_reference.png",
+            ],
+        },
+        "2027-03": {
+            "json": "results/march_sparse.json",
+            "figs": [
+                "figures/doa_vs_snr.png",
+                "figures/doa_vs_snapshots.png",
+            ],
+        },
+        "2027-04": {
+            "json": "results/april_monte_carlo.json",
+            "figs": [
+                "figures/doa_vs_snr.png",
+                "figures/doa_vs_snapshots.png",
+                "figures/failure_vs_snr.png",
+                "figures/failure_vs_snapshots.png",
+            ],
+        },
+    }
+
+    loaded = {}
+    for month, spec in expected.items():
+        folder = bootstrap.MONTHS[month]
+        jpath = folder / spec["json"]
+        assert jpath.exists(), f"Missing JSON: {jpath}"
+        data = json.loads(jpath.read_text(encoding="utf-8"))
+        _assert_all_finite(data, month)
+        loaded[month] = data
+        for fig_rel in spec["figs"]:
+            fpath = folder / fig_rel
+            assert fpath.exists() and fpath.stat().st_size > 1000, f"Invalid figure: {fpath}"
+
+    # Cross-check April's earlier_months_failure_rates consistency with Nov-Feb JSONs
+    april = loaded["2027-04"]
+    earlier = april["earlier_months_failure_rates"]
+    ula_snrs = [row["snr_db"] for row in loaded["2026-11"]["section_v_e_snr"]["curve"]]
+    assert ula_snrs == [-10, -5, 0, 5, 10, 15, 20], f"Unexpected ULA SNR grid: {ula_snrs}"
+    assert any(
+        entry["path"] == "section_v_e_snr/curve[0]/methods/direct_1bit"
+        for entry in earlier["ula_baseline"]
+    )
+    feb_ref_paths = [entry["path"] for entry in earlier["february_threshold"]]
+    assert any("recon_scaled" in p for p in feb_ref_paths), "Missing recon_scaled in April summary"
+
+    # Cross-check failure rates between April and Nov-Feb match values
+    nov_val = loaded["2026-11"]["section_v_e_snr"]["curve"][0]["methods"]["direct_1bit"]["failure_rate_gt5"]
+    april_nov = next(
+        e for e in earlier["ula_baseline"] if e["path"] == "section_v_e_snr/curve[0]/methods/direct_1bit"
+    )
+    assert abs(april_nov["failure_rate_gt5"] - nov_val) < 1e-12
+
+    print("[PASS] output JSON and figure checks")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--unit-only", action="store_true", help="Skip output JSON/PNG artifact checks.")
+    args = parser.parse_args()
+
+    check_quantizer_math()
+    check_arrays_and_music()
+    if not args.unit_only:
+        check_outputs()
+    print("ALL VERIFICATION CHECKS PASSED")
+
+
+if __name__ == "__main__":
+    main()

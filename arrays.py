@@ -1,0 +1,203 @@
+"""Nested and coprime arrays, difference-coarray MUSIC."""
+
+from __future__ import annotations
+
+import numpy as np
+
+PAPER_N_SOURCES = 12
+
+
+def source_angles(n_sources: int = PAPER_N_SOURCES) -> np.ndarray:
+    """Uniform angles in [-60, 60] degrees, matching Section IV of the paper."""
+    return -60.0 + np.arange(n_sources) * (120.0 / (n_sources - 1))
+
+
+def nested_positions(n1: int = 5, n2: int = 5) -> np.ndarray:
+    """Nested array with N1 + N2 sensors.
+
+    Inner ULA at 1..N1 and outer ULA at (N1+1), 2(N1+1), ..., N2(N1+1),
+    in units of a half wavelength.
+    """
+    inner = np.arange(1, n1 + 1)
+    outer = (n1 + 1) * np.arange(1, n2 + 1)
+    return np.concatenate([inner, outer]).astype(int)
+
+
+def coprime_positions(m1: int = 3, m2: int = 5) -> np.ndarray:
+    """Extended coprime array with 2*M1 + M2 - 1 sensors.
+
+    Positions {0, M2, ..., (2*M1-1)*M2} union {0, M1, ..., (M2-1)*M1}.
+    For M1=3, M2=5 this is 10 sensors.
+    """
+    first = m2 * np.arange(0, 2 * m1)
+    second = m1 * np.arange(0, m2)
+    return np.array(sorted(set(first.tolist()) | set(second.tolist())), dtype=int)
+
+
+def steering(positions: np.ndarray, angles_deg: np.ndarray) -> np.ndarray:
+    pos = np.asarray(positions, dtype=float)[:, None]
+    ang = np.deg2rad(np.asarray(angles_deg, dtype=float))[None, :]
+    return np.exp(-1j * np.pi * pos * np.sin(ang))
+
+
+def sensor_power(n_sources: int, snr_db: float) -> tuple[float, float, float]:
+    """Per-source power, noise variance, and complex sensor power.
+
+    Noise variance is 1.  SNR is the per-source power in dB.
+    """
+    source_power = 10.0 ** (snr_db / 10.0)
+    noise_power = 1.0
+    total = n_sources * source_power + noise_power
+    return source_power, noise_power, total
+
+
+def theoretical_correlation(
+    positions: np.ndarray,
+    angles_deg: np.ndarray,
+    snr_db: float,
+) -> np.ndarray:
+    """Normalized covariance R / E[|x_i|^2] for equal-power uncorrelated sources."""
+    source_power, noise_power, total = sensor_power(len(angles_deg), snr_db)
+    mat = steering(positions, angles_deg)
+    cov = (source_power * (mat @ mat.conj().T)) + noise_power * np.eye(len(positions))
+    return cov / total
+
+
+def simulate_snapshots(
+    positions: np.ndarray,
+    angles_deg: np.ndarray,
+    snr_db: float,
+    n_snapshots: int,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """Circular complex array snapshots, shape (M, P)."""
+    source_power, _, _ = sensor_power(len(angles_deg), snr_db)
+    mat = steering(positions, angles_deg)
+    n_sources = len(angles_deg)
+    sources = np.sqrt(source_power / 2.0) * (
+        rng.standard_normal((n_sources, n_snapshots))
+        + 1j * rng.standard_normal((n_sources, n_snapshots))
+    )
+    noise = np.sqrt(0.5) * (
+        rng.standard_normal((len(positions), n_snapshots))
+        + 1j * rng.standard_normal((len(positions), n_snapshots))
+    )
+    return mat @ sources + noise
+
+
+def _contiguous_span(lags: set[int]) -> int:
+    length = 0
+    while (length + 1) in lags and -(length + 1) in lags:
+        length += 1
+    return length
+
+
+class CoarrayMUSIC:
+    """Spatially smoothed difference-coarray MUSIC on the hole-free central ULA."""
+
+    def __init__(
+        self,
+        positions: np.ndarray,
+        n_sources: int,
+        grid_deg: np.ndarray | None = None,
+    ) -> None:
+        self.positions = np.asarray(positions, dtype=int)
+        self.n_sources = n_sources
+        self.grid_deg = (
+            np.linspace(-90.0, 90.0, 1801)
+            if grid_deg is None
+            else np.asarray(grid_deg, dtype=float)
+        )
+        pairs: dict[int, list[tuple[int, int]]] = {}
+        for i, pi in enumerate(self.positions):
+            for j, pj in enumerate(self.positions):
+                pairs.setdefault(int(pi - pj), []).append((i, j))
+        self.half_length = _contiguous_span(set(pairs))
+        sub_len = self.half_length + 1
+        if sub_len <= n_sources:
+            raise ValueError(
+                f"contiguous coarray length {2 * self.half_length + 1} "
+                f"cannot separate {n_sources} sources"
+            )
+        self.lag_pairs = [
+            pairs[lag] for lag in range(-self.half_length, self.half_length + 1)
+        ]
+        virtual_index = np.arange(sub_len, dtype=float)
+        ang = np.deg2rad(self.grid_deg)
+        self.manifold = np.exp(
+            -1j * np.pi * virtual_index[:, None] * np.sin(ang)[None, :]
+        )
+
+    def smoothed_covariance(self, cov: np.ndarray) -> np.ndarray:
+        half = self.half_length
+        coarray = np.empty(2 * half + 1, dtype=complex)
+        for lag_index, pairs in enumerate(self.lag_pairs):
+            coarray[lag_index] = np.mean([cov[i, j] for i, j in pairs])
+        sub_len = half + 1
+        smoothed = np.zeros((sub_len, sub_len), dtype=complex)
+        for start in range(sub_len):
+            block = coarray[start : start + sub_len]
+            smoothed += np.outer(block, block.conj())
+        smoothed /= sub_len
+        return 0.5 * (smoothed + smoothed.conj().T)
+
+    def spectrum(self, cov: np.ndarray) -> np.ndarray:
+        smoothed = self.smoothed_covariance(cov)
+        _, eigvecs = np.linalg.eigh(smoothed)
+        noise = eigvecs[:, : smoothed.shape[0] - self.n_sources]
+        proj = noise.conj().T @ self.manifold
+        denom = np.sum(np.abs(proj) ** 2, axis=0)
+        return 1.0 / np.maximum(denom, 1e-15)
+
+    def estimate(self, cov: np.ndarray) -> np.ndarray:
+        spec = self.spectrum(cov)
+        return select_music_peaks(spec, self.grid_deg, self.n_sources, parabolic=False)
+
+
+def select_music_peaks(
+    spectrum: np.ndarray,
+    grid_deg: np.ndarray,
+    n_sources: int,
+    parabolic: bool = False,
+) -> np.ndarray:
+    """Pick n_sources spectral peaks, preserving all local maxima when fewer exist."""
+    spec = np.asarray(spectrum, dtype=float)
+    grid = np.asarray(grid_deg, dtype=float)
+    peaks = np.zeros(spec.shape, dtype=bool)
+    peaks[1:-1] = (spec[1:-1] > spec[:-2]) & (spec[1:-1] >= spec[2:])
+    idx = np.flatnonzero(peaks)
+    peak_set = set(idx.tolist())
+    if idx.size >= n_sources:
+        chosen = idx[np.argsort(spec[idx])[-n_sources:]]
+    else:
+        remaining = n_sources - idx.size
+        mask = np.ones(spec.size, dtype=bool)
+        mask[idx] = False
+        non_peaks = np.flatnonzero(mask)
+        fill = non_peaks[np.argsort(spec[non_peaks])[-remaining:]] if remaining > 0 else np.array([], dtype=int)
+        chosen = np.concatenate([idx, fill]) if idx.size > 0 else fill
+
+    if not parabolic:
+        return np.sort(grid[chosen])
+
+    step = float(grid[1] - grid[0])
+    estimates = []
+    for i in chosen:
+        if int(i) in peak_set:
+            left, mid, right = float(spec[i - 1]), float(spec[i]), float(spec[i + 1])
+            denom = left - 2.0 * mid + right
+            if denom < -1e-18:
+                delta = float(np.clip(0.5 * (left - right) / denom, -0.5, 0.5))
+            else:
+                delta = 0.0
+        else:
+            delta = 0.0
+        estimates.append(float(grid[i] + delta * step))
+    return np.sort(np.asarray(estimates, dtype=float))
+
+
+def rmse(estimates: np.ndarray, truths: np.ndarray) -> float:
+    """RMSE in degrees after sorting both angle sets."""
+    est = np.sort(np.asarray(estimates, dtype=float))
+    truth = np.sort(np.asarray(truths, dtype=float))
+    return float(np.sqrt(np.mean((est - truth) ** 2)))

@@ -1,0 +1,466 @@
+{
+  "kappa": 0.4,
+  "threshold": "Lambda = kappa * std(real or imaginary part), variance known",
+  "map_check": {
+    "kappa": 0.4,
+    "hermite_order": 10,
+    "max_abs_error_abs_rho_le_0.9": 0.0003885551144188204,
+    "arcsine_max_abs_error": 1.1102230246251565e-16,
+    "dead_zone_probability": 0.31084348322064836
+  },
+  "section_v_d_anchors": [
+    {
+      "name": "k2_snr-10",
+      "n_sensors": 10,
+      "n_sources": 2,
+      "angles_deg": [
+        -10.0,
+        3.5
+      ],
+      "snr_db": -10.0,
+      "n_snapshots": 200,
+      "kappa": 0.4,
+      "methods": {
+        "unquantized": {
+          "rmse_deg": 0.5083629341452978,
+          "median_deg": 0.42807661226725807,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1bit": {
+          "rmse_deg": 0.81978707364828,
+          "median_deg": 0.6423282523883789,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.8206553122172409,
+          "median_deg": 0.6442730134680074,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1p5": {
+          "rmse_deg": 0.6584923664802947,
+          "median_deg": 0.5562445661543225,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1p5": {
+          "rmse_deg": 0.6581847184370229,
+          "median_deg": 0.5570330863684554,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        }
+      }
+    },
+    {
+      "name": "k2_snr10",
+      "n_sensors": 10,
+      "n_sources": 2,
+      "angles_deg": [
+        -10.0,
+        3.5
+      ],
+      "snr_db": 10.0,
+      "n_snapshots": 200,
+      "kappa": 0.4,
+      "methods": {
+        "unquantized": {
+          "rmse_deg": 0.03210482578064888,
+          "median_deg": 0.022798459279170173,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1bit": {
+          "rmse_deg": 0.11468222536357535,
+          "median_deg": 0.09498223379066567,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.11556572712145938,
+          "median_deg": 0.09574963121953801,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1p5": {
+          "rmse_deg": 0.081356639905793,
+          "median_deg": 0.06993136060644156,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1p5": {
+          "rmse_deg": 0.08352789366797994,
+          "median_deg": 0.07311593953752782,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        }
+      },
+      "paper_direct_rmse_deg": {
+        "one_bit": 0.1512,
+        "one_half": 0.0642
+      }
+    },
+    {
+      "name": "k6_snr-10",
+      "n_sensors": 10,
+      "n_sources": 6,
+      "angles_deg": [
+        -60.0,
+        -36.0,
+        -12.0,
+        12.0,
+        36.0,
+        60.0
+      ],
+      "snr_db": -10.0,
+      "n_snapshots": 200,
+      "kappa": 0.4,
+      "methods": {
+        "unquantized": {
+          "rmse_deg": 0.7568271828813748,
+          "median_deg": 0.693747591024529,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1bit": {
+          "rmse_deg": 1.3647312240411507,
+          "median_deg": 1.175737495393343,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1bit": {
+          "rmse_deg": 1.364294356755947,
+          "median_deg": 1.1804620433397677,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1p5": {
+          "rmse_deg": 1.0628713910356131,
+          "median_deg": 0.9511896334798735,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1p5": {
+          "rmse_deg": 1.0512921733166694,
+          "median_deg": 0.9835900546724771,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        }
+      }
+    },
+    {
+      "name": "k6_snr10",
+      "n_sensors": 10,
+      "n_sources": 6,
+      "angles_deg": [
+        -60.0,
+        -36.0,
+        -12.0,
+        12.0,
+        36.0,
+        60.0
+      ],
+      "snr_db": 10.0,
+      "n_snapshots": 200,
+      "kappa": 0.4,
+      "methods": {
+        "unquantized": {
+          "rmse_deg": 0.05047875430840026,
+          "median_deg": 0.0478604549196939,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1bit": {
+          "rmse_deg": 0.33585889084314163,
+          "median_deg": 0.3145091890216077,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.33735332400560525,
+          "median_deg": 0.31605796179055534,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "direct_1p5": {
+          "rmse_deg": 0.22535888147481095,
+          "median_deg": 0.2077879415558356,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        },
+        "recon_1p5": {
+          "rmse_deg": 0.2242196521430767,
+          "median_deg": 0.20276997145263614,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 200
+        }
+      },
+      "paper_direct_rmse_deg": {
+        "one_bit": 0.2696,
+        "one_half": 0.1709
+      }
+    }
+  ],
+  "section_v_e_snr": {
+    "n_sensors": 12,
+    "n_sources": 6,
+    "n_snapshots": 200,
+    "n_trials": 100,
+    "angles_deg": [
+      -60.0,
+      -36.0,
+      -12.0,
+      12.0,
+      36.0,
+      60.0
+    ],
+    "curve": [
+      {
+        "snr_db": -10,
+        "methods": {
+          "unquantized": {
+            "rmse_deg": 0.5750939012990289,
+            "median_deg": 0.5001238772421047,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1bit": {
+            "rmse_deg": 1.4210618248777183,
+            "median_deg": 0.8703286513209052,
+            "failure_rate_gt5": 0.01,
+            "n_trials": 100
+          },
+          "recon_1bit": {
+            "rmse_deg": 1.421620270586638,
+            "median_deg": 0.8665300463828488,
+            "failure_rate_gt5": 0.01,
+            "n_trials": 100
+          },
+          "direct_1p5": {
+            "rmse_deg": 0.7127713575911228,
+            "median_deg": 0.6575719984894934,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1p5": {
+            "rmse_deg": 0.709932775831475,
+            "median_deg": 0.6521679654204655,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          }
+        }
+      },
+      {
+        "snr_db": -5,
+        "methods": {
+          "unquantized": {
+            "rmse_deg": 0.24658539900765608,
+            "median_deg": 0.2178762430261662,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1bit": {
+            "rmse_deg": 0.4626131207031948,
+            "median_deg": 0.44907501903875086,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1bit": {
+            "rmse_deg": 0.46290923835836995,
+            "median_deg": 0.451348445981691,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1p5": {
+            "rmse_deg": 0.3615348926117118,
+            "median_deg": 0.33646537557516193,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1p5": {
+            "rmse_deg": 0.3638633570418183,
+            "median_deg": 0.33601982316762125,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          }
+        }
+      },
+      {
+        "snr_db": 0,
+        "methods": {
+          "unquantized": {
+            "rmse_deg": 0.12394245379929926,
+            "median_deg": 0.1120529371714571,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1bit": {
+            "rmse_deg": 0.3107129867325598,
+            "median_deg": 0.28268155574764053,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1bit": {
+            "rmse_deg": 0.31221898844716983,
+            "median_deg": 0.2911958601534332,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1p5": {
+            "rmse_deg": 0.22897625634095561,
+            "median_deg": 0.21028717987697187,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1p5": {
+            "rmse_deg": 0.22739885333359502,
+            "median_deg": 0.20182069267106467,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          }
+        }
+      },
+      {
+        "snr_db": 5,
+        "methods": {
+          "unquantized": {
+            "rmse_deg": 0.06706371883488664,
+            "median_deg": 0.060397966046924156,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1bit": {
+            "rmse_deg": 0.2644036851445258,
+            "median_deg": 0.23605308902052863,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1bit": {
+            "rmse_deg": 0.26650454755648384,
+            "median_deg": 0.24519961433458742,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1p5": {
+            "rmse_deg": 0.17596305467596068,
+            "median_deg": 0.16202819634026366,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1p5": {
+            "rmse_deg": 0.17572707465202847,
+            "median_deg": 0.16412199913412523,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          }
+        }
+      },
+      {
+        "snr_db": 10,
+        "methods": {
+          "unquantized": {
+            "rmse_deg": 0.036327332946961007,
+            "median_deg": 0.03411242112709379,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1bit": {
+            "rmse_deg": 0.2432421075428033,
+            "median_deg": 0.23091180542606293,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1bit": {
+            "rmse_deg": 0.24039035086711974,
+            "median_deg": 0.2332496848010316,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1p5": {
+            "rmse_deg": 0.16085421149576656,
+            "median_deg": 0.151961062870069,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1p5": {
+            "rmse_deg": 0.15757237182414108,
+            "median_deg": 0.14815856380168008,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          }
+        }
+      },
+      {
+        "snr_db": 15,
+        "methods": {
+          "unquantized": {
+            "rmse_deg": 0.01650824682037967,
+            "median_deg": 0.009992690315729837,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1bit": {
+            "rmse_deg": 0.24468742431267843,
+            "median_deg": 0.2201446811005633,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1bit": {
+            "rmse_deg": 0.24166080725359648,
+            "median_deg": 0.22293699134853723,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1p5": {
+            "rmse_deg": 0.15207292089848992,
+            "median_deg": 0.13944079364588613,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1p5": {
+            "rmse_deg": 0.1482636259815244,
+            "median_deg": 0.13722090163451417,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          }
+        }
+      },
+      {
+        "snr_db": 20,
+        "methods": {
+          "unquantized": {
+            "rmse_deg": 0.0035816926213296718,
+            "median_deg": 0.0022921557169807184,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1bit": {
+            "rmse_deg": 0.2470217254294337,
+            "median_deg": 0.22774670323468454,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1bit": {
+            "rmse_deg": 0.24476280424642338,
+            "median_deg": 0.21605217094324128,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "direct_1p5": {
+            "rmse_deg": 0.1521976071601697,
+            "median_deg": 0.13827703744176584,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          },
+          "recon_1p5": {
+            "rmse_deg": 0.15024565262499467,
+            "median_deg": 0.13005023924605308,
+            "failure_rate_gt5": 0.0,
+            "n_trials": 100
+          }
+        }
+      }
+    ]
+  }
+}

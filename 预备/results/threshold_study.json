@@ -1,0 +1,1336 @@
+{
+  "n_trials_kappa": 40,
+  "n_trials_online": 30,
+  "snapshots_kappa": 200,
+  "snapshots_online": 400,
+  "tsp_kappa": 0.4,
+  "correlation_criteria": {
+    "0.2": {
+      "u_multinomial": 0.6,
+      "u_moment": 0.5499999999999999
+    },
+    "0.5": {
+      "u_multinomial": 0.6,
+      "u_moment": 0.39999999999999997
+    },
+    "0.8": {
+      "u_multinomial": 0.44999999999999996,
+      "u_moment": 0.19999999999999998
+    }
+  },
+  "ula": {
+    "K=2, -10 dB": {
+      "best_direct_kappa": 0.4,
+      "best_recon_kappa": 0.4,
+      "best_correlation_kappa": 0.6,
+      "unquantized": {
+        "rmse": 0.46287147244132537,
+        "median": 0.39039432764659554,
+        "failure_rate": 0.0
+      },
+      "rows": [
+        {
+          "kappa": 0.0,
+          "direct": {
+            "rmse": 0.7390027063549902,
+            "median": 0.6363839778884804,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.7407766195014525,
+            "median": 0.6363839778884804,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.9795519870662904
+        },
+        {
+          "kappa": 0.2,
+          "direct": {
+            "rmse": 0.7708761249383719,
+            "median": 0.6324555320336758,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.7734662242140891,
+            "median": 0.6203658925317519,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.8667973044354106
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.47130138977092,
+            "median": 0.42121341295694587,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.47183153773354336,
+            "median": 0.4182873156368498,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.7846107489844549
+        },
+        {
+          "kappa": 0.6,
+          "direct": {
+            "rmse": 0.6611542936410529,
+            "median": 0.4871708245126321,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.6739807118901837,
+            "median": 0.4813356041330694,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.7625509608393081
+        },
+        {
+          "kappa": 0.8,
+          "direct": {
+            "rmse": 0.6634191736752864,
+            "median": 0.6421878862769753,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.6620045317065433,
+            "median": 0.6344258175507886,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.7823341045848611
+        },
+        {
+          "kappa": 1.0,
+          "direct": {
+            "rmse": 0.6908328307195594,
+            "median": 0.5521009528313461,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.6711929677819943,
+            "median": 0.5099019513592745,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.8456694296561628
+        }
+      ]
+    },
+    "K=2, 10 dB": {
+      "best_direct_kappa": 0.2,
+      "best_recon_kappa": 0.8,
+      "best_correlation_kappa": 0.4,
+      "unquantized": {
+        "rmse": 0.04183300132670353,
+        "median": 0.0,
+        "failure_rate": 0.0
+      },
+      "rows": [
+        {
+          "kappa": 0.0,
+          "direct": {
+            "rmse": 0.11067971810589149,
+            "median": 0.08535533905932755,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.1183215956619916,
+            "median": 0.10000000000000142,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.13562512908772253
+        },
+        {
+          "kappa": 0.2,
+          "direct": {
+            "rmse": 0.09219544457292653,
+            "median": 0.07071067811865074,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.08944271909999148,
+            "median": 0.07071067811866079,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.11315581339914212
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.0790569415042088,
+            "median": 0.07071067811866079,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.08732124598286543,
+            "median": 0.07071067811866079,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.1027305178935946
+        },
+        {
+          "kappa": 0.6,
+          "direct": {
+            "rmse": 0.08440971508067155,
+            "median": 0.07071067811866079,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.09151502608861684,
+            "median": 0.07071067811866079,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.1097477269074818
+        },
+        {
+          "kappa": 0.8,
+          "direct": {
+            "rmse": 0.0806225774829851,
+            "median": 0.07071067811865074,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.08215838362577459,
+            "median": 0.07071067811865576,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.12525368099170803
+        },
+        {
+          "kappa": 1.0,
+          "direct": {
+            "rmse": 0.09420721840708209,
+            "median": 0.07071067811866079,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.0987420882906562,
+            "median": 0.09999999999999432,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.12933238343171277
+        }
+      ]
+    },
+    "K=6, -10 dB": {
+      "best_direct_kappa": 0.4,
+      "best_recon_kappa": 0.8,
+      "best_correlation_kappa": 0.6,
+      "unquantized": {
+        "rmse": 0.7616593726857174,
+        "median": 0.6794594634339675,
+        "failure_rate": 0.0
+      },
+      "rows": [
+        {
+          "kappa": 0.0,
+          "direct": {
+            "rmse": 1.3269482531985444,
+            "median": 1.3060755076022108,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 11.51598888502416,
+            "median": 1.3124235407736755,
+            "failure_rate": 0.025
+          },
+          "correlation_error": 0.9895662891452941
+        },
+        {
+          "kappa": 0.2,
+          "direct": {
+            "rmse": 1.1401754250991383,
+            "median": 1.0124225019688056,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 1.1324199750975792,
+            "median": 0.9877771101066224,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.870903756828697
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 1.038107252005623,
+            "median": 0.9402987598356303,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 1.0401522324480525,
+            "median": 0.962815083145478,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.7930835208742577
+        },
+        {
+          "kappa": 0.6,
+          "direct": {
+            "rmse": 1.132640719734196,
+            "median": 1.0555408617600486,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 1.091176734844849,
+            "median": 1.021436896402971,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.7812514692131188
+        },
+        {
+          "kappa": 0.8,
+          "direct": {
+            "rmse": 1.0613081550614791,
+            "median": 0.9891041122530777,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.9933529080845341,
+            "median": 0.9525547311053191,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.7946030279013412
+        },
+        {
+          "kappa": 1.0,
+          "direct": {
+            "rmse": 1.1608186766243895,
+            "median": 1.072379403259867,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 1.2094075684675811,
+            "median": 1.0519795715922817,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.8702805214443053
+        }
+      ]
+    },
+    "K=6, 10 dB": {
+      "best_direct_kappa": 0.6,
+      "best_recon_kappa": 0.6,
+      "best_correlation_kappa": 0.6,
+      "unquantized": {
+        "rmse": 0.05627314338711269,
+        "median": 0.05773502691895929,
+        "failure_rate": 0.0
+      },
+      "rows": [
+        {
+          "kappa": 0.0,
+          "direct": {
+            "rmse": 0.3161618783682397,
+            "median": 0.306862873239419,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.3176738369250241,
+            "median": 0.3095666676257033,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.3672178964832856
+        },
+        {
+          "kappa": 0.2,
+          "direct": {
+            "rmse": 0.2723355773061364,
+            "median": 0.2533060617610003,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.27026221834852626,
+            "median": 0.24663835735375378,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.32644541102565333
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.226936114358204,
+            "median": 0.2081665999466134,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.2290378425791973,
+            "median": 0.2121320343559656,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.28908690188391184
+        },
+        {
+          "kappa": 0.6,
+          "direct": {
+            "rmse": 0.19979155804654694,
+            "median": 0.18257418583505863,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.2037154878746338,
+            "median": 0.18482852758687696,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.28817629663647254
+        },
+        {
+          "kappa": 0.8,
+          "direct": {
+            "rmse": 0.238746727726267,
+            "median": 0.23094010767584922,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.24554361459151622,
+            "median": 0.23273044783351293,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.298446916708687
+        },
+        {
+          "kappa": 1.0,
+          "direct": {
+            "rmse": 0.26925824035672496,
+            "median": 0.2291215679794736,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.26196373794859423,
+            "median": 0.24323596002407386,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.326953798202467
+        }
+      ]
+    }
+  },
+  "sparse_k6": {
+    "nested": {
+      "snr": [
+        -10,
+        0,
+        10
+      ],
+      "rows": [
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.9458021287069867,
+            "median": 0.35118044143377536,
+            "failure_rate": 0.025
+          },
+          "recon": {
+            "rmse": 0.9469248474227864,
+            "median": 0.35118044143377536,
+            "failure_rate": 0.025
+          },
+          "correlation_error": 0.7050798962696442,
+          "unquantized": {
+            "rmse": 0.2904020201949935,
+            "median": 0.2645563795463914,
+            "failure_rate": 0.0
+          },
+          "best_direct_kappa": 0.8,
+          "best_recon_kappa": 0.8,
+          "best_correlation_kappa": 0.6,
+          "sweep": [
+            {
+              "kappa": 0.0,
+              "direct": {
+                "rmse": 4.276885549088263,
+                "median": 0.4222907045712682,
+                "failure_rate": 0.05
+              },
+              "recon": {
+                "rmse": 4.275433701197264,
+                "median": 0.42521680189136973,
+                "failure_rate": 0.05
+              },
+              "correlation_error": 0.8588387766224439
+            },
+            {
+              "kappa": 0.2,
+              "direct": {
+                "rmse": 1.928319648467718,
+                "median": 0.34034076234412414,
+                "failure_rate": 0.025
+              },
+              "recon": {
+                "rmse": 1.9285897265445886,
+                "median": 0.3498358133513285,
+                "failure_rate": 0.025
+              },
+              "correlation_error": 0.7482826888168862
+            },
+            {
+              "kappa": 0.4,
+              "direct": {
+                "rmse": 0.9458021287069867,
+                "median": 0.35118044143377536,
+                "failure_rate": 0.025
+              },
+              "recon": {
+                "rmse": 0.9469248474227864,
+                "median": 0.35118044143377536,
+                "failure_rate": 0.025
+              },
+              "correlation_error": 0.7050798962696442
+            },
+            {
+              "kappa": 0.6,
+              "direct": {
+                "rmse": 0.38638279809881093,
+                "median": 0.343961995715268,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.38772842729587575,
+                "median": 0.343961995715268,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.673950229684247
+            },
+            {
+              "kappa": 0.8,
+              "direct": {
+                "rmse": 0.334664010613631,
+                "median": 0.29154759474226655,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.33528594761288033,
+                "median": 0.29154759474226655,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.6793511217992056
+            },
+            {
+              "kappa": 1.0,
+              "direct": {
+                "rmse": 0.4076865626107063,
+                "median": 0.37745136825478,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.4076865626107063,
+                "median": 0.37745136825478,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.7373982049207566
+            }
+          ]
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.15316113519210253,
+            "median": 0.14430868533805716,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.15771810295587557,
+            "median": 0.1527525231651922,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.29094177379204245,
+          "unquantized": {
+            "rmse": 0.14008925726121915,
+            "median": 0.13540064007726443,
+            "failure_rate": 0.0
+          },
+          "best_direct_kappa": 0.6,
+          "best_recon_kappa": 0.6,
+          "best_correlation_kappa": 0.6,
+          "sweep": [
+            {
+              "kappa": 0.0,
+              "direct": {
+                "rmse": 0.17523793348853836,
+                "median": 0.14997426880199857,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.1870828693386971,
+                "median": 0.17320508075688507,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.35172628184243937
+            },
+            {
+              "kappa": 0.2,
+              "direct": {
+                "rmse": 0.17380544678845236,
+                "median": 0.1732050807568895,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.18211717839530378,
+                "median": 0.1779513042005267,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.3163153765251221
+            },
+            {
+              "kappa": 0.4,
+              "direct": {
+                "rmse": 0.15316113519210253,
+                "median": 0.14430868533805716,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.15771810295587557,
+                "median": 0.1527525231651922,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.29094177379204245
+            },
+            {
+              "kappa": 0.6,
+              "direct": {
+                "rmse": 0.1459166428707389,
+                "median": 0.13225004247542693,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.14691267247359385,
+                "median": 0.13841099815728897,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.27822440614325594
+            },
+            {
+              "kappa": 0.8,
+              "direct": {
+                "rmse": 0.16683325008322922,
+                "median": 0.14142135623730523,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.16918924315688622,
+                "median": 0.1443086853380494,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.29786620950980447
+            },
+            {
+              "kappa": 1.0,
+              "direct": {
+                "rmse": 0.18439088914585722,
+                "median": 0.14976761962285967,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.18484227510682308,
+                "median": 0.15543320308680492,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.332192983142486
+            }
+          ]
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.13385315336840814,
+            "median": 0.11897227048854142,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.14142135623730914,
+            "median": 0.12247448713915388,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.2524989069423588,
+          "unquantized": {
+            "rmse": 0.11161690433502106,
+            "median": 0.10801234497346204,
+            "failure_rate": 0.0
+          },
+          "best_direct_kappa": 0.6,
+          "best_recon_kappa": 0.6,
+          "best_correlation_kappa": 0.6,
+          "sweep": [
+            {
+              "kappa": 0.0,
+              "direct": {
+                "rmse": 0.16918924315688616,
+                "median": 0.15265494872360702,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.17993054215446558,
+                "median": 0.15265494872360869,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.3081652573306247
+            },
+            {
+              "kappa": 0.2,
+              "direct": {
+                "rmse": 0.12926071844660808,
+                "median": 0.12578696600636974,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.13859413166989876,
+                "median": 0.12909944487358238,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2669382125429668
+            },
+            {
+              "kappa": 0.4,
+              "direct": {
+                "rmse": 0.13385315336840814,
+                "median": 0.11897227048854142,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.14142135623730914,
+                "median": 0.12247448713915388,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2524989069423588
+            },
+            {
+              "kappa": 0.6,
+              "direct": {
+                "rmse": 0.12649110640673533,
+                "median": 0.11174119940569752,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.12893796958227674,
+                "median": 0.10801234497346915,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.24763556293592476
+            },
+            {
+              "kappa": 0.8,
+              "direct": {
+                "rmse": 0.1263262970775798,
+                "median": 0.11524341605631036,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.12812754062521559,
+                "median": 0.12247448713915726,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2602797568070754
+            },
+            {
+              "kappa": 1.0,
+              "direct": {
+                "rmse": 0.1440486029088785,
+                "median": 0.12909944487358055,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.14776106839534245,
+                "median": 0.13540064007726532,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2895377795018327
+            }
+          ]
+        }
+      ],
+      "k": 6
+    },
+    "coprime": {
+      "snr": [
+        -10,
+        0,
+        10
+      ],
+      "rows": [
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 2.8113386491136207,
+            "median": 0.48989499532715697,
+            "failure_rate": 0.025
+          },
+          "recon": {
+            "rmse": 2.811805469800498,
+            "median": 0.4907469943408619,
+            "failure_rate": 0.025
+          },
+          "correlation_error": 0.5679759015056826,
+          "unquantized": {
+            "rmse": 0.41033522880688605,
+            "median": 0.3796785847285369,
+            "failure_rate": 0.0
+          },
+          "best_direct_kappa": 0.4,
+          "best_recon_kappa": 0.4,
+          "best_correlation_kappa": 0.6,
+          "sweep": [
+            {
+              "kappa": 0.0,
+              "direct": {
+                "rmse": 3.2851686917620126,
+                "median": 0.7494236151705627,
+                "failure_rate": 0.075
+              },
+              "recon": {
+                "rmse": 3.2861895360229396,
+                "median": 0.7603045666647259,
+                "failure_rate": 0.075
+              },
+              "correlation_error": 0.6904747096937384
+            },
+            {
+              "kappa": 0.2,
+              "direct": {
+                "rmse": 1.9642216439767353,
+                "median": 0.5744489379195195,
+                "failure_rate": 0.025
+              },
+              "recon": {
+                "rmse": 1.9646458544311074,
+                "median": 0.5744489379195195,
+                "failure_rate": 0.025
+              },
+              "correlation_error": 0.5901182276192698
+            },
+            {
+              "kappa": 0.4,
+              "direct": {
+                "rmse": 2.8113386491136207,
+                "median": 0.48989499532715697,
+                "failure_rate": 0.025
+              },
+              "recon": {
+                "rmse": 2.811805469800498,
+                "median": 0.4907469943408619,
+                "failure_rate": 0.025
+              },
+              "correlation_error": 0.5679759015056826
+            },
+            {
+              "kappa": 0.6,
+              "direct": {
+                "rmse": 0.5930148958219068,
+                "median": 0.5275706950741201,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.5943133292576682,
+                "median": 0.5275706950741201,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.5300921032903453
+            },
+            {
+              "kappa": 0.8,
+              "direct": {
+                "rmse": 2.0849260578415407,
+                "median": 0.5751806747130821,
+                "failure_rate": 0.025
+              },
+              "recon": {
+                "rmse": 2.0849260578415407,
+                "median": 0.5751806747130821,
+                "failure_rate": 0.025
+              },
+              "correlation_error": 0.571809600730971
+            },
+            {
+              "kappa": 1.0,
+              "direct": {
+                "rmse": 1.9064801773600133,
+                "median": 0.5866567669658836,
+                "failure_rate": 0.025
+              },
+              "recon": {
+                "rmse": 1.9064801773600133,
+                "median": 0.5866567669658836,
+                "failure_rate": 0.025
+              },
+              "correlation_error": 0.6017120751036433
+            }
+          ]
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.22022715545545254,
+            "median": 0.2158866988482962,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.22785229133512494,
+            "median": 0.23612600128071054,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.22956756320066635,
+          "unquantized": {
+            "rmse": 0.17440374613713597,
+            "median": 0.16329931618554536,
+            "failure_rate": 0.0
+          },
+          "best_direct_kappa": 0.8,
+          "best_recon_kappa": 0.8,
+          "best_correlation_kappa": 0.4,
+          "sweep": [
+            {
+              "kappa": 0.0,
+              "direct": {
+                "rmse": 0.2509980079602227,
+                "median": 0.24663835735375259,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.26559681222986586,
+                "median": 0.2661407189216369,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.27352151908109135
+            },
+            {
+              "kappa": 0.2,
+              "direct": {
+                "rmse": 0.251992063367083,
+                "median": 0.22730302828309928,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.2623610743485651,
+                "median": 0.2516611478423581,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2526896662161829
+            },
+            {
+              "kappa": 0.4,
+              "direct": {
+                "rmse": 0.22022715545545254,
+                "median": 0.2158866988482962,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.22785229133512494,
+                "median": 0.23612600128071054,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.22956756320066635
+            },
+            {
+              "kappa": 0.6,
+              "direct": {
+                "rmse": 0.21476731594914536,
+                "median": 0.19354143466934653,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.21927912197319044,
+                "median": 0.20408329997330282,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.23474632452316735
+            },
+            {
+              "kappa": 0.8,
+              "direct": {
+                "rmse": 0.20083160441856046,
+                "median": 0.18482852758687693,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.20299835795723364,
+                "median": 0.19578900207451133,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.23184764045867476
+            },
+            {
+              "kappa": 1.0,
+              "direct": {
+                "rmse": 0.2648112535373065,
+                "median": 0.2415229457698213,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.26770630673681606,
+                "median": 0.25163935805441157,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2562539247715836
+            }
+          ]
+        },
+        {
+          "kappa": 0.4,
+          "direct": {
+            "rmse": 0.18291619210264853,
+            "median": 0.16321948265722336,
+            "failure_rate": 0.0
+          },
+          "recon": {
+            "rmse": 0.18962682651284615,
+            "median": 0.1847183628758935,
+            "failure_rate": 0.0
+          },
+          "correlation_error": 0.19449248813711337,
+          "unquantized": {
+            "rmse": 0.13723459233492596,
+            "median": 0.13225004247542427,
+            "failure_rate": 0.0
+          },
+          "best_direct_kappa": 0.6,
+          "best_recon_kappa": 0.6,
+          "best_correlation_kappa": 0.6,
+          "sweep": [
+            {
+              "kappa": 0.0,
+              "direct": {
+                "rmse": 0.2189939116353082,
+                "median": 0.19995657365321884,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.22711964541477472,
+                "median": 0.20992421631893887,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2496380957778462
+            },
+            {
+              "kappa": 0.2,
+              "direct": {
+                "rmse": 0.19006577808748212,
+                "median": 0.18257418583505536,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.19926949925498696,
+                "median": 0.189284145444981,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.21441836027578726
+            },
+            {
+              "kappa": 0.4,
+              "direct": {
+                "rmse": 0.18291619210264853,
+                "median": 0.16321948265722336,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.18962682651284615,
+                "median": 0.1847183628758935,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.19449248813711337
+            },
+            {
+              "kappa": 0.6,
+              "direct": {
+                "rmse": 0.17272328544042134,
+                "median": 0.14719601443879793,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.1791182105017059,
+                "median": 0.15275252316519453,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.1922980904600507
+            },
+            {
+              "kappa": 0.8,
+              "direct": {
+                "rmse": 0.18371173070873772,
+                "median": 0.16581219924579013,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.18506755523321688,
+                "median": 0.16329931618554572,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.19379794128548644
+            },
+            {
+              "kappa": 1.0,
+              "direct": {
+                "rmse": 0.19685019685029484,
+                "median": 0.17795130420052005,
+                "failure_rate": 0.0
+              },
+              "recon": {
+                "rmse": 0.2036131953811764,
+                "median": 0.1848285275868747,
+                "failure_rate": 0.0
+              },
+              "correlation_error": 0.2236480222317591
+            }
+          ]
+        }
+      ],
+      "k": 6
+    }
+  },
+  "sparse_k12_0db": {
+    "nested": {
+      "kappa_0.4": {
+        "kappa": 0.4,
+        "direct": {
+          "rmse": 0.2592310891381619,
+          "median": 0.24127684301680113,
+          "failure_rate": 0.0
+        },
+        "recon": {
+          "rmse": 0.2624224272104623,
+          "median": 0.2456374650790984,
+          "failure_rate": 0.0
+        },
+        "correlation_error": 0.4203327130399111
+      },
+      "best_direct_kappa": 0.6,
+      "best_recon_kappa": 0.6,
+      "sweep_median_direct": [
+        0.3268264815513132,
+        0.2899807656994754,
+        0.24127684301680113,
+        0.23452056551723707,
+        0.2708709838646959,
+        0.28734906387691683
+      ],
+      "sweep_median_recon": [
+        0.3203302226456677,
+        0.29663510843114604,
+        0.2456374650790984,
+        0.23133204763201295,
+        0.2723333041040463,
+        0.2882108306230764
+      ],
+      "kappas": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ]
+    },
+    "coprime": {
+      "kappa_0.4": {
+        "kappa": 0.4,
+        "direct": {
+          "rmse": 0.46362373720180644,
+          "median": 0.43951641649214057,
+          "failure_rate": 0.0
+        },
+        "recon": {
+          "rmse": 0.4676808514231463,
+          "median": 0.4516311869416123,
+          "failure_rate": 0.0
+        },
+        "correlation_error": 0.4568931461098648
+      },
+      "best_direct_kappa": 0.8,
+      "best_recon_kappa": 0.8,
+      "sweep_median_direct": [
+        0.5697063171543002,
+        0.44487752516229695,
+        0.43951641649214057,
+        0.44287272053151416,
+        0.43550308102166907,
+        0.4678652533981018
+      ],
+      "sweep_median_recon": [
+        0.5800538341761701,
+        0.44534617724247794,
+        0.4516311869416123,
+        0.44223081297550326,
+        0.43550308102166907,
+        0.4678652533981018
+      ],
+      "kappas": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ]
+    }
+  },
+  "online": {
+    "ula_k6_0db": {
+      "summary": {
+        "tsp": {
+          "online_direct": {
+            "rmse": 0.29495762407505216,
+            "median": 0.28136181976853153,
+            "failure_rate": 0.0
+          },
+          "online_recon": {
+            "rmse": 0.2965542858305109,
+            "median": 0.2915475947422647,
+            "failure_rate": 0.0
+          },
+          "oracle_direct": {
+            "rmse": 0.30785999704050077,
+            "median": 0.28866069903348424,
+            "failure_rate": 0.0
+          },
+          "oracle_recon": {
+            "rmse": 0.3086709862908679,
+            "median": 0.29860462083439104,
+            "failure_rate": 0.0
+          },
+          "u_final_mean": 0.39937256496363,
+          "u_final_std": 0.020970584216446552,
+          "correlation_error": 0.3454652191932101,
+          "intended_kappa": 0.4
+        },
+        "fisher": {
+          "online_direct": {
+            "rmse": 0.2958978802822946,
+            "median": 0.29580063527318656,
+            "failure_rate": 0.0
+          },
+          "online_recon": {
+            "rmse": 0.30129350769271024,
+            "median": 0.29994853760399265,
+            "failure_rate": 0.0
+          },
+          "oracle_direct": {
+            "rmse": 0.29870089089626434,
+            "median": 0.29988414744535885,
+            "failure_rate": 0.0
+          },
+          "oracle_recon": {
+            "rmse": 0.30532314393478577,
+            "median": 0.30817324872343277,
+            "failure_rate": 0.0
+          },
+          "u_final_mean": 0.5319953694622066,
+          "u_final_std": 0.028961411262097874,
+          "correlation_error": 0.3350630233593855,
+          "intended_kappa": 0.58
+        }
+      },
+      "fisher_kappa_true": 0.58
+    },
+    "nested_k6_0db": {
+      "summary": {
+        "tsp": {
+          "online_direct": {
+            "rmse": 0.15438048235879132,
+            "median": 0.1443086853380526,
+            "failure_rate": 0.0
+          },
+          "online_recon": {
+            "rmse": 0.16329931618554444,
+            "median": 0.1581138830084141,
+            "failure_rate": 0.0
+          },
+          "oracle_direct": {
+            "rmse": 0.1492574211815869,
+            "median": 0.12578696600636924,
+            "failure_rate": 0.0
+          },
+          "oracle_recon": {
+            "rmse": 0.15634719199411365,
+            "median": 0.15265494872360474,
+            "failure_rate": 0.0
+          },
+          "u_final_mean": 0.39608715076504414,
+          "u_final_std": 0.02153939349698829,
+          "correlation_error": 0.2905526576005135,
+          "intended_kappa": 0.4
+        },
+        "fisher": {
+          "online_direct": {
+            "rmse": 0.15599145275730042,
+            "median": 0.13841099815728425,
+            "failure_rate": 0.0
+          },
+          "online_recon": {
+            "rmse": 0.16193277068654732,
+            "median": 0.1354006400772605,
+            "failure_rate": 0.0
+          },
+          "oracle_direct": {
+            "rmse": 0.15828946760778306,
+            "median": 0.13225004247541988,
+            "failure_rate": 0.0
+          },
+          "oracle_recon": {
+            "rmse": 0.16380883167074092,
+            "median": 0.13841099815728974,
+            "failure_rate": 0.0
+          },
+          "u_final_mean": 0.5105673688631162,
+          "u_final_std": 0.025063655371071816,
+          "correlation_error": 0.2868433159812494,
+          "intended_kappa": 0.54
+        }
+      },
+      "fisher_kappa_true": 0.54
+    },
+    "coprime_k6_0db": {
+      "summary": {
+        "tsp": {
+          "online_direct": {
+            "rmse": 0.20480342879074173,
+            "median": 0.16581219924578802,
+            "failure_rate": 0.0
+          },
+          "online_recon": {
+            "rmse": 0.2117388328420968,
+            "median": 0.18026274501778822,
+            "failure_rate": 0.0
+          },
+          "oracle_direct": {
+            "rmse": 0.21883530082893213,
+            "median": 0.18257418583505733,
+            "failure_rate": 0.0
+          },
+          "oracle_recon": {
+            "rmse": 0.22073110841524507,
+            "median": 0.1848285275868789,
+            "failure_rate": 0.0
+          },
+          "u_final_mean": 0.4063014917560868,
+          "u_final_std": 0.021766770093199054,
+          "correlation_error": 0.22256755732272024,
+          "intended_kappa": 0.4
+        },
+        "fisher": {
+          "online_direct": {
+            "rmse": 0.21576736443576358,
+            "median": 0.19363721181289023,
+            "failure_rate": 0.0
+          },
+          "online_recon": {
+            "rmse": 0.2202271554554523,
+            "median": 0.19789450103725564,
+            "failure_rate": 0.0
+          },
+          "oracle_direct": {
+            "rmse": 0.21499353995462764,
+            "median": 0.18257418583505666,
+            "failure_rate": 0.0
+          },
+          "oracle_recon": {
+            "rmse": 0.21756225162774276,
+            "median": 0.19148542155126727,
+            "failure_rate": 0.0
+          },
+          "u_final_mean": 0.46616385562787366,
+          "u_final_std": 0.02760544136965267,
+          "correlation_error": 0.22416335957113065,
+          "intended_kappa": 0.5
+        }
+      },
+      "fisher_kappa_true": 0.5
+    }
+  }
+}
