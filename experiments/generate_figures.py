@@ -695,10 +695,10 @@ def fig13_bit_budget_and_ci() -> None:
     )
     bs = [r["total_bits_B"] / 1000.0 for r in rows]
     for key, lbl, col, ls, mk in (
-        ("recon_1bit", "1-bit (b=1.0)", PALETTE["1bit"], "--", "s"),
-        ("shrink_psd_1p5_entropy", r"1.5-bit Entropy ($b=\log_2 3$)", PALETTE["1p5_proposed"], "-", "D"),
-        ("shrink_psd_1p5_bus2", "1.5-bit Uncoded (b=2.0)", PALETTE["1p5_recon"], ":", "o"),
-        ("recon_2bit", "2-bit (b=2.0)", PALETTE["2bit"], "-.", "^"),
+        ("recon_1bit", "Recon 1-bit (b=1.0)", PALETTE["1bit"], "--", "s"),
+        ("shrink_psd_1p5_entropy", r"1.5-bit Entropy Shrink-PSD ($b=\log_2 3$)", PALETTE["1p5_proposed"], "-", "D"),
+        ("shrink_psd_1p5_bus2", "1.5-bit Uncoded Shrink-PSD (b=2.0)", PALETTE["1p5_recon"], ":", "o"),
+        ("recon_2bit", "Recon 2-bit (b=2.0)", PALETTE["2bit"], "-.", "^"),
     ):
         ax.plot(
             bs,
@@ -711,12 +711,12 @@ def fig13_bit_budget_and_ci() -> None:
         )
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xticks(bs, [f"{b:.1f}k" for b in bs])
+    ax.set_xticks(bs, [f"{b:.1f}" for b in bs])
     ax.set_title("(a) Equal Total Bit Budget (Nested 0 dB)")
     ax.set_xlabel(r"Total bit budget $B = 2MPb$ (kbits)")
     ax.set_ylabel("Median DOA Error (deg)")
     ax.grid(True, which="both")
-    ax.legend(loc="upper right", fontsize=5.8)
+    ax.legend(loc="upper right", fontsize=5.3)
 
     # (b) Forest plot of 20k Paired Bootstrap 95% CIs for median differences
     ax = axes[1]

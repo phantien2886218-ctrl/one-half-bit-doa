@@ -63,6 +63,8 @@
 
 ### 实测 CPU 单次试验运行时间（TSP Section V-G Table I 同工况：\(M=10, K=6, P=200, -10\text{ dB}\)）
 
+> 注：下表为早期 TSP 2025 Alg. 1 纯 Python 标量循环历史快照；消除循环开销后的现行公平 NumPy 向量化基准（查表法相对向量化 TSP Alg. 1 实测加速 **`2.30×`**）以 [manuscript_draft.md](../manuscript_draft.md) 与 [experiments_summary.md](../experiments_summary.md) 为准。
+
 | 算法 | 平均 CPU 耗时 (ms / trial) | 相对 TSP Alg.1 (\(N=10, M_{\max}=200\)) 加速比 |
 | --- | ---: | ---: |
 | Direct 1.5-bit MUSIC | **0.159** | **31.4×** |
