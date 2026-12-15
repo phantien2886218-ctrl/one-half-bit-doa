@@ -98,3 +98,255 @@ class CoarraySparseSolvers:
     def estimate_spice(self, cov: np.ndarray) -> np.ndarray:
         spec = self.spice_spectrum(cov)
         return select_music_peaks(spec, self.grid, self.music.n_sources, parabolic=True)
+
+
+class CoarrayToeplitzSolvers:
+    """Pure-NumPy Toeplitz + PSD covariance-fitting solvers (Dykstra, ADMM-Toep, ADMM-SPA)."""
+
+    def __init__(
+        self,
+        positions: np.ndarray,
+        n_sources: int,
+        grid_deg: np.ndarray | None = None,
+    ) -> None:
+        self.positions = np.asarray(positions, dtype=int)
+        self.pos0 = self.positions - int(np.min(self.positions))
+        self.n_phys = len(self.pos0)
+        self.n_sources = int(n_sources)
+        self.m_d = int(np.max(self.pos0)) + 1
+        self.grid_deg = (
+            np.linspace(-90.0, 90.0, 1801)
+            if grid_deg is None
+            else np.asarray(grid_deg, dtype=float)
+        )
+
+        # Contiguous virtual subarray helper for Dykstra projection baseline
+        self.music = CoarrayMUSIC(self.positions, self.n_sources, grid_deg=self.grid_deg)
+        self.sub_len = self.music.half_length + 1
+        pos_s = np.arange(self.sub_len)[:, None]
+        self._contig_toep_idx = self.music.half_length + (pos_s - pos_s.T)
+        self._contig_eye = np.eye(self.sub_len, dtype=complex)
+
+        # Full-aperture Hermitian Toeplitz lag mappings: l = 0 .. M_D - 1
+        diff = np.arange(self.m_d)[:, None] - np.arange(self.m_d)[None, :]
+        self._abs_diff = np.abs(diff)
+        self._upper_mask = diff < 0
+        self._diag_counts = np.array([self.m_d - lag for lag in range(self.m_d)], dtype=float)
+
+        # Physical covariance pairs grouped by non-negative lag l = pos0[i] - pos0[j] >= 0
+        self._lag_sum_mat = np.zeros((self.m_d, self.n_phys * self.n_phys), dtype=float)
+        self._w_lag = np.zeros(self.m_d, dtype=float)
+        for i in range(self.n_phys):
+            for j in range(self.n_phys):
+                lag = int(self.pos0[i] - self.pos0[j])
+                if lag >= 0:
+                    self._lag_sum_mat[lag, i * self.n_phys + j] = 1.0
+                    self._w_lag[lag] += 1.0
+
+        # Real-parameterized Toeplitz basis (2 * M_D - 1 parameters) restricted to Gamma * B * Gamma^H
+        self._n_params = 2 * self.m_d - 1
+        phys_diff = self.pos0[:, None] - self.pos0[None, :]
+        self._phys_basis = np.zeros((self._n_params, self.n_phys, self.n_phys), dtype=complex)
+        self._toep_norm_diag = np.zeros(self._n_params, dtype=float)
+        self._toep_norm_diag[0] = float(self.m_d)
+        self._phys_basis[0] = (phys_diff == 0).astype(complex)
+        for lag in range(1, self.m_d):
+            self._toep_norm_diag[2 * lag - 1] = 2.0 * float(self.m_d - lag)
+            self._toep_norm_diag[2 * lag] = 2.0 * float(self.m_d - lag)
+            mask_pos = phys_diff == lag
+            mask_neg = phys_diff == -lag
+            re_mat = np.zeros((self.n_phys, self.n_phys), dtype=complex)
+            re_mat[mask_pos] = 1.0
+            re_mat[mask_neg] = 1.0
+            im_mat = np.zeros((self.n_phys, self.n_phys), dtype=complex)
+            im_mat[mask_pos] = 1j
+            im_mat[mask_neg] = -1j
+            self._phys_basis[2 * lag - 1] = re_mat
+            self._phys_basis[2 * lag] = im_mat
+        self._phys_basis_flat = self._phys_basis.reshape(self._n_params, -1)
+
+        # Vectorized full-aperture and contiguous-coarray MUSIC manifolds
+        virt_full = np.arange(self.m_d, dtype=float)[:, None]
+        ang = np.deg2rad(self.grid_deg)[None, :]
+        self._full_manifold = np.exp(-1j * math.pi * virt_full * np.sin(ang))
+
+        virt_sub = np.arange(self.sub_len, dtype=float)[:, None]
+        self._contig_manifold = np.exp(-1j * math.pi * virt_sub * np.sin(ang))
+
+    def _u_to_toeplitz(self, u: np.ndarray) -> np.ndarray:
+        mat = u[self._abs_diff]
+        mat[self._upper_mask] = np.conj(mat[self._upper_mask])
+        mat[np.diag_indices(self.m_d)] = np.real(np.diag(mat))
+        return 0.5 * (mat + mat.conj().T)
+
+    def _toeplitz_average(self, mat: np.ndarray) -> np.ndarray:
+        mat_h = 0.5 * (mat + mat.conj().T)
+        strict_lower = ~self._upper_mask
+        lags_lo = self._abs_diff[strict_lower]
+        vals_lo = mat_h[strict_lower]
+        u = (
+            np.bincount(lags_lo, weights=np.real(vals_lo), minlength=self.m_d)
+            + 1j * np.bincount(lags_lo, weights=np.imag(vals_lo), minlength=self.m_d)
+        ) / self._diag_counts
+        u[0] = float(np.real(u[0]))
+        return u
+
+    def _params_to_u(self, params: np.ndarray) -> np.ndarray:
+        u = np.zeros(self.m_d, dtype=complex)
+        u[0] = float(params[0])
+        u[1:] = params[1::2] + 1j * params[2::2]
+        return u
+
+    def _u_to_params(self, u: np.ndarray) -> np.ndarray:
+        params = np.zeros(self._n_params, dtype=float)
+        params[0] = float(np.real(u[0]))
+        params[1::2] = np.real(u[1:])
+        params[2::2] = np.imag(u[1:])
+        return params
+
+    def dykstra_toeplitz_psd(
+        self,
+        cov: np.ndarray,
+        n_iter: int = 20,
+        min_eig: float = 1e-6,
+    ) -> np.ndarray:
+        """Dykstra alternating projection onto PSD Hermitian Toeplitz on hole-free coarray."""
+        coarray = self.music._lag_matrix @ np.asarray(cov, dtype=complex).reshape(-1)
+        x_mat = coarray[self._contig_toep_idx]
+        x_mat = 0.5 * (x_mat + x_mat.conj().T)
+        sub = self.sub_len
+        diff = np.arange(sub)[:, None] - np.arange(sub)[None, :]
+        abs_diff = np.abs(diff)
+        upper = diff < 0
+        strict_lower = ~upper
+        lags_lo = abs_diff[strict_lower]
+        diag_counts = np.array([sub - l for l in range(sub)], dtype=float)
+
+        p_inc = np.zeros((sub, sub), dtype=complex)
+        q_inc = np.zeros((sub, sub), dtype=complex)
+        for _ in range(n_iter):
+            y_in = x_mat + p_inc
+            y_mat = project_psd(y_in, min_eig=min_eig)
+            p_inc = y_in - y_mat
+
+            x_in = y_mat + q_inc
+            x_h = 0.5 * (x_in + x_in.conj().T)
+            vals_lo = x_h[strict_lower]
+            u = (
+                np.bincount(lags_lo, weights=np.real(vals_lo), minlength=sub)
+                + 1j * np.bincount(lags_lo, weights=np.imag(vals_lo), minlength=sub)
+            ) / diag_counts
+            u[0] = float(np.real(u[0]))
+            x_next = u[abs_diff]
+            x_next[upper] = np.conj(x_next[upper])
+            x_next = 0.5 * (x_next + x_next.conj().T)
+            q_inc = x_in - x_next
+            x_mat = x_next
+        return project_psd(x_mat, min_eig=min_eig)
+
+    def admm_toeplitz_psd(
+        self,
+        cov: np.ndarray,
+        rho: float = 0.2,
+        max_iter: int = 60,
+        tol: float = 1e-4,
+        min_eig: float = 1e-6,
+    ) -> np.ndarray:
+        """ADMM for unweighted Frobenius Toeplitz completion + PSD projection on M_D."""
+        cov_h = 0.5 * (np.asarray(cov, dtype=complex) + np.asarray(cov, dtype=complex).conj().T)
+        c_sum = self._lag_sum_mat @ cov_h.reshape(-1)
+        c_sum[0] = float(np.real(c_sum[0]))
+
+        z_mat = np.zeros((self.m_d, self.m_d), dtype=complex)
+        for lag in range(self.m_d):
+            if self._w_lag[lag] > 0:
+                val = c_sum[lag] / self._w_lag[lag]
+                if lag == 0:
+                    np.fill_diagonal(z_mat, float(np.real(val)))
+                else:
+                    idx = np.arange(self.m_d - lag)
+                    z_mat[idx + lag, idx] = val
+                    z_mat[idx, idx + lag] = np.conj(val)
+        z_mat = project_psd(z_mat, min_eig=min_eig)
+        u_dual = np.zeros_like(z_mat)
+
+        denom = self._w_lag + rho * self._diag_counts
+        for _ in range(max_iter):
+            u_bar = self._toeplitz_average(z_mat - u_dual)
+            u_next = (c_sum + rho * self._diag_counts * u_bar) / denom
+            u_next[0] = float(np.real(u_next[0]))
+            t_mat = self._u_to_toeplitz(u_next)
+
+            z_prev = z_mat
+            z_mat = project_psd(t_mat + u_dual, min_eig=min_eig)
+            r_prim = t_mat - z_mat
+            u_dual = u_dual + r_prim
+
+            if float(np.linalg.norm(r_prim)) <= tol and rho * float(np.linalg.norm(z_mat - z_prev)) <= tol:
+                break
+        return z_mat
+
+    def admm_spa(
+        self,
+        cov: np.ndarray,
+        rho: float = 1.0,
+        max_iter: int = 60,
+        tol: float = 1e-4,
+        min_eig: float = 1e-6,
+    ) -> np.ndarray:
+        """Weighted ADMM covariance fitting approximating SPA on full virtual ULA M_D."""
+        cov_h = 0.5 * (np.asarray(cov, dtype=complex) + np.asarray(cov, dtype=complex).conj().T)
+        diag_mean = max(float(np.real(np.trace(cov_h))) / self.n_phys, 1e-8)
+        r_reg = project_psd(cov_h, min_eig=max(1e-4, 0.02 * diag_mean))
+        w_inv = np.linalg.inv(r_reg)
+        w_scale = max(float(np.real(np.trace(w_inv))) / self.n_phys, 1e-12)
+        w_norm = 0.5 * (w_inv + w_inv.conj().T) / w_scale
+
+        # Precompute weighted Gram matrix H_W + rho * D_toep and RHS b_W once per covariance
+        we = w_norm @ self._phys_basis
+        we_flat = we.reshape(self._n_params, -1)
+        we_t_flat = np.swapaxes(we, 1, 2).reshape(self._n_params, -1)
+        h_mat = np.real(we_flat @ we_t_flat.T)
+        h_mat = 0.5 * (h_mat + h_mat.T)
+        h_mat[np.diag_indices(self._n_params)] += rho * self._toep_norm_diag
+        l_chol = np.linalg.cholesky(h_mat + 1e-12 * np.eye(self._n_params))
+
+        wr_t_flat = (w_norm @ cov_h).T.reshape(-1)
+        b_vec = np.real(we_flat @ wr_t_flat)
+
+        # Warm start from Hermitian lag averages
+        z_mat = self.admm_toeplitz_psd(cov_h, rho=rho, max_iter=15, tol=1e-3, min_eig=min_eig)
+        u_dual = np.zeros_like(z_mat)
+        for _ in range(max_iter):
+            u_bar = self._toeplitz_average(z_mat - u_dual)
+            p_bar = self._u_to_params(u_bar)
+            rhs = b_vec + rho * self._toep_norm_diag * p_bar
+            y_tmp = np.linalg.solve(l_chol, rhs)
+            p_next = np.linalg.solve(l_chol.T, y_tmp)
+            t_mat = self._u_to_toeplitz(self._params_to_u(p_next))
+
+            z_prev = z_mat
+            z_mat = project_psd(t_mat + u_dual, min_eig=min_eig)
+            r_prim = t_mat - z_mat
+            u_dual = u_dual + r_prim
+
+            if float(np.linalg.norm(r_prim)) <= tol and rho * float(np.linalg.norm(z_mat - z_prev)) <= tol:
+                break
+        return z_mat
+
+    def estimate_music(self, cov_virtual: np.ndarray, n_sources: int | None = None) -> np.ndarray:
+        """Subspace MUSIC on a fitted virtual Hermitian PSD covariance matrix (sub_len or M_D)."""
+        k = self.n_sources if n_sources is None else int(n_sources)
+        dim = cov_virtual.shape[0]
+        if dim == self.m_d:
+            man = self._full_manifold
+        elif dim == self.sub_len:
+            man = self._contig_manifold
+        else:
+            raise ValueError(f"Unexpected virtual covariance size {dim}")
+        cov_h = 0.5 * (cov_virtual + cov_virtual.conj().T)
+        _, eigvecs = np.linalg.eigh(cov_h)
+        noise = eigvecs[:, : dim - k]
+        proj = noise.conj().T @ man
+        spec = 1.0 / np.maximum(np.sum(np.abs(proj) ** 2, axis=0), 1e-15)
+        return select_music_peaks(spec, self.grid_deg, k, parabolic=True)

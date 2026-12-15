@@ -596,7 +596,12 @@ def recover_blind_asymmetric(
     lambdas: float | np.ndarray,
     psd: bool = False,
 ) -> dict[str, np.ndarray]:
-    """Blind per-sensor threshold/power estimation + asymmetric covariance recovery."""
+    """Blind per-sensor threshold/power estimation + asymmetric covariance recovery.
+
+    ``sigmas = lam_vec / kappas`` estimates the per-sensor real/imag component
+    standard deviation ``sigma_comp``, so the complex snapshot power is
+    ``E[|x_q|^2] = 2 * sigma_comp^2`` and ``cov_matrix = 2 * D_sigma @ corr @ D_sigma``.
+    """
     y_arr = np.asarray(y, dtype=complex)
     m_sensors, n_snapshots = y_arr.shape
     lam_vec = np.broadcast_to(np.asarray(lambdas, dtype=float), (m_sensors,)).copy()
@@ -622,11 +627,12 @@ def recover_blind_asymmetric(
         corr = 0.5 * (corr + corr.conj().T)
         np.fill_diagonal(corr, 1.0 + 0j)
 
-    cov = (sigmas[:, None] * corr) * sigmas[None, :]
+    cov = 2.0 * (sigmas[:, None] * corr) * sigmas[None, :]
     cov = 0.5 * (cov + cov.conj().T)
     return {
         "kappas": kappas,
         "sigmas": sigmas,
+        "complex_powers": 2.0 * (sigmas**2),
         "corr_matrix": corr,
         "cov_matrix": cov,
     }
@@ -879,16 +885,27 @@ def recover_two_bit(ry: np.ndarray, u: float) -> np.ndarray:
     return recovered
 
 
-def _hermite_even_on_the_fly(x: float, n: int) -> float:
-    """Physicists' Hermite H_{2n}(x) computed from scratch via 3-term recurrence."""
-    if n == 0:
-        return 1.0
+def _hermite_even_coeffs(
+    x: float,
+    order: int,
+    prefactor: float,
+) -> tuple[list[float], list[float]]:
+    """Normalized even Hermite series coefficients and derivative coefficients."""
     h_prev = 1.0
-    h_curr = 2.0 * x
-    for m in range(1, 2 * n):
-        h_next = 2.0 * x * h_curr - 2.0 * m * h_prev
-        h_prev, h_curr = h_curr, h_next
-    return h_curr
+    h_even = [1.0]
+    if order >= 1:
+        h_curr = math.sqrt(2.0) * x
+        for m in range(1, 2 * order):
+            h_next = (
+                math.sqrt(2.0 / (m + 1)) * x * h_curr
+                - math.sqrt(m / (m + 1)) * h_prev
+            )
+            h_prev, h_curr = h_curr, h_next
+            if (m + 1) % 2 == 0:
+                h_even.append(h_curr)
+    coeffs = [prefactor * (val * val) / (2 * n + 1) for n, val in enumerate(h_even)]
+    d_coeffs = [prefactor * (val * val) for val in h_even]
+    return coeffs, d_coeffs
 
 
 def recover_tsp_algorithm1(
@@ -900,7 +917,7 @@ def recover_tsp_algorithm1(
     tol: float = 1e-6,
     precompute_hermite: bool = False,
 ) -> np.ndarray:
-    """Faithful implementation of TSP 2025 Algorithm 1 (real-augmented GD)."""
+    """Vectorized NumPy implementation of TSP 2025 Algorithm 1 (real-augmented GD)."""
     y_arr = np.asarray(y, dtype=complex)
     m_sensors, n_snapshots = y_arr.shape
     v = math.sqrt(2.0) * np.real(y_arr)
@@ -912,65 +929,43 @@ def recover_tsp_algorithm1(
     prefactor = (2.0 / math.pi) * math.exp(-(float(kappa) ** 2))
 
     if precompute_hermite:
-        h_prev = 1.0
-        h_even = [1.0]
-        if order >= 1:
-            h_curr = math.sqrt(2.0) * x
-            for m in range(1, 2 * order):
-                h_next = (
-                    math.sqrt(2.0 / (m + 1)) * x * h_curr
-                    - math.sqrt(m / (m + 1)) * h_prev
-                )
-                h_prev, h_curr = h_curr, h_next
-                if (m + 1) % 2 == 0:
-                    h_even.append(h_curr)
-        coeffs = [prefactor * (h_even[n] ** 2) / (2 * n + 1) for n in range(order + 1)]
-        d_coeffs = [prefactor * (h_even[n] ** 2) for n in range(order + 1)]
+        coeffs, d_coeffs = _hermite_even_coeffs(x, order, prefactor)
+
+    rows, cols = np.triu_indices(2 * m_sensors, k=1)
+    targets = ry_tilde[rows, cols]
+    rho = np.clip(targets / prefactor, -0.95, 0.95)
+    prev_loss = np.full_like(rho, np.inf)
+    active = np.ones(rho.shape, dtype=bool)
+
+    for _ in range(max_iter):
+        if not np.any(active):
+            break
+        if not precompute_hermite:
+            coeffs, d_coeffs = _hermite_even_coeffs(x, order, prefactor)
+
+        r_act = rho[active]
+        r_sq = r_act * r_act
+        poly_f = np.zeros_like(r_act)
+        poly_df = np.zeros_like(r_act)
+        for c_val, dc_val in zip(reversed(coeffs), reversed(d_coeffs)):
+            poly_f = poly_f * r_sq + c_val
+            poly_df = poly_df * r_sq + dc_val
+        f_val = r_act * poly_f
+        df_val = poly_df
+
+        diff = f_val - targets[active]
+        loss = diff * diff
+        converged = np.abs(loss - prev_loss[active]) < tol
+        rho_next = np.clip(r_act - step_size * (2.0 * diff * df_val), -1.0, 1.0)
+
+        rho[active] = np.where(converged, r_act, rho_next)
+        prev_loss[active] = loss
+        active_indices = np.flatnonzero(active)
+        active[active_indices[converged]] = False
 
     rx_tilde = np.eye(2 * m_sensors, dtype=float)
-    for j in range(2 * m_sensors):
-        for k in range(j + 1, 2 * m_sensors):
-            target = float(ry_tilde[j, k])
-            rho = float(np.clip(target / prefactor, -0.95, 0.95))
-            prev_loss = math.inf
-            for _ in range(max_iter):
-                if precompute_hermite:
-                    f_val = 0.0
-                    df_val = 0.0
-                    r_pow = rho
-                    r_sq = rho * rho
-                    r_even = 1.0
-                    for n in range(order + 1):
-                        f_val += coeffs[n] * r_pow
-                        df_val += d_coeffs[n] * r_even
-                        r_pow *= r_sq
-                        r_even *= r_sq
-                else:
-                    f_val = 0.0
-                    df_val = 0.0
-                    four_pow = 1.0
-                    fact_2n = 1.0
-                    r_pow = rho
-                    r_sq = rho * rho
-                    r_even = 1.0
-                    for n in range(order + 1):
-                        if n > 0:
-                            four_pow *= 4.0
-                            fact_2n *= (2 * n - 1) * (2 * n)
-                        h2n = _hermite_even_on_the_fly(x, n)
-                        base = prefactor * (h2n * h2n) / (four_pow * fact_2n)
-                        f_val += (base / (2 * n + 1)) * r_pow
-                        df_val += base * r_even
-                        r_pow *= r_sq
-                        r_even *= r_sq
-                diff = f_val - target
-                loss = diff * diff
-                if abs(loss - prev_loss) < tol:
-                    break
-                prev_loss = loss
-                rho = float(np.clip(rho - step_size * (2.0 * diff * df_val), -1.0, 1.0))
-            rx_tilde[j, k] = rho
-            rx_tilde[k, j] = rho
+    rx_tilde[rows, cols] = rho
+    rx_tilde[cols, rows] = rho
 
     r_uu = rx_tilde[:m_sensors, :m_sensors]
     r_ii = rx_tilde[m_sensors:, m_sensors:]

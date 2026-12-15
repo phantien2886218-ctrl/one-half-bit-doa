@@ -111,8 +111,9 @@ def simulate_snapshots(
     rng: np.random.Generator,
     source_powers: np.ndarray | None = None,
     modulation: str = "gaussian",
+    source_corr: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Complex array snapshots, shape (M, P), with optional unequal powers & modulation."""
+    """Complex array snapshots, shape (M, P), with optional unequal powers, correlation & modulation."""
     mat = steering(positions, angles_deg)
     n_sources = len(angles_deg)
     if source_powers is None:
@@ -121,12 +122,66 @@ def simulate_snapshots(
         p_vec = np.broadcast_to(np.asarray(source_powers, dtype=float), (n_sources,)).astype(float)
 
     unit_sources = _draw_unit_sources(n_sources, n_snapshots, rng, modulation)
+    if source_corr is not None:
+        corr_mat = np.asarray(source_corr, dtype=complex)
+        corr_mat = 0.5 * (corr_mat + corr_mat.conj().T)
+        eigvals, eigvecs = np.linalg.eigh(corr_mat)
+        sqrt_corr = eigvecs * np.sqrt(np.maximum(eigvals, 0.0))[None, :]
+        unit_sources = sqrt_corr @ unit_sources
     sources = np.sqrt(p_vec)[:, None] * unit_sources
     noise = math.sqrt(0.5) * (
         rng.standard_normal((len(positions), n_snapshots))
         + 1j * rng.standard_normal((len(positions), n_snapshots))
     )
     return mat @ sources + noise
+
+
+def simulate_ces_snapshots(
+    positions: np.ndarray,
+    angles_deg: np.ndarray,
+    snr_db: float,
+    n_snapshots: int,
+    rng: np.random.Generator,
+    nu: float = float("inf"),
+    source_powers: np.ndarray | None = None,
+) -> np.ndarray:
+    """Complex multivariate t-distribution CES snapshots x = z / sqrt(tau), tau ~ chi2(nu)/nu."""
+    n_sources = len(angles_deg)
+    if source_powers is None:
+        p_vec = np.full(n_sources, 10.0 ** (snr_db / 10.0), dtype=float)
+    else:
+        p_vec = np.broadcast_to(np.asarray(source_powers, dtype=float), (n_sources,)).astype(float)
+    cov_x = theoretical_covariance_general(positions, angles_deg, p_vec, noise_power=1.0)
+    eigvals, eigvecs = np.linalg.eigh(cov_x)
+    sqrt_cov = eigvecs * np.sqrt(np.maximum(eigvals, 0.0))[None, :]
+    z_white = math.sqrt(0.5) * (
+        rng.standard_normal((len(positions), n_snapshots))
+        + 1j * rng.standard_normal((len(positions), n_snapshots))
+    )
+    gauss_x = sqrt_cov @ z_white
+    if math.isinf(float(nu)):
+        return gauss_x
+    nu_val = float(nu)
+    if nu_val <= 0.0:
+        raise ValueError("nu must be positive")
+    tau = rng.chisquare(nu_val, size=n_snapshots) / nu_val
+    return gauss_x / np.sqrt(tau)[None, :]
+
+
+def fbss_covariance(cov: np.ndarray, sub_len: int) -> np.ndarray:
+    """Forward-Backward Spatial Smoothing (FBSS) on an M x M ULA covariance matrix."""
+    cov = np.asarray(cov, dtype=complex)
+    cov = 0.5 * (cov + cov.conj().T)
+    m = cov.shape[0]
+    if sub_len <= 0 or sub_len > m:
+        raise ValueError(f"sub_len={sub_len} invalid for M={m}")
+    r_fb = 0.5 * (cov + cov[::-1, ::-1].conj())
+    n_sub = m - sub_len + 1
+    out = np.zeros((sub_len, sub_len), dtype=complex)
+    for s in range(n_sub):
+        out += r_fb[s : s + sub_len, s : s + sub_len]
+    out /= float(n_sub)
+    return 0.5 * (out + out.conj().T)
 
 
 def _contiguous_span(lags: set[int]) -> int:
@@ -186,17 +241,19 @@ class CoarrayMUSIC:
         smoothed = (hankel @ hankel.conj().T) / (self.half_length + 1)
         return 0.5 * (smoothed + smoothed.conj().T)
 
-    def spectrum(self, cov: np.ndarray) -> np.ndarray:
+    def spectrum(self, cov: np.ndarray, n_sources: int | None = None) -> np.ndarray:
+        k = self.n_sources if n_sources is None else int(n_sources)
         smoothed = self.smoothed_covariance(cov)
         _, eigvecs = np.linalg.eigh(smoothed)
-        noise = eigvecs[:, : smoothed.shape[0] - self.n_sources]
+        noise = eigvecs[:, : smoothed.shape[0] - k]
         proj = noise.conj().T @ self.manifold
         denom = np.sum(np.abs(proj) ** 2, axis=0)
         return 1.0 / np.maximum(denom, 1e-15)
 
-    def estimate(self, cov: np.ndarray) -> np.ndarray:
-        spec = self.spectrum(cov)
-        return select_music_peaks(spec, self.grid_deg, self.n_sources, parabolic=False)
+    def estimate(self, cov: np.ndarray, parabolic: bool = True, n_sources: int | None = None) -> np.ndarray:
+        k = self.n_sources if n_sources is None else int(n_sources)
+        spec = self.spectrum(cov, n_sources=k)
+        return select_music_peaks(spec, self.grid_deg, k, parabolic=parabolic)
 
 
 def select_music_peaks(
@@ -282,14 +339,87 @@ class ULAMusic:
         position = np.arange(n_sensors, dtype=float)[:, None]
         angle = np.deg2rad(self.grid)[None, :]
         self.manifold = np.exp(-1j * np.pi * position * np.sin(angle))
+        self._fbss_manifolds: dict[int, np.ndarray] = {}
 
-    def estimate(self, cov: np.ndarray) -> np.ndarray:
+    def estimate(self, cov: np.ndarray, n_sources: int | None = None) -> np.ndarray:
+        k = self.n_sources if n_sources is None else int(n_sources)
         cov = 0.5 * (cov + cov.conj().T)
         _, vectors = np.linalg.eigh(cov)
-        noise = vectors[:, : self.n_sensors - self.n_sources]
+        noise = vectors[:, : self.n_sensors - k]
         projected = noise.conj().T @ self.manifold
         spectrum = 1.0 / np.maximum(np.sum(np.abs(projected) ** 2, axis=0), 1e-15)
-        return select_music_peaks(spectrum, self.grid, self.n_sources, parabolic=True)
+        return select_music_peaks(spectrum, self.grid, k, parabolic=True)
+
+    def estimate_fbss(self, cov: np.ndarray, sub_len: int, n_sources: int | None = None) -> np.ndarray:
+        k = self.n_sources if n_sources is None else int(n_sources)
+        r_fb = fbss_covariance(cov, sub_len)
+        if sub_len not in self._fbss_manifolds:
+            pos = np.arange(sub_len, dtype=float)[:, None]
+            ang = np.deg2rad(self.grid)[None, :]
+            self._fbss_manifolds[sub_len] = np.exp(-1j * np.pi * pos * np.sin(ang))
+        man = self._fbss_manifolds[sub_len]
+        _, vectors = np.linalg.eigh(r_fb)
+        noise = vectors[:, : sub_len - k]
+        projected = noise.conj().T @ man
+        spectrum = 1.0 / np.maximum(np.sum(np.abs(projected) ** 2, axis=0), 1e-15)
+        return select_music_peaks(spectrum, self.grid, k, parabolic=True)
+
+
+def matched_doa_metrics(
+    estimates: np.ndarray,
+    truths: np.ndarray,
+    min_sep_deg: float,
+) -> dict[str, float]:
+    """Optimal 1-to-1 ordered matching metrics for source-count mismatch K_hat != K."""
+    est = np.sort(np.asarray(estimates, dtype=float))
+    tru = np.sort(np.asarray(truths, dtype=float))
+    k_est, k_tru = est.size, tru.size
+    small, large = (est, tru) if k_est <= k_tru else (tru, est)
+    m, n = small.size, large.size
+
+    inf = 1e30
+    dp = np.full((m + 1, n + 1), inf, dtype=float)
+    dp[0, :] = 0.0
+    take = np.zeros((m + 1, n + 1), dtype=bool)
+    for i in range(1, m + 1):
+        for j in range(i, n + 1):
+            skip_cost = dp[i, j - 1]
+            take_cost = dp[i - 1, j - 1] + (small[i - 1] - large[j - 1]) ** 2
+            if take_cost <= skip_cost:
+                dp[i, j] = take_cost
+                take[i, j] = True
+            else:
+                dp[i, j] = skip_cost
+
+    matched_large = set()
+    i, j = m, n
+    while i > 0 and j > 0:
+        if take[i, j]:
+            matched_large.add(j - 1)
+            i -= 1
+            j -= 1
+        else:
+            j -= 1
+
+    matched_rmse_deg = float(math.sqrt(dp[m, n] / max(m, 1)))
+    spurious_far = 0.0
+    extra_min_dist_deg = 0.0
+    if k_est > k_tru:
+        extra_dists = [
+            float(np.min(np.abs(est[idx] - tru)))
+            for idx in range(k_est)
+            if idx not in matched_large
+        ]
+        if extra_dists:
+            extra_min_dist_deg = float(max(extra_dists))
+            spurious_far = float(any(d > 0.5 * min_sep_deg for d in extra_dists))
+
+    return {
+        "matched_rmse_deg": matched_rmse_deg,
+        "n_missed": float(max(k_tru - k_est, 0)),
+        "spurious_far": spurious_far,
+        "extra_min_dist_deg": extra_min_dist_deg,
+    }
 
 
 def summarize(errors: list[float]) -> dict[str, float]:

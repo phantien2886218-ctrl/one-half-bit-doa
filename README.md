@@ -15,9 +15,9 @@ one_half_bit_closed_form/
 ├── verify_all.py              # Self-contained unit, CRB, solver, JSON & figure verifier
 ├── src/                       # Core zero-scipy library
 │   ├── quantizer.py           # 1/1.5/2-bit Price maps, blind calibration, CRB, Shrink-PSD, DC offset, TSP Alg. 1
-│   ├── arrays.py              # ULA/Nested/Coprime arrays, Gaussian/QPSK/16-QAM snapshots, ULA & Coarray MUSIC
-│   ├── crb.py                 # Quantized Stochastic & Conditional DOA-CRB (1/1.5/2-bit)
-│   ├── solvers.py             # Pure-NumPy Coarray IAA / SPICE solvers & causal tracking helpers
+│   ├── arrays.py              # ULA/Nested/Coprime arrays, Gaussian/QPSK/16-QAM/CES/coherent snapshots, FBSS & MUSIC
+│   ├── crb.py                 # Bussgang / Gaussian-surrogate Stochastic & Exact Multinomial Conditional DOA-CRB (1/1.5/2-bit)
+│   ├── solvers.py             # Pure-NumPy Coarray IAA/SPICE, Dykstra/ADMM-Toep/ADMM-SPA solvers & tracking helpers
 │   └── ieee_style.py          # IEEE double-column Matplotlib styling & .pdf/.eps/.png export
 ├── experiments/               # Self-contained 500-trial benchmark & figure scripts
 │   ├── exp01_ula_coarray_crb.py
@@ -28,9 +28,13 @@ one_half_bit_closed_form/
 │   ├── exp06_nonmusic_baselines.py
 │   ├── exp07_robustness_suite.py
 │   ├── exp08_causal_tracking.py
+│   ├── exp09_pareto_toeplitz.py
+│   ├── exp10_coherent_and_mismatch.py
+│   ├── exp11_heavy_tail_ces.py
+│   ├── exp12_bit_budget_and_ci.py
 │   └── generate_figures.py
-├── results/                   # Stored 500-trial JSON outputs (11 files)
-├── figures/                   # 9 IEEE double-column figure sets (.pdf, .eps, .png)
+├── results/                   # Stored 500-trial JSON outputs (15 files)
+├── figures/                   # 13 IEEE double-column figure sets (.pdf, .eps, .png)
 └── docs/
     ├── manuscript_draft.md    # Integrated IEEE & dissertation draft
     ├── experiments_summary.md # Consolidated 500-trial tables & benchmarks
@@ -52,7 +56,7 @@ Verify all mathematical derivations, CRBs, solvers, JSON results, vector figures
 python verify_all.py
 ```
 
-Regenerate all 9 IEEE vector figure sets (`.pdf`, `.eps`, `.png`) from `results/`:
+Regenerate all 13 IEEE vector figure sets (`.pdf`, `.eps`, `.png`) from `results/`:
 
 ```bash
 python experiments/generate_figures.py

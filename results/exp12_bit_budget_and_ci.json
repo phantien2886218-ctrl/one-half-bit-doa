@@ -1,0 +1,1808 @@
+{
+  "n_trials": 500,
+  "n_boot": 20000,
+  "kappa_1p5": 0.4,
+  "kappa_2bit": 0.7,
+  "bit_budget_sparse": [
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "bits_per_rail": 80,
+      "total_bits_B": 1600,
+      "snapshots": {
+        "1bit": 80,
+        "1.5bit_entropy": 50,
+        "1.5bit_bus2": 40,
+        "2bit": 40
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 3.3530136019394376,
+          "median_deg": 0.6355446443653104,
+          "failure_rate_gt5": 0.148,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 4.334304746811057,
+          "median_deg": 0.8697905472653927,
+          "failure_rate_gt5": 0.256,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 3.628455216162541,
+          "median_deg": 0.7017939092174654,
+          "failure_rate_gt5": 0.172,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 3.65482668412357,
+          "median_deg": 0.7039241672695885,
+          "failure_rate_gt5": 0.174,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 4.3420316805216395,
+          "median_deg": 1.6651574097950617,
+          "failure_rate_gt5": 0.282,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 4.595176303614741,
+          "median_deg": 1.5742528347977411,
+          "failure_rate_gt5": 0.3,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 3.818060010582757,
+          "median_deg": 0.7862005561102703,
+          "failure_rate_gt5": 0.208,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "bits_per_rail": 120,
+      "total_bits_B": 2400,
+      "snapshots": {
+        "1bit": 120,
+        "1.5bit_entropy": 76,
+        "1.5bit_bus2": 60,
+        "2bit": 60
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 1.7368760221240593,
+          "median_deg": 0.43435194314034326,
+          "failure_rate_gt5": 0.038,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 2.123412818804093,
+          "median_deg": 0.44255510179776547,
+          "failure_rate_gt5": 0.052,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 2.0419332076354157,
+          "median_deg": 0.4495580672825678,
+          "failure_rate_gt5": 0.058,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 2.0352758778137185,
+          "median_deg": 0.4474957691035557,
+          "failure_rate_gt5": 0.058,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 3.028424568224407,
+          "median_deg": 0.5629077887759403,
+          "failure_rate_gt5": 0.124,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 2.8487223307652454,
+          "median_deg": 0.48845938076542694,
+          "failure_rate_gt5": 0.1,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 2.392373049125127,
+          "median_deg": 0.4764524037346135,
+          "failure_rate_gt5": 0.072,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "bits_per_rail": 200,
+      "total_bits_B": 4000,
+      "snapshots": {
+        "1bit": 200,
+        "1.5bit_entropy": 126,
+        "1.5bit_bus2": 100,
+        "2bit": 100
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.4543992691197008,
+          "median_deg": 0.31956512379008284,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.5442916067318531,
+          "median_deg": 0.32321002767080653,
+          "failure_rate_gt5": 0.004,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.5234639771522069,
+          "median_deg": 0.3327832131421826,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.5225689084687813,
+          "median_deg": 0.33204974151394484,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 1.18131709259346,
+          "median_deg": 0.3873041580183665,
+          "failure_rate_gt5": 0.016,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.8438833309495796,
+          "median_deg": 0.34841778072412666,
+          "failure_rate_gt5": 0.01,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.6756167641877998,
+          "median_deg": 0.3478017215090722,
+          "failure_rate_gt5": 0.008,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "bits_per_rail": 320,
+      "total_bits_B": 6400,
+      "snapshots": {
+        "1bit": 320,
+        "1.5bit_entropy": 202,
+        "1.5bit_bus2": 160,
+        "2bit": 160
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.2838557903408974,
+          "median_deg": 0.2607280802295771,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.2853495586611703,
+          "median_deg": 0.26079180280476655,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.2769049212592063,
+          "median_deg": 0.2624811396314237,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.275946109618456,
+          "median_deg": 0.26160966886418546,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.31393977626638486,
+          "median_deg": 0.2954314615785685,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.47501438812443497,
+          "median_deg": 0.2710635864992516,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.47450515997205583,
+          "median_deg": 0.26992544938232654,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "bits_per_rail": 480,
+      "total_bits_B": 9600,
+      "snapshots": {
+        "1bit": 480,
+        "1.5bit_entropy": 303,
+        "1.5bit_bus2": 240,
+        "2bit": 240
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.21907934409444435,
+          "median_deg": 0.20590462838879334,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.22041023952366215,
+          "median_deg": 0.20853150843968343,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.22385823727650983,
+          "median_deg": 0.2143488519975062,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.22302654757422202,
+          "median_deg": 0.21437010160755537,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.25088705682567786,
+          "median_deg": 0.2381339541322604,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.23186304555512108,
+          "median_deg": 0.2203971037624538,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.23125498977956074,
+          "median_deg": 0.2197478737382842,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "bits_per_rail": 800,
+      "total_bits_B": 16000,
+      "snapshots": {
+        "1bit": 800,
+        "1.5bit_entropy": 505,
+        "1.5bit_bus2": 400,
+        "2bit": 400
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.17038433639301154,
+          "median_deg": 0.16148971194754103,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.17111494644676806,
+          "median_deg": 0.16353068533259624,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.17281133247449973,
+          "median_deg": 0.16721912372313627,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.17243827271149376,
+          "median_deg": 0.16642935609548865,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.1933559613000191,
+          "median_deg": 0.1846646279142347,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.17708084138689995,
+          "median_deg": 0.16924182274020855,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.17669980863278345,
+          "median_deg": 0.16882856955969883,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "bits_per_rail": 80,
+      "total_bits_B": 1600,
+      "snapshots": {
+        "1bit": 80,
+        "1.5bit_entropy": 50,
+        "1.5bit_bus2": 40,
+        "2bit": 40
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 2.742760165611052,
+          "median_deg": 0.5449735571583607,
+          "failure_rate_gt5": 0.104,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 3.7204944222705807,
+          "median_deg": 0.6113615431179709,
+          "failure_rate_gt5": 0.196,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 3.1054856602537337,
+          "median_deg": 0.590275392025765,
+          "failure_rate_gt5": 0.11,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 3.1770786343358846,
+          "median_deg": 0.5893466668845264,
+          "failure_rate_gt5": 0.122,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 4.023765688399366,
+          "median_deg": 0.8238505179969494,
+          "failure_rate_gt5": 0.208,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 4.248048873331382,
+          "median_deg": 0.8073493327173837,
+          "failure_rate_gt5": 0.268,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 3.2954437409757307,
+          "median_deg": 0.6198066515576346,
+          "failure_rate_gt5": 0.154,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "bits_per_rail": 120,
+      "total_bits_B": 2400,
+      "snapshots": {
+        "1bit": 120,
+        "1.5bit_entropy": 76,
+        "1.5bit_bus2": 60,
+        "2bit": 60
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 1.4100344232764674,
+          "median_deg": 0.40134212530074276,
+          "failure_rate_gt5": 0.028,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 1.7460395301495804,
+          "median_deg": 0.41176360121267835,
+          "failure_rate_gt5": 0.048,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 1.5242643016139137,
+          "median_deg": 0.40176105351131675,
+          "failure_rate_gt5": 0.028,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 1.6850659086144786,
+          "median_deg": 0.40229436601039253,
+          "failure_rate_gt5": 0.038,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 2.3201440740817096,
+          "median_deg": 0.4752006540220012,
+          "failure_rate_gt5": 0.06,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 2.472469135416066,
+          "median_deg": 0.44319630641711205,
+          "failure_rate_gt5": 0.098,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 1.770580132000786,
+          "median_deg": 0.42745105744410095,
+          "failure_rate_gt5": 0.048,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "bits_per_rail": 200,
+      "total_bits_B": 4000,
+      "snapshots": {
+        "1bit": 200,
+        "1.5bit_entropy": 126,
+        "1.5bit_bus2": 100,
+        "2bit": 100
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.5009939405390458,
+          "median_deg": 0.30434283563136044,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.645296802561615,
+          "median_deg": 0.30754258875623397,
+          "failure_rate_gt5": 0.004,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.32958159409175575,
+          "median_deg": 0.3136057493234419,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.32898632291900237,
+          "median_deg": 0.31219114899141853,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.6610069724536766,
+          "median_deg": 0.35067262351066353,
+          "failure_rate_gt5": 0.004,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.535360304116587,
+          "median_deg": 0.3190902413858314,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.4133894578802603,
+          "median_deg": 0.31687362553966364,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "bits_per_rail": 320,
+      "total_bits_B": 6400,
+      "snapshots": {
+        "1bit": 320,
+        "1.5bit_entropy": 202,
+        "1.5bit_bus2": 160,
+        "2bit": 160
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.2488114192220355,
+          "median_deg": 0.23556625778432255,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.250176624514934,
+          "median_deg": 0.2376779877027682,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.2591400703283928,
+          "median_deg": 0.246872442807631,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.258213586438494,
+          "median_deg": 0.24683945357259862,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.2899995453760422,
+          "median_deg": 0.27414945982268046,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.2638990911097286,
+          "median_deg": 0.2511663434754913,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.2631115435920324,
+          "median_deg": 0.2505300482388604,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "bits_per_rail": 480,
+      "total_bits_B": 9600,
+      "snapshots": {
+        "1bit": 480,
+        "1.5bit_entropy": 303,
+        "1.5bit_bus2": 240,
+        "2bit": 240
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.20116854063719306,
+          "median_deg": 0.1898724783368474,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.20213035933568013,
+          "median_deg": 0.19055539731011653,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.2078818441843092,
+          "median_deg": 0.19915743122382912,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.20704987686340184,
+          "median_deg": 0.19765703240727017,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.23557259315171244,
+          "median_deg": 0.22307972487799652,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.2184847181857226,
+          "median_deg": 0.20654135523892084,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.2177604991733928,
+          "median_deg": 0.2063562207289624,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "bits_per_rail": 800,
+      "total_bits_B": 16000,
+      "snapshots": {
+        "1bit": 800,
+        "1.5bit_entropy": 505,
+        "1.5bit_bus2": 400,
+        "2bit": 400
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.15727569858856932,
+          "median_deg": 0.14797176028513626,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.15790653583275033,
+          "median_deg": 0.15001525925346332,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.15919957999204354,
+          "median_deg": 0.1522650768418679,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.15886656216180997,
+          "median_deg": 0.153419634864446,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.1788484185996299,
+          "median_deg": 0.17475427383834707,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.16442483318979081,
+          "median_deg": 0.15852940354010417,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.16394928257385902,
+          "median_deg": 0.15765720845507436,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "bits_per_rail": 80,
+      "total_bits_B": 1600,
+      "snapshots": {
+        "1bit": 80,
+        "1.5bit_entropy": 50,
+        "1.5bit_bus2": 40,
+        "2bit": 40
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 3.17195282897164,
+          "median_deg": 0.9257650797458644,
+          "failure_rate_gt5": 0.126,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 3.7542094244336663,
+          "median_deg": 0.9837114313352421,
+          "failure_rate_gt5": 0.178,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 3.497396621094402,
+          "median_deg": 0.926824920215128,
+          "failure_rate_gt5": 0.148,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 3.61664342376553,
+          "median_deg": 0.9255379726659629,
+          "failure_rate_gt5": 0.152,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 4.236571880114732,
+          "median_deg": 1.0978588786203067,
+          "failure_rate_gt5": 0.224,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 4.097713966611672,
+          "median_deg": 1.0145427764765595,
+          "failure_rate_gt5": 0.2,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 3.6611985595604724,
+          "median_deg": 0.9534889055257514,
+          "failure_rate_gt5": 0.164,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "bits_per_rail": 120,
+      "total_bits_B": 2400,
+      "snapshots": {
+        "1bit": 120,
+        "1.5bit_entropy": 76,
+        "1.5bit_bus2": 60,
+        "2bit": 60
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 1.886531210907717,
+          "median_deg": 0.7274251113152926,
+          "failure_rate_gt5": 0.04,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 2.161480510337364,
+          "median_deg": 0.7365649893156846,
+          "failure_rate_gt5": 0.054,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 2.148914814906942,
+          "median_deg": 0.723770994351874,
+          "failure_rate_gt5": 0.058,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 2.1522505798103344,
+          "median_deg": 0.7208856533933645,
+          "failure_rate_gt5": 0.058,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 2.324834656109045,
+          "median_deg": 0.8143378050331547,
+          "failure_rate_gt5": 0.064,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 2.2196162020428183,
+          "median_deg": 0.7358800339587394,
+          "failure_rate_gt5": 0.046,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 1.8807579949100126,
+          "median_deg": 0.7314345618627944,
+          "failure_rate_gt5": 0.034,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "bits_per_rail": 200,
+      "total_bits_B": 4000,
+      "snapshots": {
+        "1bit": 200,
+        "1.5bit_entropy": 126,
+        "1.5bit_bus2": 100,
+        "2bit": 100
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.7649798022686768,
+          "median_deg": 0.5330259577553909,
+          "failure_rate_gt5": 0.004,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.7715375780487048,
+          "median_deg": 0.5368304442813503,
+          "failure_rate_gt5": 0.004,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.7075232313053834,
+          "median_deg": 0.538122077279921,
+          "failure_rate_gt5": 0.004,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.7076700184300223,
+          "median_deg": 0.5371799752943529,
+          "failure_rate_gt5": 0.004,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 1.3376658976403173,
+          "median_deg": 0.6207328842011723,
+          "failure_rate_gt5": 0.018,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.934976776700854,
+          "median_deg": 0.5587131158549974,
+          "failure_rate_gt5": 0.008,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.8896804531133773,
+          "median_deg": 0.5539371474176583,
+          "failure_rate_gt5": 0.008,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "bits_per_rail": 320,
+      "total_bits_B": 6400,
+      "snapshots": {
+        "1bit": 320,
+        "1.5bit_entropy": 202,
+        "1.5bit_bus2": 160,
+        "2bit": 160
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.4325985937486072,
+          "median_deg": 0.4077647671122545,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.4350654896383028,
+          "median_deg": 0.40985415271041437,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.4448287189351098,
+          "median_deg": 0.4235992022328676,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.4436453393501919,
+          "median_deg": 0.422346079888838,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.4975757185378583,
+          "median_deg": 0.4734080902152731,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.44492896132113624,
+          "median_deg": 0.42536867068145534,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.44357056181098686,
+          "median_deg": 0.4225514014094972,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "bits_per_rail": 480,
+      "total_bits_B": 9600,
+      "snapshots": {
+        "1bit": 480,
+        "1.5bit_entropy": 303,
+        "1.5bit_bus2": 240,
+        "2bit": 240
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.35581244260646555,
+          "median_deg": 0.3350020434205987,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.35832320896204506,
+          "median_deg": 0.3384192235149681,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.36166288658435425,
+          "median_deg": 0.3423123339114829,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.3608626778163765,
+          "median_deg": 0.3417069240555073,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.4104234599162508,
+          "median_deg": 0.3855967972665222,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.37493759956489653,
+          "median_deg": 0.35491682241144834,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.3738395826245602,
+          "median_deg": 0.3546038121775053,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "bits_per_rail": 800,
+      "total_bits_B": 16000,
+      "snapshots": {
+        "1bit": 800,
+        "1.5bit_entropy": 505,
+        "1.5bit_bus2": 400,
+        "2bit": 400
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.27780244862806647,
+          "median_deg": 0.2657107824985514,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.2787078097791925,
+          "median_deg": 0.2662195420427539,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.281690854894178,
+          "median_deg": 0.26437976006738984,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.2809896347746666,
+          "median_deg": 0.2651176910082249,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.31361402215980255,
+          "median_deg": 0.29930162663912696,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.2821161781435459,
+          "median_deg": 0.2646854991261473,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.2815113494457293,
+          "median_deg": 0.2636570374654583,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "bits_per_rail": 80,
+      "total_bits_B": 1600,
+      "snapshots": {
+        "1bit": 80,
+        "1.5bit_entropy": 50,
+        "1.5bit_bus2": 40,
+        "2bit": 40
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 3.0148389714355335,
+          "median_deg": 0.8493028531194227,
+          "failure_rate_gt5": 0.104,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 3.723499198211946,
+          "median_deg": 0.8957904623774502,
+          "failure_rate_gt5": 0.17,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 2.863648034290621,
+          "median_deg": 0.8558303753605314,
+          "failure_rate_gt5": 0.11,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 2.8738493361691027,
+          "median_deg": 0.8517452348584316,
+          "failure_rate_gt5": 0.108,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 3.7061512910760865,
+          "median_deg": 0.9832652401045956,
+          "failure_rate_gt5": 0.186,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 4.15058008664061,
+          "median_deg": 0.9469684051141547,
+          "failure_rate_gt5": 0.226,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 3.4149518735181914,
+          "median_deg": 0.8969855415612746,
+          "failure_rate_gt5": 0.15,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "bits_per_rail": 120,
+      "total_bits_B": 2400,
+      "snapshots": {
+        "1bit": 120,
+        "1.5bit_entropy": 76,
+        "1.5bit_bus2": 60,
+        "2bit": 60
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 1.5257762905418661,
+          "median_deg": 0.6436788154316611,
+          "failure_rate_gt5": 0.022,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 2.0056928091925514,
+          "median_deg": 0.6515736385033597,
+          "failure_rate_gt5": 0.048,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 1.3854990525771622,
+          "median_deg": 0.6600509627020079,
+          "failure_rate_gt5": 0.024,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 1.394309477228442,
+          "median_deg": 0.6561772965498642,
+          "failure_rate_gt5": 0.024,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 2.3917929673061735,
+          "median_deg": 0.7814870978993299,
+          "failure_rate_gt5": 0.068,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 2.177887723739508,
+          "median_deg": 0.6927723426154022,
+          "failure_rate_gt5": 0.048,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 1.8543704397081058,
+          "median_deg": 0.6810626920885909,
+          "failure_rate_gt5": 0.034,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "bits_per_rail": 200,
+      "total_bits_B": 4000,
+      "snapshots": {
+        "1bit": 200,
+        "1.5bit_entropy": 126,
+        "1.5bit_bus2": 100,
+        "2bit": 100
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.6567349922757609,
+          "median_deg": 0.4818404545030739,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.661490548291045,
+          "median_deg": 0.4879135802850816,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.8747700771426928,
+          "median_deg": 0.5034235056753211,
+          "failure_rate_gt5": 0.006,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.870317378821293,
+          "median_deg": 0.49985854929565243,
+          "failure_rate_gt5": 0.006,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.9573711567288766,
+          "median_deg": 0.5665713347607653,
+          "failure_rate_gt5": 0.006,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.5727211186605026,
+          "median_deg": 0.5067677241228826,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.7159179073940669,
+          "median_deg": 0.503157488778478,
+          "failure_rate_gt5": 0.002,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "bits_per_rail": 320,
+      "total_bits_B": 6400,
+      "snapshots": {
+        "1bit": 320,
+        "1.5bit_entropy": 202,
+        "1.5bit_bus2": 160,
+        "2bit": 160
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.41758433983359305,
+          "median_deg": 0.3961733623008243,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.41939625542617953,
+          "median_deg": 0.39888856725045313,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.41460878521772165,
+          "median_deg": 0.39085421537192433,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.41358344552000564,
+          "median_deg": 0.3871492963993278,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.4629313150434514,
+          "median_deg": 0.43574011869733786,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.42900898354132805,
+          "median_deg": 0.4014310995932494,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.42834026767615524,
+          "median_deg": 0.4018994663128041,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "bits_per_rail": 480,
+      "total_bits_B": 9600,
+      "snapshots": {
+        "1bit": 480,
+        "1.5bit_entropy": 303,
+        "1.5bit_bus2": 240,
+        "2bit": 240
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.3313434905435536,
+          "median_deg": 0.3168329802154805,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.3330037504905637,
+          "median_deg": 0.32116206240846334,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.33555829152882666,
+          "median_deg": 0.31343948493588825,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.334620155996624,
+          "median_deg": 0.3144428876379317,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.3794874470935985,
+          "median_deg": 0.35903029290574373,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.3444551409593538,
+          "median_deg": 0.32355127881745216,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.3435969959212895,
+          "median_deg": 0.32124206134958017,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "bits_per_rail": 800,
+      "total_bits_B": 16000,
+      "snapshots": {
+        "1bit": 800,
+        "1.5bit_entropy": 505,
+        "1.5bit_bus2": 400,
+        "2bit": 400
+      },
+      "methods": {
+        "direct_1bit": {
+          "rmse_deg": 0.2565224383955989,
+          "median_deg": 0.2465692285177175,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_1bit": {
+          "rmse_deg": 0.25767560298726044,
+          "median_deg": 0.24925455503272012,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_entropy": {
+          "rmse_deg": 0.26396278606388696,
+          "median_deg": 0.2509524358822374,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_1p5_entropy": {
+          "rmse_deg": 0.26338030851909394,
+          "median_deg": 0.24799289107214206,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_bus2": {
+          "rmse_deg": 0.2944485810615834,
+          "median_deg": 0.27851849332971645,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "recon_2bit": {
+          "rmse_deg": 0.2677375035038732,
+          "median_deg": 0.25145276604832767,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_2bit": {
+          "rmse_deg": 0.2670039961268636,
+          "median_deg": 0.2512690258635639,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    }
+  ],
+  "bit_budget_ula_tradeoff": [
+    {
+      "config": "1bit_M12_P100",
+      "n_sensors": 12,
+      "n_snapshots": 100,
+      "bits_per_rail_eff": 1.0,
+      "total_bits_B": 2400,
+      "summary": {
+        "rmse_deg": 0.3127630043411994,
+        "median_deg": 0.2843092773736714,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      }
+    },
+    {
+      "config": "1.5bit_ent_M10_P76",
+      "n_sensors": 10,
+      "n_snapshots": 76,
+      "bits_per_rail_eff": 1.584962500721156,
+      "total_bits_B": 2409,
+      "summary": {
+        "rmse_deg": 0.36629820218198844,
+        "median_deg": 0.3293261046614868,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      }
+    },
+    {
+      "config": "1.5bit_bus2_M10_P60",
+      "n_sensors": 10,
+      "n_snapshots": 60,
+      "bits_per_rail_eff": 2.0,
+      "total_bits_B": 2400,
+      "summary": {
+        "rmse_deg": 0.41807857334589055,
+        "median_deg": 0.37663827552649787,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      }
+    },
+    {
+      "config": "2bit_M10_P60",
+      "n_sensors": 10,
+      "n_snapshots": 60,
+      "bits_per_rail_eff": 2.0,
+      "total_bits_B": 2400,
+      "summary": {
+        "rmse_deg": 0.36005323593584077,
+        "median_deg": 0.32258669467243406,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      }
+    }
+  ],
+  "paired_bootstrap_cis": [
+    {
+      "comparison": "TSP Fig.9 Mismatch (sigma_eps=0.30, ULA, 0 dB, P=200)",
+      "method_a": "Blind Asym. Corr 1.5-bit",
+      "method_b": "TSP Recon Scaled 1.5-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 0.3029858872095924,
+        "median_deg": 0.2689276731376306,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 0.6229782513014085,
+        "median_deg": 0.48520303593423697,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -0.3199923640918161,
+        "ci95_low": -0.3724794902176645,
+        "ci95_high": -0.27800358107345075,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -0.29630145374637706,
+        "ci95_low": -0.363953738278658,
+        "ci95_high": -0.2457998489956836,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -0.21627536279660636,
+        "ci95_low": -0.25726357095435826,
+        "ci95_high": -0.19029124623107993,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Nested Short-Snap (0 dB, P=25): Shrink-PSD vs Raw Recon",
+      "method_a": "Pre-Shrink+PSD 1.5-bit",
+      "method_b": "Raw Recon 1.5-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 6.0388501100379175,
+        "median_deg": 5.043755809717368,
+        "failure_rate_gt5": 0.504,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 7.186926632660036,
+        "median_deg": 6.7336027869972845,
+        "failure_rate_gt5": 0.67,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -1.1480765226221186,
+        "ci95_low": -1.4638601531048674,
+        "ci95_high": -0.8392923254365198,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -15.18420377173316,
+        "ci95_low": -19.39344682231836,
+        "ci95_high": -11.113766598413502,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -1.6898469772799167,
+        "ci95_low": -2.2334922600698017,
+        "ci95_high": -1.091244034633681,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Nested Short-Snap (0 dB, P=25): Shrink-PSD vs Direct 1.5b",
+      "method_a": "Pre-Shrink+PSD 1.5-bit",
+      "method_b": "Direct 1.5-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 5.982582201640712,
+        "median_deg": 4.926703773288386,
+        "failure_rate_gt5": 0.494,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 6.56307070923373,
+        "median_deg": 5.699540814558567,
+        "failure_rate_gt5": 0.564,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -0.5804885075930182,
+        "ci95_low": -0.8153377100586631,
+        "ci95_high": -0.36919866348917263,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -7.282607335013502,
+        "ci95_low": -10.343651975648056,
+        "ci95_high": -4.57195675883757,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -0.772837041270181,
+        "ci95_low": -1.0775153479145434,
+        "ci95_high": -0.1972070231369974,
+        "prob_a_better": 0.99995,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Nested Short-Snap (0 dB, P=40): Shrink-PSD vs Raw Recon",
+      "method_a": "Pre-Shrink+PSD 1.5-bit",
+      "method_b": "Raw Recon 1.5-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 4.396026726381751,
+        "median_deg": 1.4513745868510575,
+        "failure_rate_gt5": 0.264,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 5.565374861903428,
+        "median_deg": 4.085746544169568,
+        "failure_rate_gt5": 0.424,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -1.1693481355216768,
+        "ci95_low": -1.4414974782769632,
+        "ci95_high": -0.9053362320386302,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -11.64834637444395,
+        "ci95_low": -14.435087710550965,
+        "ci95_high": -8.97192312845774,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -2.634371957318511,
+        "ci95_low": -3.268674192493366,
+        "ci95_high": -2.126096719095818,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Coprime Short-Snap (10 dB, P=25): Shrink-PSD vs Raw Recon",
+      "method_a": "Pre-Shrink+PSD 1.5-bit",
+      "method_b": "Raw Recon 1.5-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 5.425079037031995,
+        "median_deg": 1.719352255455716,
+        "failure_rate_gt5": 0.374,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 6.874292829272782,
+        "median_deg": 5.318512929848474,
+        "failure_rate_gt5": 0.52,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -1.449213792240787,
+        "ci95_low": -1.8766006114421137,
+        "ci95_high": -1.031032522549126,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -17.824419344547188,
+        "ci95_low": -23.353466129358154,
+        "ci95_high": -12.604794291955292,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -3.599160674392758,
+        "ci95_low": -4.136313563728914,
+        "ci95_high": -2.7648086444385767,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Nested Steady (10 dB, P=200): Shrink-PSD 1.5b vs Recon 1-bit",
+      "method_a": "Pre-Shrink+PSD 1.5-bit",
+      "method_b": "Recon 1-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 0.25400583013085093,
+        "median_deg": 0.2385678354248219,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 0.3212673959862911,
+        "median_deg": 0.3040667253487153,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -0.06726156585544019,
+        "ci95_low": -0.0743182599208904,
+        "ci95_high": -0.06039522318627283,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -0.038693777983349706,
+        "ci95_low": -0.04303811464484855,
+        "ci95_high": -0.03449075660141119,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -0.06549888992389341,
+        "ci95_low": -0.07401774536733878,
+        "ci95_high": -0.05678036276959002,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Coprime Steady (10 dB, P=200): Shrink-PSD 1.5b vs Recon 1-bit",
+      "method_a": "Pre-Shrink+PSD 1.5-bit",
+      "method_b": "Recon 1-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 0.40401584560566145,
+        "median_deg": 0.3801161377085395,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 0.6382203780776438,
+        "median_deg": 0.49219836496269054,
+        "failure_rate_gt5": 0.002,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -0.2342045324719823,
+        "ci95_low": -0.42164288252792764,
+        "ci95_high": -0.11152325417507875,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -0.2440964474931128,
+        "ci95_low": -0.5163711225829068,
+        "ci95_high": -0.10306433822095762,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -0.11208222725415101,
+        "ci95_low": -0.1259120538404021,
+        "ci95_high": -0.09646375813543209,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Coherent ULA+FBSS (rho=1.0, K=3, 10 dB, P=1000): Per-Sensor Blind vs Global Blind",
+      "method_a": "Per-Sensor Blind Scaled 1.5-bit",
+      "method_b": "Global Blind (Che26 Eq.15) 1.5-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 0.07616406662456483,
+        "median_deg": 0.06736940612188874,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 0.08091922935347548,
+        "median_deg": 0.0751362552299443,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -0.004755162728910647,
+        "ci95_low": -0.0075970959127489865,
+        "ci95_high": -0.001862303650924635,
+        "prob_a_better": 0.99965,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -0.000746956634369216,
+        "ci95_low": -0.0011910412977980843,
+        "ci95_high": -0.00029386437948090576,
+        "prob_a_better": 0.99965,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -0.007766849108055557,
+        "ci95_low": -0.012630318991808727,
+        "ci95_high": -0.003163565371704688,
+        "prob_a_better": 0.9996,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Coherent ULA+FBSS (rho=1.0, K=3, 10 dB, P=1000): Per-Sensor Blind vs 1-bit FBSS",
+      "method_a": "Per-Sensor Blind Scaled 1.5-bit",
+      "method_b": "1-bit Arcsine FBSS",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 0.07616406662456483,
+        "median_deg": 0.06736940612188874,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 0.14179365743627095,
+        "median_deg": 0.13544506154247338,
+        "failure_rate_gt5": 0.0,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -0.06562959081170612,
+        "ci95_low": -0.07052455300807202,
+        "ci95_high": -0.06074625799216045,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -0.014304476244363405,
+        "ci95_low": -0.01552059465879013,
+        "ci95_high": -0.013118298522361883,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -0.06807565542058464,
+        "ci95_low": -0.07472773344610133,
+        "ci95_high": -0.061942209827506776,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    },
+    {
+      "comparison": "Nested Correlated (rho=0.99, K=5, 10 dB, P=200): Per-Sensor Blind vs Global Blind",
+      "method_a": "Per-Sensor Blind Scaled 1.5-bit",
+      "method_b": "Global Blind (Che26 Eq.15) 1.5-bit",
+      "n_trials": 500,
+      "n_boot": 20000,
+      "mean_summary_a": {
+        "rmse_deg": 7.9264904308743365,
+        "median_deg": 2.364565646892175,
+        "failure_rate_gt5": 0.31,
+        "n_trials": 500
+      },
+      "mean_summary_b": {
+        "rmse_deg": 10.065389010947174,
+        "median_deg": 8.727229076108049,
+        "failure_rate_gt5": 0.954,
+        "n_trials": 500
+      },
+      "rmse_diff_a_minus_b": {
+        "point_diff": -2.138898580072837,
+        "ci95_low": -2.769440686906936,
+        "ci95_high": -1.524448250362401,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "mse_diff_a_minus_b": {
+        "point_diff": -38.4828053909537,
+        "ci95_low": -49.5961827059046,
+        "ci95_high": -27.535889790496956,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      },
+      "median_diff_a_minus_b": {
+        "point_diff": -6.362663429215874,
+        "ci95_low": -6.369006438259421,
+        "ci95_high": -6.3554286311517645,
+        "prob_a_better": 1.0,
+        "significant_95": true
+      }
+    }
+  ]
+}

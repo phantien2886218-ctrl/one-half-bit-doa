@@ -4,11 +4,12 @@ Provides:
 1. ``stochastic_doa_crb_unquantized``: Exact Slepian-Bangs FIM for circular
    complex Gaussian signals on arbitrary sensor arrays (both ULA K < M and
    underdetermined sparse coarrays K >= M).
-2. ``stochastic_doa_crb_quantized``: Bussgang / exact quantized-covariance
-   Slepian-Bangs FIM for 1-bit, 1.5-bit, and 2-bit quantizers (works for both
-   ULA and underdetermined coarrays, with exact Price derivatives).
+2. ``stochastic_doa_crb_quantized`` (alias ``bussgang_stochastic_doa_crb_quantized``):
+   Bussgang / Gaussian-surrogate Stochastic Q-CRB applying the Slepian-Bangs
+   FIM to the exact second-order quantized covariance R_y(eta) (valid for both
+   ULA and underdetermined sparse coarrays K >= M).
 3. ``exact_conditional_doa_crb_quantized``: Exact multinomial log-likelihood
-   conditional DOA-CRB for deterministic waveforms on ULA (M > K).
+   conditional DOA-CRB given deterministic waveforms on ULA (M > K).
 """
 
 from __future__ import annotations
@@ -137,7 +138,7 @@ def stochastic_doa_crb_quantized(
     known_noise: bool = True,
     fixed_voltage: bool = False,
 ) -> dict:
-    """Stochastic quantized-covariance DOA-CRB (1bit, 1.5bit, 2bit)."""
+    """Bussgang / Gaussian-surrogate stochastic Q-CRB on R_y(eta) (1bit, 1.5bit, 2bit)."""
     mode_norm = mode.lower().replace("-", "").replace("_", "")
     if mode_norm not in ("1bit", "1.5bit", "2bit"):
         raise ValueError(f"Unsupported mode: {mode}")
@@ -241,12 +242,16 @@ def stochastic_doa_crb_quantized(
     var_rad2 = np.maximum(np.real(np.diag(cov_theta)), 0.0)
     crb_deg = np.rad2deg(np.sqrt(var_rad2))
     return {
+        "crb_type": "bussgang_gaussian_surrogate_stochastic",
         "fim": fim,
         "crb_theta_rad2": var_rad2,
         "crb_theta_deg": crb_deg,
         "rmse_deg": float(np.sqrt(np.mean(crb_deg**2))),
         "bussgang_efficiency": float(bussgang_eff),
     }
+
+
+bussgang_stochastic_doa_crb_quantized = stochastic_doa_crb_quantized
 
 
 def _component_fisher_info(
@@ -370,6 +375,7 @@ def exact_conditional_doa_crb_quantized(
     var_rad2 = np.maximum(np.diag(cov_theta), 0.0)
     crb_deg = np.rad2deg(np.sqrt(var_rad2))
     return {
+        "crb_type": "exact_multinomial_conditional",
         "fim_theta": fim_theta,
         "crb_theta_rad2": var_rad2,
         "crb_theta_deg": crb_deg,

@@ -1,0 +1,832 @@
+{
+  "n_trials": 500,
+  "n_timing": 100,
+  "kappa": 0.4,
+  "n_sources": 12,
+  "accuracy_rows": [
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "n_snapshots": 25,
+      "virtual_aperture_md": 30,
+      "coarray_sub_len": 30,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 6.256807354455368,
+          "median_deg": 5.54716904314669,
+          "failure_rate_gt5": 0.532,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 7.242589095913483,
+          "median_deg": 6.261929565269665,
+          "failure_rate_gt5": 0.648,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 5.790085240698169,
+          "median_deg": 4.826705261716594,
+          "failure_rate_gt5": 0.484,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 5.809376618161639,
+          "median_deg": 4.845049383085957,
+          "failure_rate_gt5": 0.488,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 5.583531017678978,
+          "median_deg": 4.621142870622929,
+          "failure_rate_gt5": 0.456,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 5.783920429875621,
+          "median_deg": 4.672569677252533,
+          "failure_rate_gt5": 0.47,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 5.739131738455588,
+          "median_deg": 4.558361354322635,
+          "failure_rate_gt5": 0.448,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "n_snapshots": 40,
+      "virtual_aperture_md": 30,
+      "coarray_sub_len": 30,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 4.600376646965856,
+          "median_deg": 1.8014253184649007,
+          "failure_rate_gt5": 0.312,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 5.53061757416006,
+          "median_deg": 4.242406440992397,
+          "failure_rate_gt5": 0.438,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 4.459041616365417,
+          "median_deg": 1.6286890843023292,
+          "failure_rate_gt5": 0.29,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 4.453214458896066,
+          "median_deg": 1.6401266595520538,
+          "failure_rate_gt5": 0.29,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 4.269174079964995,
+          "median_deg": 1.2923995772133803,
+          "failure_rate_gt5": 0.254,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 4.332928347671999,
+          "median_deg": 1.5127676751811405,
+          "failure_rate_gt5": 0.27,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 4.223875985552022,
+          "median_deg": 0.9798730467493255,
+          "failure_rate_gt5": 0.246,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "n_snapshots": 60,
+      "virtual_aperture_md": 30,
+      "coarray_sub_len": 30,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 3.010148238316017,
+          "median_deg": 0.5463523242914434,
+          "failure_rate_gt5": 0.122,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 3.6353972972861888,
+          "median_deg": 0.5720416486962694,
+          "failure_rate_gt5": 0.176,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 2.949205289675846,
+          "median_deg": 0.545217159123381,
+          "failure_rate_gt5": 0.118,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 2.9791815753220003,
+          "median_deg": 0.5458520611049351,
+          "failure_rate_gt5": 0.12,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 2.577045216105687,
+          "median_deg": 0.5058724442617192,
+          "failure_rate_gt5": 0.094,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 2.79007172108661,
+          "median_deg": 0.5277780962991494,
+          "failure_rate_gt5": 0.108,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 2.1559810479020065,
+          "median_deg": 0.46654968882339176,
+          "failure_rate_gt5": 0.068,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 0.0,
+      "n_snapshots": 200,
+      "virtual_aperture_md": 30,
+      "coarray_sub_len": 30,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 0.2743214249112006,
+          "median_deg": 0.2580500854772646,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 0.2757904097228667,
+          "median_deg": 0.2586634508782513,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 0.2753106424297128,
+          "median_deg": 0.2584510350458795,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 0.274082365180311,
+          "median_deg": 0.2571618661774552,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 0.2645679500591374,
+          "median_deg": 0.24981228635516461,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 0.26148919150869426,
+          "median_deg": 0.24626789056297588,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 0.23442850771139048,
+          "median_deg": 0.22355784894969308,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "n_snapshots": 25,
+      "virtual_aperture_md": 30,
+      "coarray_sub_len": 30,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 6.1549485189182995,
+          "median_deg": 5.262122537653524,
+          "failure_rate_gt5": 0.528,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 7.310486181983869,
+          "median_deg": 6.600984655600696,
+          "failure_rate_gt5": 0.682,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 5.522889606347066,
+          "median_deg": 4.197073867791504,
+          "failure_rate_gt5": 0.442,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 5.558410405209198,
+          "median_deg": 4.2322168614909526,
+          "failure_rate_gt5": 0.448,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 5.374215799046624,
+          "median_deg": 3.746336693267522,
+          "failure_rate_gt5": 0.398,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 5.432994045252585,
+          "median_deg": 3.992981578767011,
+          "failure_rate_gt5": 0.432,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 5.491012219810072,
+          "median_deg": 4.031160663605049,
+          "failure_rate_gt5": 0.44,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "n_snapshots": 40,
+      "virtual_aperture_md": 30,
+      "coarray_sub_len": 30,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 3.8318450579997654,
+          "median_deg": 0.828972652201468,
+          "failure_rate_gt5": 0.216,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 5.213539220929632,
+          "median_deg": 3.5014927464172065,
+          "failure_rate_gt5": 0.398,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 3.6166683225130267,
+          "median_deg": 0.7788800483117101,
+          "failure_rate_gt5": 0.192,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 3.690188038048597,
+          "median_deg": 0.7945888418502434,
+          "failure_rate_gt5": 0.204,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 3.453472958803922,
+          "median_deg": 0.6732490885536625,
+          "failure_rate_gt5": 0.164,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 3.581552401726726,
+          "median_deg": 0.7398600390200414,
+          "failure_rate_gt5": 0.19,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 3.3624624394579206,
+          "median_deg": 0.6259192812267012,
+          "failure_rate_gt5": 0.174,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "nested",
+      "snr_db": 10.0,
+      "n_snapshots": 200,
+      "virtual_aperture_md": 30,
+      "coarray_sub_len": 30,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 0.2532266588400968,
+          "median_deg": 0.24318179785594557,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 0.3367332374277455,
+          "median_deg": 0.24652036957272494,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 0.2543533907342021,
+          "median_deg": 0.24570176627953053,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 0.25237494576130165,
+          "median_deg": 0.24229471340053424,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 0.24088487264334915,
+          "median_deg": 0.23251171164146933,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 0.23598646813880114,
+          "median_deg": 0.22897544196149575,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 0.20416280476392862,
+          "median_deg": 0.19444286954526896,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "n_snapshots": 25,
+      "virtual_aperture_md": 26,
+      "coarray_sub_len": 18,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 5.909486167140777,
+          "median_deg": 3.3599816000415577,
+          "failure_rate_gt5": 0.44,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 6.807295208384943,
+          "median_deg": 5.631932657438268,
+          "failure_rate_gt5": 0.55,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 5.9008647472035465,
+          "median_deg": 3.316513519232039,
+          "failure_rate_gt5": 0.446,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 5.900801956874489,
+          "median_deg": 3.3145298690677816,
+          "failure_rate_gt5": 0.446,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 6.009041208912489,
+          "median_deg": 4.719817699285549,
+          "failure_rate_gt5": 0.482,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 6.6974053504626365,
+          "median_deg": 5.577066964185369,
+          "failure_rate_gt5": 0.54,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 6.856075228406493,
+          "median_deg": 5.885072815711666,
+          "failure_rate_gt5": 0.56,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "n_snapshots": 40,
+      "virtual_aperture_md": 26,
+      "coarray_sub_len": 18,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 4.557982287572798,
+          "median_deg": 1.2007494549715907,
+          "failure_rate_gt5": 0.266,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 5.133509593754806,
+          "median_deg": 1.3267209744938648,
+          "failure_rate_gt5": 0.314,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 4.506422364895873,
+          "median_deg": 1.1978407027698834,
+          "failure_rate_gt5": 0.262,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 4.506574339053855,
+          "median_deg": 1.197840702769877,
+          "failure_rate_gt5": 0.262,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 4.068970272771275,
+          "median_deg": 1.0447784039697732,
+          "failure_rate_gt5": 0.246,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 5.23007540333445,
+          "median_deg": 1.1729103517877741,
+          "failure_rate_gt5": 0.326,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 5.2127332805109186,
+          "median_deg": 1.1029438063396813,
+          "failure_rate_gt5": 0.31,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "n_snapshots": 60,
+      "virtual_aperture_md": 26,
+      "coarray_sub_len": 18,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 3.010442553190061,
+          "median_deg": 0.8282910405572107,
+          "failure_rate_gt5": 0.104,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 3.2278703898652905,
+          "median_deg": 0.8476961399344687,
+          "failure_rate_gt5": 0.122,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 2.96862729908883,
+          "median_deg": 0.8284547631645749,
+          "failure_rate_gt5": 0.104,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 2.9317330465087674,
+          "median_deg": 0.8283484688325449,
+          "failure_rate_gt5": 0.102,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 2.79094329426351,
+          "median_deg": 0.6934456658528411,
+          "failure_rate_gt5": 0.11,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 3.2899356685403784,
+          "median_deg": 0.7840538410947897,
+          "failure_rate_gt5": 0.134,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 3.8232760677639375,
+          "median_deg": 0.752471854527377,
+          "failure_rate_gt5": 0.148,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 0.0,
+      "n_snapshots": 200,
+      "virtual_aperture_md": 26,
+      "coarray_sub_len": 18,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 0.45683477706743353,
+          "median_deg": 0.42729850012839593,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 0.4584955404295519,
+          "median_deg": 0.4309308033893239,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 0.45793003335165083,
+          "median_deg": 0.42965323544773476,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 0.45726645208293465,
+          "median_deg": 0.42965323544773526,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 0.42432869600490497,
+          "median_deg": 0.40315207232491135,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 0.40716149444177313,
+          "median_deg": 0.3909936548231904,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 0.385203216177979,
+          "median_deg": 0.3608401090717699,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "n_snapshots": 25,
+      "virtual_aperture_md": 26,
+      "coarray_sub_len": 18,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 5.691488696788985,
+          "median_deg": 2.3833263993326748,
+          "failure_rate_gt5": 0.418,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 7.01744722126611,
+          "median_deg": 5.655794526234779,
+          "failure_rate_gt5": 0.54,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 5.454021485779163,
+          "median_deg": 1.89642976774077,
+          "failure_rate_gt5": 0.39,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 5.4508497525166195,
+          "median_deg": 1.896429767740765,
+          "failure_rate_gt5": 0.39,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 5.416611134590702,
+          "median_deg": 3.3744118940759753,
+          "failure_rate_gt5": 0.4,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 6.309298996570033,
+          "median_deg": 4.507223322902594,
+          "failure_rate_gt5": 0.468,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 6.17846066997309,
+          "median_deg": 3.821867713157316,
+          "failure_rate_gt5": 0.456,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "n_snapshots": 40,
+      "virtual_aperture_md": 26,
+      "coarray_sub_len": 18,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 3.9757619367852657,
+          "median_deg": 1.0044289650542622,
+          "failure_rate_gt5": 0.204,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 4.547763374576575,
+          "median_deg": 1.138634789477659,
+          "failure_rate_gt5": 0.266,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 3.9244525752916313,
+          "median_deg": 0.9994732294842716,
+          "failure_rate_gt5": 0.2,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 3.8898435184682056,
+          "median_deg": 0.999473229484272,
+          "failure_rate_gt5": 0.198,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 3.7316566869716294,
+          "median_deg": 0.8490089997161128,
+          "failure_rate_gt5": 0.194,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 4.482671622305658,
+          "median_deg": 1.007475803475775,
+          "failure_rate_gt5": 0.24,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 4.729215594989816,
+          "median_deg": 0.944240720097218,
+          "failure_rate_gt5": 0.252,
+          "n_trials": 500
+        }
+      }
+    },
+    {
+      "array": "coprime",
+      "snr_db": 10.0,
+      "n_snapshots": 200,
+      "virtual_aperture_md": 26,
+      "coarray_sub_len": 18,
+      "methods": {
+        "direct_1p5_music": {
+          "rmse_deg": 0.4132818797318937,
+          "median_deg": 0.39423409656608466,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "raw_recon_1p5_music": {
+          "rmse_deg": 0.4204406122542442,
+          "median_deg": 0.3961226076955865,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_psd_1p5_music": {
+          "rmse_deg": 0.4146195558617799,
+          "median_deg": 0.3956564804784189,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_dykstra_toep_music": {
+          "rmse_deg": 0.4127318111192201,
+          "median_deg": 0.39270433666746485,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "direct_admm_toep_music": {
+          "rmse_deg": 0.3688486879987565,
+          "median_deg": 0.3489391189328022,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_toep_music": {
+          "rmse_deg": 0.35225532252056496,
+          "median_deg": 0.3315410069577992,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        },
+        "shrink_admm_spa_music": {
+          "rmse_deg": 0.3140287499406019,
+          "median_deg": 0.29434665340202704,
+          "failure_rate_gt5": 0.0,
+          "n_trials": 500
+        }
+      }
+    }
+  ],
+  "runtime_rows": [
+    {
+      "array": "nested",
+      "n_snapshots": 40,
+      "n_trials": 100,
+      "avg_time_ms": {
+        "direct_1p5_music": 1.2041789999966568,
+        "raw_recon_1p5_music": 1.4445569999952568,
+        "shrink_psd_1p5_music": 1.61450399999012,
+        "shrink_dykstra_toep_music": 7.784264999991137,
+        "direct_admm_toep_music": 20.40213700000095,
+        "shrink_admm_toep_music": 10.232663000006141,
+        "shrink_admm_spa_music": 28.56263100000433
+      }
+    },
+    {
+      "array": "nested",
+      "n_snapshots": 200,
+      "n_trials": 100,
+      "avg_time_ms": {
+        "direct_1p5_music": 1.446101000001363,
+        "raw_recon_1p5_music": 1.5673549999883107,
+        "shrink_psd_1p5_music": 1.7749610000100802,
+        "shrink_dykstra_toep_music": 8.292467999999644,
+        "direct_admm_toep_music": 14.311276999997062,
+        "shrink_admm_toep_music": 20.028619000004255,
+        "shrink_admm_spa_music": 33.40721599999597
+      }
+    },
+    {
+      "array": "coprime",
+      "n_snapshots": 40,
+      "n_trials": 100,
+      "avg_time_ms": {
+        "direct_1p5_music": 0.2876730000025418,
+        "raw_recon_1p5_music": 0.3904069999953208,
+        "shrink_psd_1p5_music": 0.4915660000006028,
+        "shrink_dykstra_toep_music": 2.7248689999942144,
+        "direct_admm_toep_music": 16.634233000004315,
+        "shrink_admm_toep_music": 7.884656000005634,
+        "shrink_admm_spa_music": 23.62715900000694
+      }
+    },
+    {
+      "array": "coprime",
+      "n_snapshots": 200,
+      "n_trials": 100,
+      "avg_time_ms": {
+        "direct_1p5_music": 0.29980199999045,
+        "raw_recon_1p5_music": 0.39531200000055833,
+        "shrink_psd_1p5_music": 0.497298000009323,
+        "shrink_dykstra_toep_music": 2.7449179999894113,
+        "direct_admm_toep_music": 15.77799500000765,
+        "shrink_admm_toep_music": 17.116041999997833,
+        "shrink_admm_spa_music": 27.052985999998782
+      }
+    }
+  ],
+  "literature_sdp_reference_s": {
+    "notes": "Reported wall-clock times (seconds) for CVX/SDPT3 & pseudo-likelihood EM solvers in cited literature.",
+    "Pen26_1p5B_SCE": {
+      "range_s": [
+        4.0,
+        18.0
+      ],
+      "setup": "M=6..12 SLA, M_D<=42, P=100, MATLAB CVX/SDPT3"
+    },
+    "Che26_1p5B_SCE": {
+      "range_s": [
+        0.6,
+        0.8
+      ],
+      "setup": "M_D=12, MATLAB CVX/SDPT3 (equivalent to SPA on R_y)"
+    },
+    "Che26_1p5B_ANM": {
+      "range_s": [
+        1.04,
+        4.66
+      ],
+      "setup": "M_D=12..30, P=24..96, MATLAB CVX/SDPT3"
+    },
+    "Che26_1p5B_ANM_D": {
+      "range_s": [
+        1.5,
+        10.71
+      ],
+      "setup": "M_D=12..30, P=24..96, MATLAB CVX/SDPT3"
+    },
+    "Liu26b_SPA": {
+      "range_s": [
+        0.77,
+        1.25
+      ],
+      "setup": "Cross-dipole L=6..12, P=100, MATLAB CVX/SeDuMi"
+    },
+    "Liu26b_PC_SBI_500": {
+      "range_s": [
+        0.76,
+        13.9
+      ],
+      "setup": "Cross-dipole L=6..12, I_max=500, MATLAB"
+    },
+    "Liu26b_PC_SBI_5000": {
+      "range_s": [
+        2.82,
+        28.9
+      ],
+      "setup": "Cross-dipole L=6..12, I_max=5000, MATLAB"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Generate all 9 IEEE double-column vector figures (.pdf, .eps, .png).
+"""Generate all 13 IEEE double-column vector figures (.pdf, .eps, .png).
 
 Reads verified 500-trial JSON artifacts from results/ and exports publication
 figures to figures/.
@@ -49,10 +49,10 @@ def fig1_ula_coarray_crb() -> None:
         ("recon_2bit", "2-bit MUSIC", PALETTE["2bit"], "-", "^"),
     )
     crb_specs = (
-        ("unquantized", "Unq. CRB", PALETTE["unq"]),
-        ("1bit", "1-bit CRB", PALETTE["1bit"]),
-        ("1.5bit", "1.5-bit CRB", PALETTE["1p5_proposed"]),
-        ("2bit", "2-bit CRB", PALETTE["2bit"]),
+        ("unquantized", "Unq. S-CRB", PALETTE["unq"]),
+        ("1bit", "1-bit Bussgang Q-CRB", PALETTE["1bit"]),
+        ("1.5bit", "1.5-bit Bussgang Q-CRB", PALETTE["1p5_proposed"]),
+        ("2bit", "2-bit Bussgang Q-CRB", PALETTE["2bit"]),
     )
     ax = axes[0]
     for k, lbl, c, ls, mk in emp_specs:
@@ -446,8 +446,8 @@ def fig9_tracking_and_runtime() -> None:
         ("Table Recon 2b", fast_map["Table Recon 2-bit MUSIC (Ours)"], PALETTE["2bit"]),
         ("Shrink-PSD 1.5b", fast_map["Shrink-PSD 1.5-bit MUSIC (Ours)"], PALETTE["alt"]),
         ("Blind Asym 1.5b", fast_map["Blind Asym. Recon 1.5-bit MUSIC (Ours)"], PALETTE["1p5_recon"]),
-        ("TSP Alg1 (Pre)", tsp["avg_time_precomputed_s"] * 1000.0, PALETTE["1bit"]),
-        ("TSP Alg1 (Fly)", tsp["avg_time_on_the_fly_s"] * 1000.0, PALETTE["unq"]),
+        ("TSP Alg1 Vec (Pre)", tsp["avg_time_precomputed_s"] * 1000.0, PALETTE["1bit"]),
+        ("TSP Alg1 Vec (Fly)", tsp["avg_time_on_the_fly_s"] * 1000.0, PALETTE["unq"]),
     ]
     labels = [b[0] for b in bar_specs]
     vals_ms = [b[1] for b in bar_specs]
@@ -457,7 +457,7 @@ def fig9_tracking_and_runtime() -> None:
     ax.set_xscale("log")
     ax.set_yticks(y, labels)
     ax.invert_yaxis()
-    ax.set_xlim(0.08, 14.0)
+    ax.set_xlim(0.08, 6.8)
     for bar, val in zip(bars, vals_ms):
         ax.text(val * 1.12, bar.get_y() + bar.get_height() / 2.0, f"{val:.2f} ms", va="center", fontsize=6.5)
     ax.set_title("(b) CPU Runtime vs TSP Table I")
@@ -466,6 +466,291 @@ def fig9_tracking_and_runtime() -> None:
 
     fig.tight_layout()
     save_ieee_figure(fig, OUT_DIR, "fig9_tracking_and_runtime")
+
+
+def fig10_pareto_toeplitz() -> None:
+    d = _load("exp09_pareto_toeplitz.json")
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE_COL[0], 2.7))
+
+    # (a) Nested 0 dB snapshot sweep comparing ADMM-Toep / ADMM-SPA vs Pre-Shrink+PSD
+    ax = axes[0]
+    nest_rows = sorted(
+        [r for r in d["accuracy_rows"] if r["array"] == "nested" and r["snr_db"] == 0.0],
+        key=lambda r: r["n_snapshots"],
+    )
+    snaps = [r["n_snapshots"] for r in nest_rows]
+    specs_a = (
+        ("direct_1p5_music", "Direct 1.5b MUSIC", PALETTE["1p5_direct"], "--", "o"),
+        ("raw_recon_1p5_music", "Raw Recon 1.5b MUSIC", PALETTE["1p5_recon"], ":", "^"),
+        ("shrink_psd_1p5_music", "Pre-Shrink+PSD MUSIC (Ours)", PALETTE["1p5_proposed"], "-", "D"),
+        ("shrink_admm_toep_music", "Shrink+ADMM-Toep (Ours)", PALETTE["alt"], "-.", "s"),
+        ("shrink_admm_spa_music", "Shrink+ADMM-SPA (Ours)", PALETTE["unq"], "-", "P"),
+    )
+    for key, lbl, col, ls, mk in specs_a:
+        ax.plot(
+            snaps,
+            [r["methods"][key]["median_deg"] for r in nest_rows],
+            color=col,
+            linestyle=ls,
+            marker=mk,
+            markerfacecolor="white",
+            label=lbl,
+        )
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks(snaps, [str(p) for p in snaps])
+    ax.xaxis.set_minor_formatter(mticker.NullFormatter())
+    ax.set_title("(a) Nested 0 dB Short-Snapshot Accuracy (K=12)")
+    ax.set_xlabel("Snapshots P")
+    ax.set_ylabel("Median DOA Error (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper right", fontsize=6.0)
+
+    # (b) Accuracy vs CPU Runtime Pareto Plane (Coprime 10 dB P=200)
+    ax = axes[1]
+    rt_cop = next(r["avg_time_ms"] for r in d["runtime_rows"] if r["array"] == "coprime" and r["n_snapshots"] == 200)
+    acc_cop = next(
+        r["methods"]
+        for r in d["accuracy_rows"]
+        if r["array"] == "coprime" and r["snr_db"] == 10.0 and r["n_snapshots"] == 200
+    )
+    pareto_pts = [
+        ("direct_1p5_music", "Direct", PALETTE["1p5_direct"], "o", (-10, 8)),
+        ("raw_recon_1p5_music", "Raw Recon", PALETTE["1p5_recon"], "^", (-8, -13)),
+        ("shrink_psd_1p5_music", "Shrink-PSD", PALETTE["1p5_proposed"], "D", (6, 6)),
+        ("shrink_dykstra_toep_music", "Dykstra-Toep", PALETTE["2bit"], "v", (4, -10)),
+        ("shrink_admm_toep_music", "ADMM-Toep", PALETTE["alt"], "s", (-16, 7)),
+        ("shrink_admm_spa_music", "ADMM-SPA", PALETTE["unq"], "P", (-16, -12)),
+    ]
+    for key, short, col, mk, offset in pareto_pts:
+        x_ms = rt_cop[key]
+        y_deg = acc_cop[key]["median_deg"]
+        ax.scatter([x_ms], [y_deg], color=col, marker=mk, s=42, zorder=4)
+        ax.annotate(short, (x_ms, y_deg), xytext=offset, textcoords="offset points", fontsize=6.0, color=col)
+
+    # Shaded CVX/SDPT3 literature SDP runtime band (Pen26, Che26, Liu26b: 0.60 - 18 s)
+    ax.axvspan(600.0, 18000.0, color="#EEEEEE", zorder=1)
+    ax.axvline(600.0, color="#888888", linestyle="--", linewidth=0.9, zorder=2)
+    ax.text(3200.0, 0.365, "Literature SDP\n(Pen26 / Che26 / Liu26b)\n0.60–18 s", ha="center", va="center", fontsize=6.2, color="#444444")
+    ax.set_xscale("log")
+    ax.set_xlim(0.15, 28000.0)
+    ax.set_ylim(0.26, 0.44)
+    ax.set_title("(b) Accuracy-Runtime Pareto (Coprime 10 dB, P=200)")
+    ax.set_xlabel("Runtime per Trial (ms, log scale)")
+    ax.set_ylabel("Median DOA Error (deg)")
+    ax.grid(True, which="both")
+
+    fig.tight_layout()
+    save_ieee_figure(fig, OUT_DIR, "fig10_pareto_toeplitz")
+
+
+def fig11_coherent_and_mismatch() -> None:
+    d = _load("exp10_coherent_and_mismatch.json")
+    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE_COL[0], 2.6))
+
+    # (a) Coherent ULA+FBSS P-sweep (rho=1.0, K=3, sigma_max/sigma_min = 2.13)
+    ax = axes[0]
+    p_rows = sorted(d["coherent_ula_p_sweep"], key=lambda r: r["n_snapshots"])
+    ps = [r["n_snapshots"] for r in p_rows]
+    for key, lbl, col, ls, mk in (
+        ("one_bit_fbss", "1-bit FBSS", PALETTE["1bit"], "--", "s"),
+        ("per_sensor_blind_corr_fbss", "Blind Corr (Unit Diag)", PALETTE["1p5_recon"], ":", "^"),
+        ("global_blind_1p5_fbss", "Global Blind (Che26)", PALETTE["1p5_direct"], "-.", "o"),
+        ("per_sensor_blind_scaled_fbss", "Blind Scaled (Ours)", PALETTE["1p5_proposed"], "-", "D"),
+        ("unquantized_fbss", "Unq. FBSS", PALETTE["unq"], "--", "x"),
+    ):
+        ax.plot(
+            ps,
+            [r["methods"][key]["median_deg"] for r in p_rows],
+            color=col,
+            linestyle=ls,
+            marker=mk,
+            markerfacecolor="white",
+            label=lbl,
+        )
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks(ps, [str(p) for p in ps])
+    ax.set_title("(a) Coherent ULA+FBSS (rho=1.0)")
+    ax.set_xlabel("Snapshots P")
+    ax.set_ylabel("Median DOA Error (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="lower left", fontsize=5.6)
+
+    # (b) Correlated Nested Array (rho sweep, K=5)
+    ax = axes[1]
+    n_rows = sorted(d["correlated_nested"], key=lambda r: r["rho"])
+    rhos = [r["rho"] for r in n_rows]
+    for key, lbl, col, ls, mk in (
+        ("global_blind_1p5_coarray", "Global Blind (Che26)", PALETTE["1p5_direct"], "-.", "o"),
+        ("shrink_psd_1p5_coarray", "Shrink-PSD (Norm)", PALETTE["alt"], ":", "s"),
+        ("per_sensor_blind_scaled_coarray", "Blind Scaled (Ours)", PALETTE["1p5_proposed"], "-", "D"),
+        ("unquantized_coarray", "Unquantized", PALETTE["unq"], "--", "x"),
+    ):
+        ax.plot(
+            rhos,
+            [r["methods"][key]["median_deg"] for r in n_rows],
+            color=col,
+            linestyle=ls,
+            marker=mk,
+            markerfacecolor="white",
+            label=lbl,
+        )
+    ax.set_yscale("log")
+    ax.set_title("(b) Correlated Nested (K=5, 10 dB)")
+    ax.set_xlabel(r"Source correlation $\rho$")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper left", fontsize=5.6)
+
+    # (c) Source-count mismatch K_hat in {5, 6, 7} on Coprime 10 dB (true K=6)
+    ax = axes[2]
+    mm_rows = sorted(
+        [r for r in d["source_count_mismatch"] if r["array"] == "coprime" and r["snr_db"] == 10.0],
+        key=lambda r: r["k_hat"],
+    )
+    khats = [r["k_hat"] for r in mm_rows]
+    for key, lbl, col, ls, mk in (
+        ("direct_1bit", "Direct 1-bit", PALETTE["1bit"], "--", "s"),
+        ("raw_recon_1p5", "Raw Recon 1.5b", PALETTE["1p5_recon"], ":", "^"),
+        ("shrink_psd_1p5", "Shrink-PSD 1.5b", PALETTE["1p5_proposed"], "-", "D"),
+        ("shrink_admm_toep", "Shrink+ADMM-Toep", PALETTE["unq"], "-.", "P"),
+    ):
+        ax.plot(
+            khats,
+            [r["methods"][key]["matched_median_deg"] for r in mm_rows],
+            color=col,
+            linestyle=ls,
+            marker=mk,
+            markerfacecolor="white",
+            label=lbl,
+        )
+    ax.set_xticks(khats, ["5 (K-1)", "6 (K)", "7 (K+1)"])
+    ax.set_ylim(0.10, 0.31)
+    ax.set_title("(c) Coprime Mismatch (K=6, 10 dB)")
+    ax.set_xlabel(r"Assumed source count $\hat{K}$")
+    ax.set_ylabel("Matched Median Error (deg)")
+    ax.grid(True)
+    ax.legend(loc="upper right", fontsize=5.6)
+
+    fig.tight_layout()
+    save_ieee_figure(fig, OUT_DIR, "fig11_coherent_and_mismatch")
+
+
+def fig12_heavy_tail_ces() -> None:
+    d = _load("exp11_heavy_tail_ces.json")["ces_sweep"]
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE_COL[0], 2.7))
+
+    def _plot_ces(ax, geom: str, title: str, show_ylabel: bool):
+        rows = [r for r in d if r["geometry"] == geom]
+        labels = [r"$\infty$" if r["nu_label"] == "inf" else r["nu_label"] for r in rows]
+        xs = np.arange(len(rows))
+        for key, lbl, col, ls, mk in (
+            ("unquantized_scm", "Unq. SCM", PALETTE["unq"], "--", "o"),
+            ("one_bit_ces_cobasl", "1-bit CES-COBASL (Liu20)", PALETTE["1bit"], "-.", "s"),
+            ("shrink_psd_1p5", "Shrink-PSD 1.5b", PALETTE["1p5_proposed"], "-", "D"),
+            ("blind_asym_1p5", "Blind Asym. 1.5b", PALETTE["1p5_recon"], ":", "^"),
+        ):
+            ax.plot(
+                xs,
+                [r["methods"][key]["median_deg"] for r in rows],
+                color=col,
+                linestyle=ls,
+                marker=mk,
+                markerfacecolor="white",
+                label=lbl,
+            )
+        ax2 = ax.twinx()
+        ax2.plot(xs, [r["mean_kappa_hat"] for r in rows], color=PALETTE["alt"], linestyle=":", marker="v", markerfacecolor="white", label=r"Estimated $\hat{\kappa}$")
+        ax2.set_ylim(0.30, 0.43)
+        ax2.tick_params(axis="y", labelcolor=PALETTE["alt"])
+        if not show_ylabel:
+            ax2.set_ylabel(r"Estimated $\hat{\kappa}$", color=PALETTE["alt"])
+        ax.set_xticks(xs, labels)
+        ax.set_title(title)
+        ax.set_xlabel(r"Complex-$t$ shape parameter $\nu$")
+        if show_ylabel:
+            ax.set_ylabel("Median DOA Error (deg)")
+        ax.grid(True)
+        return ax, ax2
+
+    ax_l, ax2_l = _plot_ces(axes[0], "ula_k5", "(a) ULA CES Clutter (M=10, K=5, P=200)", True)
+    _plot_ces(axes[1], "nested_k12", "(b) Nested CES Clutter (M=10, K=12, P=200)", False)
+
+    h1, l1 = ax_l.get_legend_handles_labels()
+    h2, l2 = ax2_l.get_legend_handles_labels()
+    fig.legend(h1 + h2, l1 + l2, loc="upper center", ncol=5, frameon=True, bbox_to_anchor=(0.5, 1.04), fontsize=6.4)
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.90))
+    save_ieee_figure(fig, OUT_DIR, "fig12_heavy_tail_ces")
+
+
+def fig13_bit_budget_and_ci() -> None:
+    d = _load("exp12_bit_budget_and_ci.json")
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE_COL[0], 2.85), gridspec_kw={"width_ratios": [1.0, 1.32]})
+
+    # (a) Equal Total Bit Budget on Nested 0 dB (Sed21)
+    ax = axes[0]
+    rows = sorted(
+        [r for r in d["bit_budget_sparse"] if r["array"] == "nested" and r["snr_db"] == 0.0],
+        key=lambda r: r["total_bits_B"],
+    )
+    bs = [r["total_bits_B"] / 1000.0 for r in rows]
+    for key, lbl, col, ls, mk in (
+        ("recon_1bit", "1-bit (b=1.0)", PALETTE["1bit"], "--", "s"),
+        ("shrink_psd_1p5_entropy", r"1.5-bit Entropy ($b=\log_2 3$)", PALETTE["1p5_proposed"], "-", "D"),
+        ("shrink_psd_1p5_bus2", "1.5-bit Uncoded (b=2.0)", PALETTE["1p5_recon"], ":", "o"),
+        ("recon_2bit", "2-bit (b=2.0)", PALETTE["2bit"], "-.", "^"),
+    ):
+        ax.plot(
+            bs,
+            [r["methods"][key]["median_deg"] for r in rows],
+            color=col,
+            linestyle=ls,
+            marker=mk,
+            markerfacecolor="white",
+            label=lbl,
+        )
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks(bs, [f"{b:.1f}k" for b in bs])
+    ax.set_title("(a) Equal Total Bit Budget (Nested 0 dB)")
+    ax.set_xlabel(r"Total bit budget $B = 2MPb$ (kbits)")
+    ax.set_ylabel("Median DOA Error (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper right", fontsize=5.8)
+
+    # (b) Forest plot of 20k Paired Bootstrap 95% CIs for median differences
+    ax = axes[1]
+    cis = d["paired_bootstrap_cis"]
+    short_labels = [
+        "TSP Fig.9 Mismatch (ULA)",
+        "Nested P=25 vs Raw Recon",
+        "Nested P=25 vs Direct",
+        "Nested P=40 vs Raw Recon",
+        "Coprime P=25 vs Raw Recon",
+        "Nested Steady vs 1-bit",
+        "Coprime Steady vs 1-bit",
+        "Coherent FBSS vs Global",
+        "Coherent FBSS vs 1-bit",
+        "Nested Corr vs Global",
+    ]
+    y = np.arange(len(cis))
+    pts = np.array([r["median_diff_a_minus_b"]["point_diff"] for r in cis])
+    lo = np.array([r["median_diff_a_minus_b"]["ci95_low"] for r in cis])
+    hi = np.array([r["median_diff_a_minus_b"]["ci95_high"] for r in cis])
+    xerr = np.vstack([pts - lo, hi - pts])
+
+    ax.axvline(0.0, color="#666666", linestyle="--", linewidth=0.9)
+    ax.errorbar(pts, y, xerr=xerr, fmt="D", color=PALETTE["1p5_proposed"], ecolor=PALETTE["1p5_direct"], elinewidth=1.3, capsize=2.5, markersize=4.0)
+    ax.set_xscale("symlog", linthresh=0.03)
+    ax.set_xlim(-9.5, 0.04)
+    ax.set_yticks(y, short_labels, fontsize=6.3)
+    ax.invert_yaxis()
+    ax.set_title("(b) 20k Paired Bootstrap 95% CIs (Method A - B)")
+    ax.set_xlabel(r"$\Delta$ Median DOA Error (deg, $<0 \Rightarrow$ A better)")
+    ax.grid(True, axis="x")
+
+    fig.tight_layout()
+    save_ieee_figure(fig, OUT_DIR, "fig13_bit_budget_and_ci")
 
 
 def main() -> None:
@@ -480,7 +765,11 @@ def main() -> None:
     fig7_robustness_unequal_mod()
     fig8_robustness_dc_offset()
     fig9_tracking_and_runtime()
-    print(f"Generated all 9 IEEE vector figure sets (.pdf/.eps/.png) in {OUT_DIR}")
+    fig10_pareto_toeplitz()
+    fig11_coherent_and_mismatch()
+    fig12_heavy_tail_ces()
+    fig13_bit_budget_and_ci()
+    print(f"Generated all 13 IEEE vector figure sets (.pdf/.eps/.png) in {OUT_DIR}")
 
 
 if __name__ == "__main__":

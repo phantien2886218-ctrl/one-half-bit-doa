@@ -4,9 +4,9 @@ Checks:
 1. Mathematical identities & numerical accuracy of ``src/quantizer.py`` against
    mpmath 40-digit quadrature, finite differences, CRB, and Monte Carlo draws.
 2. Array geometry, MUSIC covariance recovery, and peak selection in ``src/arrays.py``.
-3. Quantized DOA-CRB (``src/crb.py``), non-Gaussian modulations, DC offset immunity,
-   and Coarray IAA / SPICE solvers (``src/solvers.py``).
-4. Integrity of all 11 verified JSON files in ``results/``, all 9 IEEE vector figure
+3. Quantized DOA-CRB (``src/crb.py``), non-Gaussian/heavy-tail CES & coherent snapshots,
+   DC offset immunity, and Coarray IAA / SPICE / Toeplitz ADMM solvers (``src/solvers.py``).
+4. Integrity of all 15 verified JSON files in ``results/``, all 13 IEEE vector figure
    sets (.pdf/.eps/.png) in ``figures/``, and preserved documentation in ``docs/``.
 
 Usage:
@@ -33,9 +33,12 @@ from src.arrays import (
     CoarrayMUSIC,
     ULAMusic,
     coprime_positions,
+    fbss_covariance,
+    matched_doa_metrics,
     nested_positions,
     rmse,
     select_music_peaks,
+    simulate_ces_snapshots,
     simulate_snapshots,
     source_angles,
     theoretical_correlation,
@@ -66,6 +69,7 @@ from src.quantizer import (
     quantize_complex,
     quantize_complex_2bit,
     quantize_real,
+    recover_blind_asymmetric,
     recover_closed_form,
     recover_one_bit,
     recover_shrink_psd,
@@ -75,7 +79,7 @@ from src.quantizer import (
     two_bit_table,
     zero_rate_with_dc_offset,
 )
-from src.solvers import CoarraySparseSolvers
+from src.solvers import CoarraySparseSolvers, CoarrayToeplitzSolvers
 
 
 def _mp_bvn_lower(u: float, rho: float) -> float:
@@ -219,7 +223,17 @@ def check_quantizer_math() -> None:
     ry2_th = g_two_bit(np.real(r_theory), 0.7) + 1j * g_two_bit(np.imag(r_theory), 0.7)
     assert float(np.max(np.abs(ry2_mc[off_mask] - ry2_th[off_mask]))) < 0.05
 
-    assert float(np.max(np.abs(recover_tsp_algorithm1(q, 0.4, order=10, max_iter=200, precompute_hermite=True) - recover_closed_form(ry_mc, 0.4)))) < 5e-3
+    tsp_fly = recover_tsp_algorithm1(q, 0.4, order=10, max_iter=200, precompute_hermite=False)
+    tsp_pre = recover_tsp_algorithm1(q, 0.4, order=10, max_iter=200, precompute_hermite=True)
+    assert float(np.max(np.abs(tsp_fly - tsp_pre))) < 1e-10
+    assert float(np.max(np.abs(tsp_pre - recover_closed_form(ry_mc, 0.4)))) < 5e-3
+
+    # Verify complex power scaling 2 * sigma_comp^2 in recover_blind_asymmetric
+    blind_chk = recover_blind_asymmetric(q, 0.4 * sigma_comp)
+    assert np.allclose(np.real(np.diag(blind_chk["cov_matrix"])), 2.0 * (blind_chk["sigmas"] ** 2))
+    true_complex_pow = 2.0 * (10.0**0.3) + 1.0
+    est_complex_pow = float(np.mean(np.real(np.diag(blind_chk["cov_matrix"]))))
+    assert abs(est_complex_pow - true_complex_pow) / true_complex_pow < 0.05
     print("[PASS] quantizer math checks")
 
 
@@ -234,9 +248,13 @@ def check_arrays_and_music() -> None:
     assert music_nested.half_length == 29 and music_coprime.half_length == 17
 
     ula_angles = uniform_angles(6)
-    assert rmse(ULAMusic(10, 6).estimate(theoretical_correlation(np.arange(10), ula_angles, 0.0)), ula_angles) < 0.05
-    assert rmse(music_nested.estimate(theoretical_correlation(nested, angles_12, 0.0)), angles_12) < 0.05
-    assert rmse(music_coprime.estimate(theoretical_correlation(coprime, angles_12, 0.0)), angles_12) < 0.05
+    assert rmse(ULAMusic(10, 6).estimate(theoretical_correlation(np.arange(10), ula_angles, 0.0)), ula_angles) < 0.015
+    cov_n0 = theoretical_correlation(nested, angles_12, 0.0)
+    cov_c0 = theoretical_correlation(coprime, angles_12, 0.0)
+    assert rmse(music_nested.estimate(cov_n0), angles_12) < rmse(music_nested.estimate(cov_n0, parabolic=False), angles_12)
+    assert rmse(music_coprime.estimate(cov_c0), angles_12) < rmse(music_coprime.estimate(cov_c0, parabolic=False), angles_12)
+    assert rmse(music_nested.estimate(cov_n0), angles_12) < 0.025
+    assert rmse(music_coprime.estimate(cov_c0), angles_12) < 0.025
 
     grid = np.linspace(-90.0, 90.0, 1801)
     spec = np.zeros_like(grid)
@@ -278,12 +296,15 @@ def check_crb_and_extensions() -> None:
     cu = stochastic_doa_crb_unquantized(nested, ang_12, p_0, 1.0, 200)["rmse_deg"]
     c2 = stochastic_doa_crb_quantized(nested, ang_12, p_0, 1.0, 200, mode="2bit", kappa=0.7)["rmse_deg"]
     c15 = stochastic_doa_crb_quantized(nested, ang_12, p_0, 1.0, 200, mode="1.5bit", kappa=0.4)["rmse_deg"]
-    c1 = stochastic_doa_crb_quantized(nested, ang_12, p_0, 1.0, 200, mode="1bit")["rmse_deg"]
+    c1_res = stochastic_doa_crb_quantized(nested, ang_12, p_0, 1.0, 200, mode="1bit")
+    c1 = c1_res["rmse_deg"]
+    assert c1_res["crb_type"] == "bussgang_gaussian_surrogate_stochastic"
     assert cu < c2 < c15 < c1
 
     rng = np.random.default_rng(999)
     srcs = math.sqrt(0.5) * (rng.standard_normal((4, 60)) + 1j * rng.standard_normal((4, 60)))
     cond_res = exact_conditional_doa_crb_quantized(np.arange(10), uniform_angles(4), srcs, 1.0, 0.4 * math.sqrt(2.5), mode="1.5bit")
+    assert cond_res["crb_type"] == "exact_multinomial_conditional"
     assert math.isfinite(cond_res["rmse_deg"]) and cond_res["rmse_deg"] > 0.0
 
     for mod in ("qpsk", "16qam"):
@@ -298,6 +319,27 @@ def check_crb_and_extensions() -> None:
         cov_t = theoretical_correlation(pos, ang_12, 10.0)
         assert rmse(s.estimate_iaa(cov_t), ang_12) < 0.5
         assert rmse(s.estimate_spice(cov_t), ang_12) < 0.5
+
+        t_solver = CoarrayToeplitzSolvers(pos, 12)
+        assert rmse(t_solver.estimate_music(t_solver.dykstra_toeplitz_psd(cov_t)), ang_12) < 0.05
+        assert rmse(t_solver.estimate_music(t_solver.admm_toeplitz_psd(cov_t)), ang_12) < 0.05
+        assert rmse(t_solver.estimate_music(t_solver.admm_spa(cov_t)), ang_12) < 0.05
+
+    c_coh = np.eye(4, dtype=complex)
+    c_coh[0, 1] = 1.0
+    c_coh[1, 0] = 1.0
+    ang_4 = np.array([-35.0, -10.0, 15.0, 42.0])
+    snap_coh = simulate_snapshots(np.arange(10), ang_4, 15.0, 600, rng, source_corr=c_coh)
+    cov_coh = (snap_coh @ snap_coh.conj().T) / 600.0
+    assert rmse(ULAMusic(10, 4).estimate_fbss(cov_coh, 7), ang_4) < 0.25
+
+    snap_ces = simulate_ces_snapshots(np.arange(6), np.array([-20.0, 20.0]), 10.0, 500, rng, nu=3.0)
+    assert snap_ces.shape == (6, 500) and np.all(np.isfinite(snap_ces))
+
+    mm_over = matched_doa_metrics(np.array([-50.0, -30.0, -10.0, 10.0, 30.0, 50.0, 75.0]), np.array([-50.0, -30.0, -10.0, 10.0, 30.0, 50.0]), 20.0)
+    assert mm_over["matched_rmse_deg"] < 1e-12 and mm_over["spurious_far"] == 1.0
+    mm_under = matched_doa_metrics(np.array([-50.0, -10.0, 10.0, 30.0, 50.0]), np.array([-50.0, -30.0, -10.0, 10.0, 30.0, 50.0]), 20.0)
+    assert mm_under["matched_rmse_deg"] < 1e-12 and mm_under["n_missed"] == 1.0
     print("[PASS] CRB and IEEE extension checks")
 
 
@@ -326,6 +368,10 @@ def check_outputs() -> None:
         "exp2_robustness_suite.json",
         "exp3_nonmusic_baseline.json",
         "exp4_shrink_ablation.json",
+        "exp09_pareto_toeplitz.json",
+        "exp10_coherent_and_mismatch.json",
+        "exp11_heavy_tail_ces.json",
+        "exp12_bit_budget_and_ci.json",
     )
     loaded = {}
     for jname in expected_jsons:
@@ -340,6 +386,12 @@ def check_outputs() -> None:
     assert loaded["sparse_extensions.json"]["sparse_tracking"]["n_trials"] == 500
     assert loaded["upgrade1_blind_calibration.json"]["n_trials"] == 500
     assert loaded["upgrade3_ieee_benchmark.json"]["n_trials_sparse"] == 500
+    assert loaded["exp09_pareto_toeplitz.json"]["n_trials"] == 500
+    assert loaded["exp10_coherent_and_mismatch.json"]["n_trials"] == 500
+    assert loaded["exp11_heavy_tail_ces.json"]["n_trials"] == 500
+    assert loaded["exp12_bit_budget_and_ci.json"]["n_trials"] == 500
+    assert loaded["exp12_bit_budget_and_ci.json"]["n_boot"] == 20000
+    assert all(r["rmse_diff_a_minus_b"]["significant_95"] or r["median_diff_a_minus_b"]["significant_95"] for r in loaded["exp12_bit_budget_and_ci.json"]["paired_bootstrap_cis"])
 
     for row in loaded["exp1_doa_crb.json"]["ula_12x6"]:
         for m_emp, m_crb in (
@@ -361,6 +413,10 @@ def check_outputs() -> None:
         "fig7_robustness_unequal_mod",
         "fig8_robustness_dc_offset",
         "fig9_tracking_and_runtime",
+        "fig10_pareto_toeplitz",
+        "fig11_coherent_and_mismatch",
+        "fig12_heavy_tail_ces",
+        "fig13_bit_budget_and_ci",
     )
     for stem in stems:
         for ext_fmt in ("pdf", "eps", "png"):
@@ -381,6 +437,10 @@ def check_outputs() -> None:
         "2027-06_ieee_experiments_summary.md",
     ):
         assert (docs_dir / "monthly_logs" / log_name).exists(), f"Missing monthly log: {log_name}"
+
+    for md_path in ROOT.rglob("*.md"):
+        content = md_path.read_text(encoding="utf-8")
+        assert "file:///" not in content, f"Local absolute file:/// link found in {md_path}"
 
     print("[PASS] output JSON, figures, and docs checks")
 
