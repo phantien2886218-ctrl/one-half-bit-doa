@@ -7,10 +7,16 @@ import math
 import numpy as np
 
 from src.arrays import CoarrayMUSIC, select_music_peaks
-from src.quantizer import project_psd
+from src.quantizer import norm_sf, project_psd
 
 TARGET_KAPPA = 0.4
 SNR_SCHEDULE = (-10.0, -10.0, 0.0, 0.0, 10.0, 10.0)
+_INV_SQRT2 = 1.0 / math.sqrt(2.0)
+
+
+def target_dead_zone_prob(kappa: float = TARGET_KAPPA) -> float:
+    """Theoretical dead-zone occupancy p0* = 1 - 2 Q(kappa) for real/imag Gaussian rails."""
+    return float(1.0 - 2.0 * norm_sf(float(kappa)))
 
 
 def next_voltage(alpha: float, kappa_hat: float, target: float = TARGET_KAPPA) -> float:
@@ -18,6 +24,187 @@ def next_voltage(alpha: float, kappa_hat: float, target: float = TARGET_KAPPA) -
     factor = target / max(float(kappa_hat), 1e-3)
     factor = float(np.clip(factor, 0.2, 5.0))
     return float(np.clip(alpha * factor, 1e-4, 80.0))
+
+
+class OnlineRobbinsMonroController:
+    """Strictly causal multiplicative Robbins-Monro adaptive comparator controller.
+
+    Updates the scalar comparator voltage from quantized dead-zone occupancy only:
+
+        Lambda_{t+1} = Lambda_t * exp(eta_t * (p0* - p0_hat_t)),
+
+    where p0* = 1 - 2 Q(target_kappa). Past snapshots are never re-quantized.
+    """
+
+    def __init__(
+        self,
+        init_voltage: float,
+        target_kappa: float = TARGET_KAPPA,
+        step_size: float = 0.25,
+        mini_batch: int = 1,
+        step_decay: float = 0.0,
+        decay_power: float = 0.6,
+        max_log_step: float = 0.5,
+        min_voltage: float = 1e-4,
+        max_voltage: float = 1e3,
+    ) -> None:
+        if int(mini_batch) < 1:
+            raise ValueError("mini_batch must be >= 1")
+        if float(min_voltage) <= 0.0 or float(max_voltage) <= float(min_voltage):
+            raise ValueError("invalid voltage bounds")
+        self.min_voltage = float(min_voltage)
+        self.max_voltage = float(max_voltage)
+        self.voltage = float(np.clip(float(init_voltage), self.min_voltage, self.max_voltage))
+        self.target_kappa = float(target_kappa)
+        self.target_p0 = target_dead_zone_prob(self.target_kappa)
+        self.step_size = float(step_size)
+        self.mini_batch = int(mini_batch)
+        self.step_decay = float(step_decay)
+        self.decay_power = float(decay_power)
+        self.max_log_step = float(max_log_step)
+        self.step_count = 0
+
+    def current_step_size(self) -> float:
+        return self.step_size / ((1.0 + self.step_decay * self.step_count) ** self.decay_power)
+
+    def update_from_quantized(self, y_batch: np.ndarray) -> float:
+        """Update voltage strictly from quantized output zeros in y_batch."""
+        y_arr = np.asarray(y_batch, dtype=complex)
+        if y_arr.size == 0:
+            return self.voltage
+        real_zero = np.count_nonzero(np.abs(np.real(y_arr)) <= 1e-12)
+        imag_zero = np.count_nonzero(np.abs(np.imag(y_arr)) <= 1e-12)
+        p0_hat = (real_zero + imag_zero) / (2.0 * y_arr.size)
+        eta = self.current_step_size()
+        delta = float(np.clip(eta * (self.target_p0 - p0_hat), -self.max_log_step, self.max_log_step))
+        self.voltage = float(np.clip(self.voltage * math.exp(delta), self.min_voltage, self.max_voltage))
+        self.step_count += 1
+        return self.voltage
+
+    def quantize_stream(self, snapshots: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Strictly causal stream quantization returning (y_out, voltage_traj)."""
+        x_arr = np.asarray(snapshots, dtype=complex)
+        if x_arr.ndim != 2:
+            raise ValueError("snapshots must have shape (n_sensors, n_snapshots)")
+        m_sensors, n_snap = x_arr.shape
+        y_out = np.empty((m_sensors, n_snap), dtype=complex)
+        voltages = np.empty(n_snap, dtype=float)
+        xr_all = np.real(x_arr)
+        xi_all = np.imag(x_arr)
+        mb = self.mini_batch
+        for t0 in range(0, n_snap, mb):
+            t1 = min(t0 + mb, n_snap)
+            v = self.voltage
+            voltages[t0:t1] = v
+            xr = xr_all[:, t0:t1]
+            xi = xi_all[:, t0:t1]
+            yr = (xr > v).astype(float) - (xr < -v).astype(float)
+            yi = (xi > v).astype(float) - (xi < -v).astype(float)
+            y_chunk = (yr + 1j * yi) * _INV_SQRT2
+            y_out[:, t0:t1] = y_chunk
+            self.update_from_quantized(y_chunk)
+        return y_out, voltages
+
+
+class PerSensorAdaptiveController:
+    """Strictly causal per-sensor adaptive comparator controller.
+
+    Each sensor q maintains an independent threshold Lambda_{q,t} updated solely
+    from its own quantized zero-output indicators to track heterogeneous RF drift.
+    """
+
+    def __init__(
+        self,
+        init_voltages: float | np.ndarray,
+        n_sensors: int | None = None,
+        target_kappa: float = TARGET_KAPPA,
+        step_size: float = 0.12,
+        mini_batch: int = 1,
+        step_decay: float = 0.0,
+        decay_power: float = 0.6,
+        max_log_step: float = 0.5,
+        min_voltage: float = 1e-4,
+        max_voltage: float = 1e3,
+    ) -> None:
+        if int(mini_batch) < 1:
+            raise ValueError("mini_batch must be >= 1")
+        if float(min_voltage) <= 0.0 or float(max_voltage) <= float(min_voltage):
+            raise ValueError("invalid voltage bounds")
+        self.min_voltage = float(min_voltage)
+        self.max_voltage = float(max_voltage)
+        arr = np.asarray(init_voltages, dtype=float)
+        if arr.ndim == 0:
+            if n_sensors is None:
+                raise ValueError("n_sensors must be provided when init_voltages is scalar")
+            self.voltages = np.full(
+                int(n_sensors),
+                float(np.clip(float(arr), self.min_voltage, self.max_voltage)),
+                dtype=float,
+            )
+        elif arr.ndim == 1:
+            if n_sensors is not None and arr.size != int(n_sensors):
+                raise ValueError(f"init_voltages length {arr.size} != n_sensors {n_sensors}")
+            self.voltages = np.clip(arr.copy(), self.min_voltage, self.max_voltage)
+        else:
+            raise ValueError("init_voltages must be a scalar or 1D array")
+        self.n_sensors = int(self.voltages.size)
+        self.target_kappa = float(target_kappa)
+        self.target_p0 = target_dead_zone_prob(self.target_kappa)
+        self.step_size = float(step_size)
+        self.mini_batch = int(mini_batch)
+        self.step_decay = float(step_decay)
+        self.decay_power = float(decay_power)
+        self.max_log_step = float(max_log_step)
+        self.step_count = 0
+
+    def current_step_size(self) -> float:
+        return self.step_size / ((1.0 + self.step_decay * self.step_count) ** self.decay_power)
+
+    def update_from_quantized(self, y_batch: np.ndarray) -> np.ndarray:
+        """Update per-sensor voltages strictly from each sensor's zero indicators."""
+        y_arr = np.asarray(y_batch, dtype=complex)
+        if y_arr.ndim == 1:
+            y_arr = y_arr[:, None]
+        if y_arr.ndim != 2 or y_arr.shape[0] != self.n_sensors:
+            raise ValueError(f"expected y_batch with shape ({self.n_sensors}, B), got {y_arr.shape}")
+        if y_arr.shape[1] == 0:
+            return self.voltages.copy()
+        real_zero = np.count_nonzero(np.abs(np.real(y_arr)) <= 1e-12, axis=1)
+        imag_zero = np.count_nonzero(np.abs(np.imag(y_arr)) <= 1e-12, axis=1)
+        p0_hat = (real_zero + imag_zero) / (2.0 * y_arr.shape[1])
+        eta = self.current_step_size()
+        delta = np.clip(eta * (self.target_p0 - p0_hat), -self.max_log_step, self.max_log_step)
+        self.voltages = np.clip(
+            self.voltages * np.exp(delta),
+            self.min_voltage,
+            self.max_voltage,
+        )
+        self.step_count += 1
+        return self.voltages.copy()
+
+    def quantize_stream(self, snapshots: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Strictly causal per-sensor stream quantization returning (y_out, voltage_traj)."""
+        x_arr = np.asarray(snapshots, dtype=complex)
+        if x_arr.ndim != 2 or x_arr.shape[0] != self.n_sensors:
+            raise ValueError(f"expected snapshots shape ({self.n_sensors}, T), got {x_arr.shape}")
+        n_snap = x_arr.shape[1]
+        y_out = np.empty((self.n_sensors, n_snap), dtype=complex)
+        voltage_traj = np.empty((self.n_sensors, n_snap), dtype=float)
+        xr_all = np.real(x_arr)
+        xi_all = np.imag(x_arr)
+        mb = self.mini_batch
+        for t0 in range(0, n_snap, mb):
+            t1 = min(t0 + mb, n_snap)
+            v = self.voltages[:, None]
+            voltage_traj[:, t0:t1] = v
+            xr = xr_all[:, t0:t1]
+            xi = xi_all[:, t0:t1]
+            yr = (xr > v).astype(float) - (xr < -v).astype(float)
+            yi = (xi > v).astype(float) - (xi < -v).astype(float)
+            y_chunk = (yr + 1j * yi) * _INV_SQRT2
+            y_out[:, t0:t1] = y_chunk
+            self.update_from_quantized(y_chunk)
+        return y_out, voltage_traj
 
 
 class CoarraySparseSolvers:

@@ -32,8 +32,12 @@ if str(ROOT) not in sys.path:
 from src.arrays import (
     CoarrayMUSIC,
     ULAMusic,
+    URAMusic2D,
+    URAUnitaryESPRIT,
+    angles_to_uv,
     coprime_positions,
     fbss_covariance,
+    matched_2d_doa_errors,
     matched_doa_metrics,
     nested_positions,
     rmse,
@@ -41,11 +45,17 @@ from src.arrays import (
     simulate_ces_snapshots,
     simulate_snapshots,
     source_angles,
+    steering,
     theoretical_correlation,
+    theoretical_ura_covariance,
     uniform_angles,
+    ura_steering,
+    uv_to_angles,
 )
 from src.crb import (
     exact_conditional_doa_crb_quantized,
+    stochastic_2d_crb_quantized,
+    stochastic_2d_crb_unquantized,
     stochastic_doa_crb_quantized,
     stochastic_doa_crb_unquantized,
 )
@@ -79,7 +89,13 @@ from src.quantizer import (
     two_bit_table,
     zero_rate_with_dc_offset,
 )
-from src.solvers import CoarraySparseSolvers, CoarrayToeplitzSolvers
+from src.solvers import (
+    CoarraySparseSolvers,
+    CoarrayToeplitzSolvers,
+    OnlineRobbinsMonroController,
+    PerSensorAdaptiveController,
+    target_dead_zone_prob,
+)
 
 
 def _mp_bvn_lower(u: float, rho: float) -> float:
@@ -278,6 +294,30 @@ def check_arrays_and_music() -> None:
         sm_ref += np.outer(blk, blk.conj())
     sm_ref = 0.5 * (sm_ref / sub_len + (sm_ref / sub_len).conj().T)
     assert float(np.max(np.abs(music_coprime.smoothed_covariance(test_cov) - sm_ref))) < 1e-14
+
+    # 2D URA coordinate roundtrip, Kronecker steering, Unitary ESPRIT & Coarse-to-Fine MUSIC
+    az_2d = np.array([-65.0, -15.0, 40.0, 130.0])
+    el_2d = np.array([30.0, 45.0, 35.0, 50.0])
+    u_2d, v_2d = angles_to_uv(az_2d, el_2d)
+    az_rt, el_rt = uv_to_angles(u_2d, v_2d)
+    assert float(np.max(np.abs(az_rt - az_2d))) < 1e-12
+    assert float(np.max(np.abs(el_rt - el_2d))) < 1e-12
+
+    a_ura = ura_steering(4, 4, az_2d, el_2d)
+    a_kron = np.column_stack([
+        np.kron(
+            np.exp(-1j * math.pi * np.arange(4) * u_2d[k]),
+            np.exp(-1j * math.pi * np.arange(4) * v_2d[k]),
+        )
+        for k in range(4)
+    ])
+    assert float(np.max(np.abs(a_ura - a_kron))) < 1e-14
+
+    cov_ura = theoretical_ura_covariance(4, 4, az_2d, el_2d, np.ones(4), noise_power=1.0)
+    az_es, el_es = URAUnitaryESPRIT(4, 4, 4).estimate(cov_ura)
+    assert matched_2d_doa_errors(az_es, el_es, az_2d, el_2d)["joint_rmse_deg"] < 1e-9
+    az_m2, el_m2 = URAMusic2D(4, 4, 4).estimate(cov_ura)
+    assert matched_2d_doa_errors(az_m2, el_m2, az_2d, el_2d)["joint_rmse_deg"] < 0.05
     print("[PASS] arrays and MUSIC checks")
 
 
@@ -340,6 +380,75 @@ def check_crb_and_extensions() -> None:
     assert mm_over["matched_rmse_deg"] < 1e-12 and mm_over["spurious_far"] == 1.0
     mm_under = matched_doa_metrics(np.array([-50.0, -10.0, 10.0, 30.0, 50.0]), np.array([-50.0, -30.0, -10.0, 10.0, 30.0, 50.0]), 20.0)
     assert mm_under["matched_rmse_deg"] < 1e-12 and mm_under["n_missed"] == 1.0
+
+    # Online adaptive comparator threshold controllers (strict causality & convergence)
+    assert abs(target_dead_zone_prob(0.4) - (1.0 - 2.0 * (1.0 - norm_cdf(0.4)))) < 1e-15
+    x_a = simulate_snapshots(np.arange(6), np.array([-20.0, 20.0]), 0.0, 100, rng)
+    x_b = x_a.copy()
+    x_b[:, 50:] = 100.0 * rng.standard_normal((6, 50))
+    ya_rm, va_rm = OnlineRobbinsMonroController(0.8, target_kappa=0.4, step_size=0.25).quantize_stream(x_a)
+    yb_rm, vb_rm = OnlineRobbinsMonroController(0.8, target_kappa=0.4, step_size=0.25).quantize_stream(x_b)
+    assert np.array_equal(ya_rm[:, :50], yb_rm[:, :50]) and np.array_equal(va_rm[:50], vb_rm[:50])
+    ya_ps, va_ps = PerSensorAdaptiveController(0.8, n_sensors=6, target_kappa=0.4, step_size=0.12).quantize_stream(x_a)
+    yb_ps, vb_ps = PerSensorAdaptiveController(0.8, n_sensors=6, target_kappa=0.4, step_size=0.12).quantize_stream(x_b)
+    assert np.array_equal(ya_ps[:, :50], yb_ps[:, :50]) and np.array_equal(va_ps[:, :50], vb_ps[:, :50])
+
+    # Stationary convergence from 3x initial threshold error
+    sig_stat = 1.5
+    x_stat = sig_stat * (rng.standard_normal((10, 600)) + 1j * rng.standard_normal((10, 600)))
+    _, v_stat = OnlineRobbinsMonroController(3.0 * 0.4 * sig_stat, target_kappa=0.4, step_size=0.25).quantize_stream(x_stat)
+    assert abs(float(np.mean(v_stat[300:])) / sig_stat - 0.4) < 0.08
+
+    # Per-sensor heterogeneous gain equalization
+    gains = np.array([0.35, 0.6, 1.0, 1.4, 2.0, 2.8], dtype=float)
+    x_het = (gains[:, None] * sig_stat) * (rng.standard_normal((6, 1000)) + 1j * rng.standard_normal((6, 1000)))
+    _, v_het = PerSensorAdaptiveController(0.4 * sig_stat, n_sensors=6, target_kappa=0.4, step_size=0.12).quantize_stream(x_het)
+    kappa_tail = np.mean(v_het[:, 600:], axis=1) / (gains * sig_stat)
+    assert float(np.max(np.abs(kappa_tail - 0.4))) < 0.08
+
+    # 2D URA Bussgang Stochastic Q-CRB checks
+    az_2d = np.array([-65.0, -15.0, 40.0, 130.0])
+    el_2d = np.array([30.0, 45.0, 35.0, 50.0])
+    p_low_2d = np.full(4, 10.0 ** (-30.0 / 10.0))
+    c2d_u_low = stochastic_2d_crb_unquantized(4, 4, az_2d, el_2d, p_low_2d, 1.0, 200)["joint_rmse_deg"]
+    for mode, kv, target_ratio in (("1bit", 0.0, math.pi / 2.0), ("1.5bit", 0.4, 1.270354), ("2bit", 0.7, 1.162685)):
+        c2d_q = stochastic_2d_crb_quantized(4, 4, az_2d, el_2d, p_low_2d, 1.0, 200, mode=mode, kappa=kv)["joint_rmse_deg"]
+        assert abs(c2d_q / c2d_u_low - target_ratio) < 0.01
+
+    p0_2d = np.ones(4)
+    c2d_u = stochastic_2d_crb_unquantized(4, 4, az_2d, el_2d, p0_2d, 1.0, 200)
+    c2d_2 = stochastic_2d_crb_quantized(4, 4, az_2d, el_2d, p0_2d, 1.0, 200, mode="2bit", kappa=0.7)
+    c2d_15 = stochastic_2d_crb_quantized(4, 4, az_2d, el_2d, p0_2d, 1.0, 200, mode="1.5bit", kappa=0.4)
+    c2d_1 = stochastic_2d_crb_quantized(4, 4, az_2d, el_2d, p0_2d, 1.0, 200, mode="1bit")
+    assert c2d_1["crb_type"] == "bussgang_gaussian_surrogate_stochastic_2d"
+    assert c2d_u["joint_rmse_deg"] < c2d_2["joint_rmse_deg"] < c2d_15["joint_rmse_deg"] < c2d_1["joint_rmse_deg"]
+
+    # Cross-check Jacobian transform against direct finite-difference (az, el) FIM
+    from src.crb import _slepian_bangs_fim
+
+    eps_r = 1e-6
+    eps_d = math.degrees(eps_r)
+    rx0 = theoretical_ura_covariance(4, 4, az_2d, el_2d, p0_2d, 1.0)
+    derivs_direct = []
+    for k in range(4):
+        az_p, az_m = az_2d.copy(), az_2d.copy()
+        az_p[k] += eps_d
+        az_m[k] -= eps_d
+        derivs_direct.append((theoretical_ura_covariance(4, 4, az_p, el_2d, p0_2d, 1.0) - theoretical_ura_covariance(4, 4, az_m, el_2d, p0_2d, 1.0)) / (2.0 * eps_r))
+    for k in range(4):
+        el_p, el_m = el_2d.copy(), el_2d.copy()
+        el_p[k] += eps_d
+        el_m[k] -= eps_d
+        derivs_direct.append((theoretical_ura_covariance(4, 4, az_2d, el_p, p0_2d, 1.0) - theoretical_ura_covariance(4, 4, az_2d, el_m, p0_2d, 1.0)) / (2.0 * eps_r))
+    a_ura = ura_steering(4, 4, az_2d, el_2d)
+    for k in range(4):
+        ak = a_ura[:, k : k + 1]
+        derivs_direct.append(ak @ ak.conj().T)
+    cov_direct = np.linalg.inv(_slepian_bangs_fim(rx0, derivs_direct, 200))[:8, :8]
+    az_d = np.rad2deg(np.sqrt(np.diag(cov_direct[:4, :4])))
+    el_d = np.rad2deg(np.sqrt(np.diag(cov_direct[4:, 4:])))
+    joint_d = math.sqrt(0.5 * (float(np.mean(az_d**2)) + float(np.mean(el_d**2))))
+    assert abs(c2d_u["joint_rmse_deg"] - joint_d) < 1e-8
     print("[PASS] CRB and IEEE extension checks")
 
 
@@ -372,6 +481,9 @@ def check_outputs() -> None:
         "exp10_coherent_and_mismatch.json",
         "exp11_heavy_tail_ces.json",
         "exp12_bit_budget_and_ci.json",
+        "exp13_kappa_optimality.json",
+        "exp14_adaptive_threshold.json",
+        "exp15_2d_ura.json",
     )
     loaded = {}
     for jname in expected_jsons:
@@ -392,6 +504,32 @@ def check_outputs() -> None:
     assert loaded["exp12_bit_budget_and_ci.json"]["n_trials"] == 500
     assert loaded["exp12_bit_budget_and_ci.json"]["n_boot"] == 20000
     assert all(r["rmse_diff_a_minus_b"]["significant_95"] or r["median_diff_a_minus_b"]["significant_95"] for r in loaded["exp12_bit_budget_and_ci.json"]["paired_bootstrap_cis"])
+    assert loaded["exp13_kappa_optimality.json"]["n_trials"] == 500
+    assert all(r["crb_at_0p4_deg"] < r["crb_at_1bit_deg"] for r in loaded["exp13_kappa_optimality.json"]["optimality_summary"])
+
+    e14 = loaded["exp14_adaptive_threshold.json"]
+    assert e14["n_trials"] == 500
+    s1_tm = e14["step_snr"]["tracking_metrics"]
+    assert s1_tm["online_rm"]["mae_kappa"] < s1_tm["per_sensor"]["mae_kappa"] < s1_tm["frozen"]["mae_kappa"] < s1_tm["blockwise"]["mae_kappa"]
+    assert e14["step_snr"]["doa_segments"]["online_rm"][3]["rmse_deg"] < e14["step_snr"]["doa_segments"]["blockwise"][3]["rmse_deg"]
+    assert e14["step_snr_nested"]["doa_overall"]["online_rm"]["rmse_deg"] < e14["step_snr_nested"]["doa_overall"]["one_bit"]["rmse_deg"]
+    s2_tm = e14["continuous_fading"]["tracking_metrics"]
+    assert s2_tm["online_rm"]["mae_kappa"] < s2_tm["per_sensor"]["mae_kappa"] < s2_tm["frozen"]["mae_kappa"] < s2_tm["blockwise"]["mae_kappa"]
+    s3_tm = e14["per_sensor_drift"]["tracking_metrics"]
+    s3_doa = e14["per_sensor_drift"]["doa_steady_w2_w4"]
+    assert s3_tm["per_sensor"]["sensor_std_steady"] < s3_tm["online_rm"]["sensor_std_steady"]
+    assert s3_doa["per_sensor"]["rmse_deg"] < s3_doa["online_rm"]["rmse_deg"]
+    assert s3_doa["per_sensor"]["rmse_deg"] < s3_doa["frozen"]["rmse_deg"]
+
+    e15 = loaded["exp15_2d_ura.json"]
+    assert e15["n_trials"] == 500
+    r0_2d = next(r for r in e15["snr_sweep"] if r["snr_db"] == 0.0)["methods"]
+    assert r0_2d["shrink_psd_1p5"]["joint_rmse_deg"] < r0_2d["one_bit"]["joint_rmse_deg"]
+    rp25 = next(r for r in e15["short_snapshots"] if r["n_snapshots"] == 25)["methods"]
+    assert rp25["shrink_psd_1p5"]["joint_rmse_deg"] <= rp25["recon_1p5"]["joint_rmse_deg"]
+    rm30 = next(r for r in e15["gain_mismatch"] if abs(r["sigma_g"] - 0.30) < 1e-9)["methods"]
+    assert rm30["blind_asym_1p5"]["joint_rmse_deg"] < rm30["recon_1p5"]["joint_rmse_deg"]
+    assert rm30["blind_asym_1p5"]["joint_rmse_deg"] < rm30["one_bit"]["joint_rmse_deg"]
 
     for row in loaded["exp1_doa_crb.json"]["ula_12x6"]:
         for m_emp, m_crb in (
@@ -417,6 +555,9 @@ def check_outputs() -> None:
         "fig11_coherent_and_mismatch",
         "fig12_heavy_tail_ces",
         "fig13_bit_budget_and_ci",
+        "fig14_kappa_optimality",
+        "fig15_adaptive_threshold",
+        "fig16_2d_ura",
     )
     for stem in stems:
         for ext_fmt in ("pdf", "eps", "png"):

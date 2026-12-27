@@ -753,6 +753,310 @@ def fig13_bit_budget_and_ci() -> None:
     save_ieee_figure(fig, OUT_DIR, "fig13_bit_budget_and_ci")
 
 
+def fig14_kappa_optimality() -> None:
+    d = _load("exp13_kappa_optimality.json")
+    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE_COL[0], 2.75))
+
+    # (a) ULA (M=10, K=5, P=200): Bussgang Q-CRB + 500-trial Shrink-PSD RMSE
+    ax = axes[0]
+    snr_styles = (
+        (-10.0, "-10 dB", PALETTE["1bit"], "s"),
+        (0.0, "0 dB", PALETTE["1p5_proposed"], "D"),
+        (10.0, "10 dB", PALETTE["1p5_direct"], "o"),
+    )
+    ax.axvspan(0.45, 0.75, color="#E8F5F0", zorder=0, label=r"2% valley $[0.45,0.75]$")
+    ax.axvline(0.4, color="#555555", linestyle=":", linewidth=0.95, zorder=1)
+    ax.axvline(0.6, color=PALETTE["1p5_proposed"], linestyle="-.", linewidth=0.75, zorder=1)
+    for snr, lbl, col, mk in snr_styles:
+        th = next(r for r in d["theory_dense"] if r["geometry"] == "ula" and r["snr_db"] == snr)
+        mc = next(r for r in d["empirical_mc"] if r["geometry"] == "ula" and r["snr_db"] == snr)
+        ax.plot([p["kappa"] for p in th["curve"]], [p["bussgang_qcrb_deg"] for p in th["curve"]], color=col, linestyle="--", linewidth=1.05)
+        ax.plot([p["kappa"] for p in mc["points"]], [p["shrink_psd"]["rmse_deg"] for p in mc["points"]], color=col, linestyle="-", marker=mk, markerfacecolor="white", markersize=3.6, label=lbl)
+    ax.set_yscale("log")
+    ax.set_xlim(-0.02, 1.22)
+    ax.set_ylim(0.11, 3.8)
+    ax.set_title("(a) ULA (M=10, K=5, P=200)")
+    ax.set_xlabel(r"Normalized threshold $\kappa = \Lambda/\sigma$")
+    ax.set_ylabel("DOA RMSE / Q-CRB (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper center", ncol=2, fontsize=5.0, title="Solid: Emp., Dash: Q-CRB", title_fontsize=4.8)
+
+    # (b) Sparse Coarrays (Nested & Coprime, K=12, P=200): 0 dB & 10 dB
+    ax = axes[1]
+    ax.axvspan(0.45, 0.75, color="#E8F5F0", zorder=0)
+    ax.axvline(0.4, color="#555555", linestyle=":", linewidth=0.95, zorder=1)
+    ax.axvline(0.6, color=PALETTE["1p5_proposed"], linestyle="-.", linewidth=0.75, zorder=1)
+    co_specs = (
+        ("nested", 0.0, "Nested 0 dB", PALETTE["1p5_proposed"], "D"),
+        ("nested", 10.0, "Nested 10 dB", PALETTE["1p5_direct"], "o"),
+        ("coprime", 0.0, "Coprime 0 dB", PALETTE["1bit"], "s"),
+        ("coprime", 10.0, "Coprime 10 dB", PALETTE["1p5_recon"], "^"),
+    )
+    for geom, snr, lbl, col, mk in co_specs:
+        th = next(r for r in d["theory_dense"] if r["geometry"] == geom and r["snr_db"] == snr)
+        mc = next(r for r in d["empirical_mc"] if r["geometry"] == geom and r["snr_db"] == snr)
+        ax.plot([p["kappa"] for p in th["curve"]], [p["bussgang_qcrb_deg"] for p in th["curve"]], color=col, linestyle="--", linewidth=1.0)
+        ax.plot([p["kappa"] for p in mc["points"]], [p["shrink_psd"]["median_deg"] for p in mc["points"]], color=col, linestyle="-", marker=mk, markerfacecolor="white", markersize=3.5, label=lbl)
+    ax.set_yscale("log")
+    ax.set_xlim(-0.02, 1.22)
+    ax.set_ylim(0.14, 0.80)
+    ax.set_title("(b) Sparse Coarrays (M=10, K=12)")
+    ax.set_xlabel(r"Normalized threshold $\kappa = \Lambda/\sigma$")
+    ax.set_ylabel("Median Error / Q-CRB (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper center", ncol=2, fontsize=5.0)
+
+    # (c) Normalized Q-CRB overhead vs Theorem 1 Blind Power CRB & p0(kappa) at 0 dB
+    ax = axes[2]
+    ax.axvspan(0.45, 0.75, color="#E8F5F0", zorder=0)
+    ax.axvline(0.4, color="#555555", linestyle=":", linewidth=0.95, zorder=1)
+    ax.axvline(0.6, color=PALETTE["1p5_proposed"], linestyle="-.", linewidth=0.75, zorder=1)
+    for geom, lbl, col, ls in (
+        ("ula", "ULA Q-CRB ratio", PALETTE["1p5_direct"], "-"),
+        ("nested", "Nested Q-CRB ratio", PALETTE["1p5_proposed"], "-."),
+        ("coprime", "Coprime Q-CRB ratio", PALETTE["1p5_recon"], ":"),
+    ):
+        th = next(r for r in d["theory_dense"] if r["geometry"] == geom and r["snr_db"] == 0.0)
+        ks = np.array([p["kappa"] for p in th["curve"]], dtype=float)
+        vs = np.array([p["bussgang_qcrb_deg"] for p in th["curve"]], dtype=float)
+        ax.plot(ks, vs / np.min(vs), color=col, linestyle=ls, label=lbl)
+    th_u = next(r for r in d["theory_dense"] if r["geometry"] == "ula" and r["snr_db"] == 0.0)
+    c_pts = th_u["ula_conditional_qcrb"]
+    c_k = np.array([p["kappa"] for p in c_pts], dtype=float)
+    c_v = np.array([p["cond_qcrb_deg"] for p in c_pts], dtype=float)
+    ax.plot(c_k, c_v / np.min(c_v), color=PALETTE["unq"], linestyle="--", marker="x", markersize=3.2, label="ULA Cond. Q-CRB")
+    ax.set_ylim(0.98, 1.48)
+    ax.set_xlim(-0.02, 1.22)
+    ax.set_xlabel(r"Normalized threshold $\kappa = \Lambda/\sigma$")
+    ax.set_ylabel(r"Relative $\mathrm{CRB}(\kappa) / \mathrm{CRB}(\kappa^*)$")
+    ax.set_title("(c) 0 dB DOA vs. Blind-Power Trade-Off")
+    ax.grid(True)
+
+    ax2 = ax.twinx()
+    bp = d["blind_power_tradeoff"]
+    bp_k = [p["kappa"] for p in bp if p["blind_sigma_rel_crb"] is not None]
+    bp_s = [p["blind_sigma_rel_crb"] for p in bp if p["blind_sigma_rel_crb"] is not None]
+    ax2.plot(bp_k, bp_s, color=PALETTE["1bit"], linestyle="-", linewidth=1.15, label=r"Thm. 1 $\mathrm{CRB}(\hat{\sigma})/\sigma$")
+    ax2.set_ylim(0.0, 0.36)
+    ax2.set_ylabel(r"Blind $\hat{\sigma}_q$ Rel. CRB ($P=200$)", color=PALETTE["1bit"])
+    ax2.tick_params(axis="y", labelcolor=PALETTE["1bit"])
+
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, loc="upper center", fontsize=5.1, ncol=1, bbox_to_anchor=(0.55, 0.99))
+
+    fig.tight_layout()
+    save_ieee_figure(fig, OUT_DIR, "fig14_kappa_optimality")
+
+
+def fig15_adaptive_threshold() -> None:
+    d = _load("exp14_adaptive_threshold.json")
+    fig, axes = plt.subplots(2, 2, figsize=(DOUBLE_COL[0], 4.65))
+    tgt = float(d["target_kappa"])
+
+    # (a) Step SNR Jump (-10 -> 0 -> +10 -> -5 dB): kappa(t) tracking
+    ax = axes[0, 0]
+    s1 = d["step_snr"]
+    t = np.asarray(s1["t_grid"], dtype=float)
+    for xb in (200, 400, 600):
+        ax.axvline(xb, color="#BBBBBB", linestyle="--", linewidth=0.65, zorder=0)
+    ax.axhline(tgt, color="#444444", linestyle=":", linewidth=0.9, label=r"Target $\kappa^*=0.4$", zorder=1)
+    styles = (
+        ("frozen", "Frozen", PALETTE["2bit"], "--"),
+        ("blockwise", "Blockwise", PALETTE["1p5_recon"], "-."),
+        ("online_rm", "Online RM", PALETTE["1p5_direct"], "-"),
+        ("per_sensor", "Per-Sensor", PALETTE["1p5_proposed"], "-"),
+    )
+    for key, lbl, col, ls in styles:
+        vals = np.asarray(s1["trajectories"][key]["kappa_mean"], dtype=float)
+        ax.plot(t, vals, color=col, linestyle=ls, linewidth=1.25, label=lbl)
+    for xc, snr_lbl in ((100, "-10 dB"), (300, "0 dB"), (500, "+10 dB"), (700, "-5 dB")):
+        ax.text(xc, 2.02, snr_lbl, ha="center", va="top", fontsize=5.8, color="#444444")
+    ax.set_xlim(0, 800)
+    ax.set_ylim(0.0, 2.15)
+    ax.set_title("(a) Step SNR Jump: $\\kappa(t)$ Tracking")
+    ax.set_xlabel("Snapshot index $t$")
+    ax.set_ylabel(r"Normalized threshold $\kappa(t)$")
+    ax.grid(True)
+    ax.legend(loc="upper left", fontsize=5.3, ncol=2, bbox_to_anchor=(0.0, 0.89))
+
+    # (b) Continuous Fading: kappa(t) tracking + SNR(t) on twinx
+    ax = axes[0, 1]
+    s2 = d["continuous_fading"]
+    t2 = np.asarray(s2["t_grid"], dtype=float)
+    ax.axhline(tgt, color="#444444", linestyle=":", linewidth=0.9, zorder=1)
+    for key, lbl, col, ls in styles:
+        vals = np.asarray(s2["trajectories"][key]["kappa_mean"], dtype=float)
+        ax.plot(t2, vals, color=col, linestyle=ls, linewidth=1.25, label=lbl)
+    ax.set_xlim(0, 800)
+    ax.set_ylim(0.0, 1.35)
+    ax.set_title("(b) Continuous Fading: $\\kappa(t)$ Tracking")
+    ax.set_xlabel("Snapshot index $t$")
+    ax.set_ylabel(r"Normalized threshold $\kappa(t)$")
+    ax.grid(True)
+
+    ax2 = ax.twinx()
+    ax2.plot(t2, s2["snr_db_traj"], color="#888888", linestyle="--", linewidth=0.85, alpha=0.8, label="SNR(t)")
+    ax2.set_ylim(-14, 22)
+    ax2.set_ylabel("SNR (dB)", color="#666666")
+    ax2.tick_params(axis="y", labelcolor="#666666")
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=5.2, ncol=2)
+
+    # (c) Heterogeneous Per-Sensor Drift: Cross-sensor [p10, p90] spread
+    ax = axes[1, 0]
+    s3 = d["per_sensor_drift"]
+    t3 = np.asarray(s3["t_grid"], dtype=float)
+    ax.axhline(tgt, color="#444444", linestyle=":", linewidth=0.9, label=r"Target $\kappa^*=0.4$", zorder=1)
+    rm_tr = s3["trajectories"]["online_rm"]
+    ps_tr = s3["trajectories"]["per_sensor"]
+    fr_tr = s3["trajectories"]["frozen"]
+    ax.fill_between(t3, rm_tr["kappa_p10"], rm_tr["kappa_p90"], color=PALETTE["1p5_direct"], alpha=0.16, label="Online RM [p10, p90]")
+    ax.plot(t3, rm_tr["kappa_mean"], color=PALETTE["1p5_direct"], linestyle="--", linewidth=1.15, label="Online RM mean")
+    ax.fill_between(t3, ps_tr["kappa_p10"], ps_tr["kappa_p90"], color=PALETTE["1p5_proposed"], alpha=0.28, label="Per-Sensor [p10, p90]")
+    ax.plot(t3, ps_tr["kappa_mean"], color=PALETTE["1p5_proposed"], linestyle="-", linewidth=1.25, label="Per-Sensor mean")
+    ax.plot(t3, fr_tr["kappa_mean"], color=PALETTE["2bit"], linestyle=":", linewidth=1.1, label="Frozen mean")
+    ax.set_xlim(0, 800)
+    ax.set_ylim(0.05, 1.02)
+    ax.set_title(r"(c) Per-Sensor Drift: Cross-Sensor $\kappa_{q,t}$ Spread")
+    ax.set_xlabel("Snapshot index $t$")
+    ax.set_ylabel(r"Per-sensor threshold $\kappa_{q,t}$")
+    ax.grid(True)
+    ax.legend(loc="upper right", fontsize=5.1, ncol=2)
+
+    # (d) Dynamic DOA RMSE across key benchmarks (500 trials)
+    ax = axes[1, 1]
+    groups = ["Step S4\n(-5 dB)", "Step\nOverall", "Cont.\nFading", "Per-Sensor\n(W2–W4)"]
+    bar_methods = (
+        ("frozen", "Frozen", PALETTE["2bit"]),
+        ("one_bit", "1-bit", PALETTE["1bit"]),
+        ("blockwise", "Blockwise", PALETTE["1p5_recon"]),
+        ("online_rm", "Online RM", PALETTE["1p5_direct"]),
+        ("per_sensor", "Per-Sensor", PALETTE["1p5_proposed"]),
+        ("oracle", "Oracle", PALETTE["unq"]),
+    )
+    x = np.arange(len(groups), dtype=float)
+    w = 0.13
+    for i, (mkey, mlbl, mcol) in enumerate(bar_methods):
+        vals = [
+            s1["doa_segments"][mkey][3]["rmse_deg"],
+            s1["doa_overall"][mkey]["rmse_deg"],
+            s2["doa_overall"][mkey]["rmse_deg"],
+            s3["doa_steady_w2_w4"][mkey]["rmse_deg"],
+        ]
+        ax.bar(x + (i - 2.5) * w, vals, width=w, color=mcol, edgecolor="white", linewidth=0.3, label=mlbl)
+    ax.set_yscale("log")
+    ax.set_ylim(0.18, 22.0)
+    ax.set_xticks(x, groups, fontsize=6.6)
+    ax.set_ylabel("DOA RMSE (deg)")
+    ax.set_title("(d) Dynamic DOA Accuracy (500 Trials)")
+    ax.grid(True, axis="y", which="both")
+    ax.legend(loc="upper right", fontsize=5.0, ncol=2)
+
+    fig.tight_layout()
+    save_ieee_figure(fig, OUT_DIR, "fig15_adaptive_threshold")
+
+
+def fig16_2d_ura() -> None:
+    d = _load("exp15_2d_ura.json")
+    fig, axes = plt.subplots(2, 2, figsize=(DOUBLE_COL[0], 4.8))
+
+    # (a) SNR sweep vs 2D Bussgang Q-CRB
+    ax = axes[0, 0]
+    snrs = [r["snr_db"] for r in d["snr_sweep"]]
+    m_specs = (
+        ("unquantized", "Unq", PALETTE["unq"], "o", "-"),
+        ("recon_2bit", "2-bit", PALETTE["2bit"], "^", "-"),
+        ("shrink_psd_1p5", "1.5-bit Shrink+PSD", PALETTE["1p5_proposed"], "D", "-"),
+        ("blind_asym_1p5", "1.5-bit Blind Asym.", PALETTE["alt"], "v", "-."),
+        ("recon_1p5", "1.5-bit Recon", PALETTE["1p5_recon"], "P", ":"),
+        ("direct_1p5", "1.5-bit Direct", PALETTE["1p5_direct"], "x", "-"),
+        ("one_bit", "1-bit", PALETTE["1bit"], "s", "-"),
+    )
+    for key, lbl, col, mk, ls in m_specs:
+        ax.plot(snrs, [r["methods"][key]["joint_rmse_deg"] for r in d["snr_sweep"]], color=col, marker=mk, linestyle=ls, markerfacecolor="white", markersize=3.5, label=lbl)
+    for ckey, col in (("unquantized", PALETTE["unq"]), ("2bit", PALETTE["2bit"]), ("1.5bit", PALETTE["1p5_proposed"]), ("1bit", PALETTE["1bit"])):
+        ax.plot(snrs, [r["crb_2d"][ckey]["joint_rmse_deg"] for r in d["snr_sweep"]], color=col, linestyle="--", linewidth=0.85, alpha=0.85)
+    ax.set_yscale("log")
+    ax.set_title(r"(a) 4$\times$4 URA ($K=4, P=200$): RMSE vs. 2D Q-CRB")
+    ax.set_xlabel("SNR (dB)")
+    ax.set_ylabel("Joint 2D DOA RMSE (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper right", fontsize=4.8, ncol=2)
+
+    # (b) Short snapshots (0 dB, P=25..200)
+    ax = axes[0, 1]
+    ps = [r["n_snapshots"] for r in d["short_snapshots"]]
+    for key, lbl, col, mk, ls in (
+        ("unquantized", "Unq", PALETTE["unq"], "o", "-"),
+        ("recon_2bit", "2-bit", PALETTE["2bit"], "^", "-"),
+        ("shrink_psd_1p5", "1.5-bit Shrink+PSD", PALETTE["1p5_proposed"], "D", "-"),
+        ("recon_1p5", "1.5-bit Recon", PALETTE["1p5_recon"], "P", ":"),
+        ("direct_1p5", "1.5-bit Direct", PALETTE["1p5_direct"], "x", "-"),
+        ("one_bit", "1-bit", PALETTE["1bit"], "s", "-"),
+    ):
+        ax.plot(ps, [r["methods"][key]["joint_rmse_deg"] for r in d["short_snapshots"]], color=col, marker=mk, linestyle=ls, markerfacecolor="white", markersize=3.7, label=lbl)
+    ax.plot(ps, [r["crb_2d"]["1.5bit"]["joint_rmse_deg"] for r in d["short_snapshots"]], color=PALETTE["1p5_proposed"], linestyle="--", linewidth=0.9, label="1.5-bit 2D Q-CRB")
+    ax.set_yscale("log")
+    ax.set_xticks(ps, [str(p) for p in ps])
+    ax.set_title("(b) Short Snapshots (0 dB, 500 Trials)")
+    ax.set_xlabel("Number of snapshots $P$")
+    ax.set_ylabel("Joint 2D DOA RMSE (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper right", fontsize=4.9, ncol=2)
+
+    # (c) 2D Per-Sensor Channel Gain Mismatch (0 dB, P=200)
+    ax = axes[1, 0]
+    sgs = [r["sigma_g"] for r in d["gain_mismatch"]]
+    for key, lbl, col, mk, ls in (
+        ("unquantized", "Unq (raw)", PALETTE["unq"], "o", "-"),
+        ("unquantized_norm", "Unq (norm)", "#666666", "o", "--"),
+        ("recon_2bit", "2-bit", PALETTE["2bit"], "^", "-"),
+        ("blind_asym_1p5", "1.5-bit Blind Asym.", PALETTE["1p5_proposed"], "D", "-"),
+        ("shrink_psd_1p5", "1.5-bit Shrink+PSD", PALETTE["alt"], "v", "-."),
+        ("recon_1p5", "1.5-bit Recon", PALETTE["1p5_recon"], "P", ":"),
+        ("direct_1p5", "1.5-bit Direct", PALETTE["1p5_direct"], "x", "-"),
+        ("one_bit", "1-bit", PALETTE["1bit"], "s", "-"),
+    ):
+        ax.plot(sgs, [r["methods"][key]["joint_rmse_deg"] for r in d["gain_mismatch"]], color=col, marker=mk, linestyle=ls, markerfacecolor="white", markersize=3.6, label=lbl)
+    ax.set_yscale("log")
+    ax.set_xticks(sgs, [f"{v:.2f}" for v in sgs])
+    ax.set_title(r"(c) 2D Gain Mismatch ($\sigma_g$, 0 dB, $P=200$)")
+    ax.set_xlabel(r"Log-gain mismatch std $\sigma_g$")
+    ax.set_ylabel("Joint 2D DOA RMSE (deg)")
+    ax.grid(True, which="both")
+    ax.legend(loc="upper left", fontsize=4.7, ncol=2)
+
+    # (d) Representative 2D MUSIC Spatial Spectrum (u, v) for 1.5-bit Pre-Shrink+PSD
+    ax = axes[1, 1]
+    demo = d["music_2d_demo"]
+    u_ax = np.asarray(demo["u_axis"], dtype=float)
+    v_ax = np.asarray(demo["v_axis"], dtype=float)
+    spec_db = np.asarray(demo["spec_db_shrink_psd"], dtype=float)
+    uu, vv = np.meshgrid(u_ax, v_ax, indexing="ij")
+    spec_masked = np.ma.masked_where(uu * uu + vv * vv > 0.995**2, spec_db)
+    cf = ax.contourf(uu, vv, spec_masked, levels=np.linspace(-36.0, 0.0, 19), cmap="viridis", extend="min")
+    theta = np.linspace(0.0, 2.0 * np.pi, 200)
+    ax.plot(np.cos(theta), np.sin(theta), color="#333333", linewidth=0.75)
+    ax.scatter(demo["true_u"], demo["true_v"], s=44, facecolors="none", edgecolors="white", linewidths=1.35, zorder=5)
+    ax.scatter([], [], s=40, facecolors="none", edgecolors="#222222", linewidths=1.1, label="True DOA")
+    ax.scatter(demo["est_u"], demo["est_v"], s=28, marker="x", color="#FF5E5B", linewidths=1.25, label="2D MUSIC est.", zorder=6)
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlim(-1.02, 1.02)
+    ax.set_ylim(-1.02, 1.02)
+    ax.set_title("(d) 2D MUSIC Spectrum (1.5-bit Shrink+PSD)")
+    ax.set_xlabel(r"$u = \sin\theta\cos\phi$")
+    ax.set_ylabel(r"$v = \sin\theta\sin\phi$")
+    ax.legend(loc="lower left", fontsize=5.1)
+    cbar = fig.colorbar(cf, ax=ax, fraction=0.046, pad=0.03)
+    cbar.set_label("Power (dB)", fontsize=6.8)
+    cbar.ax.tick_params(labelsize=6.2)
+
+    fig.tight_layout()
+    save_ieee_figure(fig, OUT_DIR, "fig16_2d_ura")
+
+
 def main() -> None:
     apply_ieee_style()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -769,7 +1073,10 @@ def main() -> None:
     fig11_coherent_and_mismatch()
     fig12_heavy_tail_ces()
     fig13_bit_budget_and_ci()
-    print(f"Generated all 13 IEEE vector figure sets (.pdf/.eps/.png) in {OUT_DIR}")
+    fig14_kappa_optimality()
+    fig15_adaptive_threshold()
+    fig16_2d_ura()
+    print(f"Generated all 16 IEEE vector figure sets (.pdf/.eps/.png) in {OUT_DIR}")
 
 
 if __name__ == "__main__":
