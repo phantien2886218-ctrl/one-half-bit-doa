@@ -79,3 +79,36 @@
 - 对应脚本：[exp12_bit_budget_and_ci.py](../experiments/exp12_bit_budget_and_ci.py) | 结果：[exp12_bit_budget_and_ci.json](../results/exp12_bit_budget_and_ci.json) | 图：`figures/fig13_bit_budget_and_ci.{pdf,eps,png}`
 - **等总比特预算 $B = 2MPb$（`Sed21` Fig. 3，500 trials）**：Fig. 13a 中 `1-bit` / `2-bit` 曲线对应协方差重构管线（`Recon 1-bit` / `Recon 2-bit`）。按信息熵 $b = \log_2 3 = 1.585\text{ bits}$ 编码时，低/中比特预算下 `1.5-bit Shrink-PSD` 领先或追平 `Recon 1-bit` 与 `Recon 2-bit`（Nested `0 dB, B=1600`: **`0.702°`** vs `Recon 1-bit 0.870°` / `Recon 2-bit 1.574°`；Coprime `0 dB, B=1600`: **`0.927°`** vs `0.984°` / `1.015°`）。若对比不做反演重构的 `Direct 1-bit`，在 Nested `0 dB, B=1600` 上 1-bit 凭 $1.58\times$ 快拍数略占优（`0.636°` vs `1.5-bit Entropy 0.702°`，与 `Sed21` 一致），而熵编码 1.5-bit 在 Coprime `10 dB` 中高比特预算（`B=6400..9600`: `0.391° / 0.313°` vs `Direct 1-bit 0.396° / 0.317°`）仍持平或小幅反超 `Direct 1-bit`。若按未编码 2-bit 总线（$b=2.0$）计费且 $B \ge 4000$，1-bit（双倍快拍数）与 2-bit（多 1 个比较器）占优；固定阵列+快拍总预算 $B_{\text{rail}}=MPb \approx 1200$ 下的阵列规模–位宽对比中，`(M=12, 1-bit, P=100)` 为 `0.284°` 对比 `(M=10, 2-bit, P=60)` `0.323°` 与 `(M=10, 1.5-bit ent, P=76)` `0.329°`。
 - **20,000 次配对 Bootstrap 95% 置信区间（`Liu26b`，500 paired trials）**：全部 10 项核心对比的差异 95% CI 严格位于零点以下（**`significant_95 = True`**），包括：TSP Fig. 9 失配（`dMed = -0.2163° [-0.2573, -0.1903]`）、Nested `P=25` vs Raw（`-1.6898° [-2.2335, -1.0912]`）、Nested `P=25` vs Direct（`-0.7728° [-1.0775, -0.1972]`）、Coprime `P=25` vs Raw（`-3.5992° [-4.1363, -2.7648]`）、相干 `ULA+FBSS P=1000` vs Global Blind（`-0.0078° [-0.0126, -0.0032]`）及强相关嵌套阵 $\rho=0.99$ vs Global Blind（`-6.3627° [-6.3690, -6.3554]`）。
+
+---
+
+## 九、归一化门限 $\kappa$ 最优性系统论证（`exp13`，Fig. 14）
+
+- 对应脚本：[exp13_kappa_optimality.py](../experiments/exp13_kappa_optimality.py) | 结果：[exp13_kappa_optimality.json](../results/exp13_kappa_optimality.json) | 图：`figures/fig14_kappa_optimality.{pdf,eps,png}`
+- **扫描设置**：$\kappa \in [0.0, 1.2]$，覆盖 ULA（$M=10, K=5$）、Nested（$M=10, K=12$）与 Coprime（$M=10, K=12$），SNR $\in \{-10, 0, 10\}\text{ dB}$，$P=200$，500 trials。
+- **Bussgang Q-CRB 与实测 `Pre-Shrink+PSD` MUSIC**：全部 9 组 `(阵型, SNR)` 配置下理论最优点集中于 **$\kappa^*_{\text{CRB}} = 0.55\text{–}0.60$**（2% 平坦谷 `[0.45, 0.75]`，与 `[Che26]` 的 `0.545` 及三电平 Max–Lloyd 门限 `0.612` 一致）；实测中位数最优点 $\kappa^*_{\text{emp}} \in \{0.5, 0.6\}$。沿用 `[Lu25b]` 基准 $\kappa=0.4$ 仅带来 **`2.84%–4.06%`** Bussgang Q-CRB 损失（实测中位数损失 `0.24%–4.63%`），但已获取相对 1-bit（$\kappa=0$）总增益的 **`19.68%–34.36%`**。
+- **多准则权衡（熵 / 精确条件 Q-CRB / 盲功率 CRB）**：
+  - 香农熵峰值在 $\kappa=0.45$（`1.584 bits`）；$\kappa=0.4$ 达 **`1.583 bits`**（$p_0=0.311$），高于 $\kappa=0.6$（`1.542 bits`）。
+  - ULA 精确多项条件 Q-CRB 在 `-10 dB` 与 `0 dB` 处最小值位于 $\kappa=0.6$（`0.6055°` / `0.2648°`），而在高信噪比 **`10 dB` 处严格在 $\kappa=0.4$ 取最小值 `0.2555°`**（对比 `0.5` 的 `0.2624°`、`0.6` 的 `0.2844°` 及 1-bit 的 `0.9624°`）。
+  - Theorem 1 盲功率相对 CRB（$P=200$）随 $\kappa$ 增大单调改善：`0.1` `17.05%` → `0.2` `11.67%` → **`0.4` `7.85%`** → **`0.6` `6.22%`** → `0.8` `5.33%` → `1.2` `4.52%`；但 $\kappa \ge 0.8$ 时死区占比 $p_0 \ge 57.6\%$，DOA 精度与熵明显恶化。
+
+---
+
+## 十、在线自适应比较器门限控制器（`exp14`，Fig. 15）
+
+- 对应脚本：[exp14_adaptive_threshold.py](../experiments/exp14_adaptive_threshold.py) | 结果：[exp14_adaptive_threshold.json](../results/exp14_adaptive_threshold.json) | 图：`figures/fig15_adaptive_threshold.{pdf,eps,png}`
+- **严格因果控制器（`src/solvers.py`）**：新增 `OnlineRobbinsMonroController`（$\Lambda_{t+1}=\Lambda_t\exp(\eta_t(p_0^*-\hat{p}_{0,t}))$，$p_0^*=1-2Q(\kappa^*)\approx 0.3108$）与 `PerSensorAdaptiveController`（逐阵元独立维护 $\Lambda_{q,t}$），仅利用当前/历史量化输出中的零死区指示，绝不回溯重采样。
+- **动态场景结果（500 trials，$T=800=4\times 200$ 快拍）**：
+  1. **阶跃 SNR 跳变（`-10 → 0 → +10 → -5 dB`）**：`Blockwise` 因 200 快拍整块滞后在骤降段（Seg 4）触发 $\kappa\approx 1.78$ 过门限尖峰，ULA Seg 4 恶化至 `8.6107°`（总 `4.3772°`），Nested Seg 4 崩至 **`36.3000°`**（总 `18.2063°`）。**`Online RM`** 在 ULA 上 **`23 / 29 / 37 / 30` 快拍**内收敛至 10%（$\mathrm{MAE}(\kappa)=0.0467$），总 RMSE **`0.5949°`**（紧贴 `Oracle 0.5901°`，优于 `Frozen 0.8198°` 与 `1-bit 0.7956°`）；Nested 阵上同样仅用 `26 / 34 / 38 / 31` 快拍收敛（总 RMSE **`1.2299°`** vs `Oracle 1.2733°`、`1-bit 2.3084°`）。以 $\kappa^*=0.6$ 为目标的对照 `online_rm_k06` 在 `18 / 21 / 26 / 25` 快拍内收敛，总 RMSE 进一步降至 **`0.5834°`**（中位数 `0.3300°`）。
+  2. **连续时变衰落（ULA）**：`Online RM` 将 $\mathrm{MAE}(\kappa)$ 压至 **`0.0425`**（vs `Frozen 0.1530`、`Blockwise 0.2260`），总 RMSE **`0.3022°`**（中位数 `0.2492°`），与 `Oracle`（`0.3012°` / `0.2482°`）几乎重合，显著优于 `1-bit`（`0.4239°`）。
+  3. **逐阵元异构增益漂移（ULA `0 dB`）**：单标量 `Online RM` 无法消除通道间增益差异（稳态跨阵元 $\mathrm{std}_q(\kappa)=0.2251$，W2–W4 RMSE `0.3433°`）；**`Per-Sensor Adaptive`** 将跨阵元离散度压至 **`0.0729`**（$\mathrm{MAE}(\kappa)=0.0639$），W2–W4 RMSE 降至 **`0.3081°`**（逼近 `Oracle 0.3030°`，优于 `Frozen 0.3545°` 与 `1-bit 0.4200°`）。
+
+---
+
+## 十一、二维均匀面阵 2D URA 拓展（`exp15`，Fig. 16）
+
+- 对应脚本：[exp15_2d_ura.py](../experiments/exp15_2d_ura.py) | 结果：[exp15_2d_ura.json](../results/exp15_2d_ura.json) | 图：`figures/fig16_2d_ura.{pdf,eps,png}`
+- **零 `scipy` 2D 算法与 2D Q-CRB**：在 $4\times 4$ 半波长 URA（$M=16, K=4$）上实现闭式自动配对 `URAUnitaryESPRIT`（无噪联合 RMSE `1.97e-14°`）、粗到细平滑零谱插值 `URAMusic2D` 与 `stochastic_2d_crb_quantized`（`-30 dB` 效率比 `1.568 / 1.269 / 1.162` 精确吻合理论 $\pi/2, 1.270, 1.163$）。
+- **SNR 扫描（$P=200$，500 trials）**：`1.5-bit Pre-Shrink+PSD` 紧贴 2D Q-CRB（`-10 / 0 / 10 / 20 dB`：`2.200° / 0.586° / 0.373° / 0.349°` vs Q-CRB `1.608° / 0.508° / 0.324° / 0.301°`），相对 `1-bit`（`2.941° / 0.788° / 0.555° / 0.526°`）稳定降低 **`25%–34%`** 联合 2D RMSE。
+- **短快拍与 2D 增益失配（`0 dB`）**：`P=25 / 40` 时 `1.5-bit Pre-Shrink+PSD` 领跑全部 1.5-bit 管线（`1.973° / 1.445°` vs `Recon 1.975° / 1.447°`、`Direct 1.985° / 1.452°`、`1-bit 2.975° / 2.093°`）。在 $\sigma_g=0.30$ 通道失配下，未归一化 `Unq` 崩溃至 `1.880°`、`Direct 1.5b` 升至 `0.629°`、`2-bit` 升至 `0.535°`、`Recon 1.5b` 升至 `0.586°`、`1-bit` 为 `0.773°`，而 **`1.5-bit Blind Asym.`** 保持完全平坦 **`0.574°`**（vs $\sigma_g=0$ 的 `0.577°`），并将 16 通道功率标准差盲恢复至 **`8.27%`** 相对 RMSE。
+- **2D MUSIC 交叉验证（50 trials, `0 dB, P=200`）**：`URAMusic2D` 取得 `Unq 0.3644°`、**`1.5-bit Shrink+PSD 0.5223°`**（更贴近 2D Q-CRB `0.508°`）、`1-bit 0.7214°`（对应 `ESPRIT`：`0.3867°` / `0.5611°` / `0.7782°`）。

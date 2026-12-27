@@ -3,10 +3,10 @@
 Checks:
 1. Mathematical identities & numerical accuracy of ``src/quantizer.py`` against
    mpmath 40-digit quadrature, finite differences, CRB, and Monte Carlo draws.
-2. Array geometry, MUSIC covariance recovery, and peak selection in ``src/arrays.py``.
-3. Quantized DOA-CRB (``src/crb.py``), non-Gaussian/heavy-tail CES & coherent snapshots,
-   DC offset immunity, and Coarray IAA / SPICE / Toeplitz ADMM solvers (``src/solvers.py``).
-4. Integrity of all 15 verified JSON files in ``results/``, all 13 IEEE vector figure
+2. Array geometry (1D & 2D URA), MUSIC / 2D Unitary ESPRIT recovery, and peak selection in ``src/arrays.py``.
+3. Quantized DOA-CRB (1D & 2D ``src/crb.py``), non-Gaussian/heavy-tail CES & coherent snapshots,
+   DC offset immunity, online adaptive threshold controllers, and Coarray IAA / SPICE / Toeplitz ADMM solvers (``src/solvers.py``).
+4. Integrity of all 18 verified JSON files in ``results/``, all 16 IEEE vector figure
    sets (.pdf/.eps/.png) in ``figures/``, and preserved documentation in ``docs/``.
 
 Usage:
